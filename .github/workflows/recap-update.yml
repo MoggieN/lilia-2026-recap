@@ -1,0 +1,45 @@
+name: Merge Recap page updates
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+jobs:
+  check-and-merge:
+    if: >-
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'recap/') &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check the standalone page without executing PR code
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          files=$(gh api --paginate "$repo/pulls/$PR/files" --jq '.[].filename')
+          if [[ "$files" != "index.html" ]]; then
+            echo "Only index.html updates qualify for automatic merge."
+            exit 0
+          fi
+          gh api -H 'Accept: application/vnd.github.raw+json' "$repo/contents/index.html?ref=$HEAD_SHA" > "$RUNNER_TEMP/recap.html"
+          node <<'JS'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync(process.env.RUNNER_TEMP + '/recap.html', 'utf8');
+          if (!/^<!doctype html>/i.test(html) || !/<\/html>\s*$/i.test(html)) throw Error('Incomplete HTML');
+          const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+            .filter(match => !/\bsrc\s*=/i.test(match[1]));
+          if (!scripts.length) throw Error('Missing inline JavaScript');
+          for (const [, , code] of scripts) new vm.Script(code);
+          JS
+          gh api --method PUT "$repo/pulls/$PR/merge" -f merge_method=squash -f sha="$HEAD_SHA" --jq '.merged' | grep -qx true
+          gh api --method POST "$repo/pages/builds" --silent
