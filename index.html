@@ -19,7 +19,11 @@
 .fallback{font-size:13px;color:#b5dfff}.art{margin:10px 0;aspect-ratio:16/9;border:1px solid #ffffff35;border-radius:15px;display:grid;place-content:center;text-align:center;color:#cbe5ff;font-size:12px;background:linear-gradient(140deg,#173956,#283050 50%,#392448);overflow:hidden}.art img{width:100%;height:100%;object-fit:contain}.art:has(img){display:block}
 [hidden]{display:none!important}.story-app{height:100dvh;min-height:0}.story-window{grid-template-rows:minmax(0,1fr)}.story-card{min-height:0;overflow:auto;scrollbar-width:thin}.story-card-inner{margin-block:auto}.story-brand-button{color:#f2defb}.story-album .art{height:100%;margin:0}.story-album img[hidden]+span{display:grid;place-items:center;height:100%;background:#654878;border-radius:13px}.story-album img:not([hidden])+span{display:none}.row{padding:6px 0;border-bottom:1px solid #b398ba40}.row time,.gw time{display:block;font:700 .8rem monospace;color:var(--hot)}.quarter{display:grid;grid-template-columns:1fr 1fr;gap:20px}.quarter .art{margin:0}.badge{max-width:78px;aspect-ratio:1}.panel,.bubble{padding:14px;background:#ffffff0c;border:1px solid #ae95b557;border-radius:16px}.bubble{font-size:.92rem}.options button{white-space:normal}.options button b{margin-right:8px}.right{background:#b3e7cf!important;color:#233b31!important}.wrong{background:#784053!important}.skip{margin:10px 0}.reveal{background:#2e203f;color:#f7e8ff;margin:12px 0}.chart{max-width:780px}.choice{margin:6px}.choice small,.choice b{display:none}.ticket{color:#fff;padding:20px;border-radius:18px}.count{font:800 2.2rem monospace}.audio-actions button,#closeClip{background:#362646;color:white;border:1px solid #876a9e;border-radius:18px}.story-bottom{width:100%}.story-action-row{flex-wrap:wrap}.story-top .story-data{white-space:normal}.story-top{flex-wrap:wrap}.story-progress{flex:1}
 @media(max-width:700px){.quarter{grid-template-columns:1fr;gap:9px}.quarter .art{max-height:20dvh}.story-progress{order:4;flex-basis:100%;width:100%}.story-card{min-height:0}.story-app{min-height:0}.story-choices button{overflow-wrap:anywhere}}
-.recap-backdrop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.story-card{overflow-x:hidden}.quarter>*{min-width:0}</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一张</button></footer></section><dialog id="clip" aria-labelledby="clipName">
+.recap-backdrop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.story-card{overflow-x:hidden}.quarter>*{min-width:0}
+.q1-scene{--glow:#dcbaff;max-width:980px;margin:auto}.q1-strip{display:flex;justify-content:space-between;position:relative;gap:0;margin:0 0 clamp(22px,5vh,52px);isolation:isolate}.q1-strip:before{content:"";position:absolute;top:9px;left:6%;right:6%;height:1px;background:#bca5de66;z-index:-1}.q1-strip button{display:grid;justify-items:center;gap:9px;flex:1;color:#cab9dc;border:0;background:none;font:600 clamp(9px,1.5vw,13px) monospace;padding:4px 0;cursor:pointer}.q1-strip button:before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid #b49bcf;background:#302347}.q1-strip .passed:before{background:#a892bf}.q1-strip [aria-current=true]{color:white}.q1-strip [aria-current=true]:before{background:var(--glow);box-shadow:0 0 0 3px #ffffff18,0 0 15px var(--glow)}
+.q1-body{display:grid;grid-template-columns:.92fr 1.35fr;align-items:center;gap:clamp(20px,4vw,54px)}.q1-text time{display:block;font:italic 500 clamp(48px,7vw,100px)/1 Georgia,serif;letter-spacing:-.065em;color:var(--glow)}.q1-text h2{font-size:clamp(22px,3.7vw,46px);line-height:1.12;letter-spacing:-.05em;margin:12px 0}.q1-text p{font-size:clamp(14px,1.5vw,18px);max-width:32em;margin:8px 0}.q1-text .q1-comment{border-left:2px solid var(--glow);padding-left:10px;font-size:.85rem;opacity:.82}.q1-shot{aspect-ratio:16/10;position:relative;margin:0;overflow:hidden;isolation:isolate;border:1px solid #ffffff48;border-radius:16px;box-shadow:0 14px 32px #130c3066}.q1-shot img,.q1-art{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}.q1-art{display:grid;place-items:center;color:var(--glow);background:radial-gradient(ellipse at 65% 65%,color-mix(in srgb,var(--glow) 42%,#29183c),#1d1430 80%)}.q1-art b{font:italic 800 clamp(35px,6vw,87px)/.9 Georgia,serif;text-shadow:3px 6px #251635;transform:rotate(-6deg)}.q1-art i{position:absolute;width:70%;height:130%;border:1px solid var(--glow);border-radius:50%;transform:rotate(50deg);opacity:.45}.q1-art i:nth-child(2){width:50%;transform:rotate(-44deg)}.q1-art i:nth-child(3){height:85%;width:70%;transform:rotate(-28deg)}.q1-watch{position:absolute;bottom:9px;right:9px;border:1px solid #ddc4ef99;background:#23172ce8;color:white;border-radius:99px;padding:7px 12px;font-size:.8rem;text-decoration:none}.q1-scene:has(.q1-comment) .q1-art{background:repeating-radial-gradient(circle at 35% 70%,#30263f 0 3px,#493650 4px,#251d32 6px)}
+@media(max-width:700px){.q1-body{display:flex;flex-direction:column-reverse;align-items:stretch;gap:16px}.q1-shot{width:100%;aspect-ratio:16/9}.q1-strip{margin-bottom:15px}.q1-text .story-kicker{margin-bottom:6px}.q1-text time{font-size:clamp(42px,8dvh,66px)}.q1-text h2{margin:6px 0}.q1-text p{margin:5px 0}}
+</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一张</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
   <div class="audio-actions"><a class="fallback" id="external" target="_blank" rel="noopener">在 YouTube 播放</a><button id="mute" aria-pressed="false">静音</button></div>
@@ -50,7 +54,35 @@ function asset(key,name,ratio="16:9"){return '<div class="art '+(key==="memberBa
 function applyAssets(){view.querySelectorAll(".art").forEach(el=>{const src=ASSETS[el.dataset.key];if(src){const img=new Image();img.alt=el.innerText.split("\n")[0];img.onload=()=>el.replaceChildren(img);img.src=src}})}
 function rows(list){return list.map(s=>{const [d,t]=s.split("|");return '<div class="row"><time>'+d+'</time>'+t+'</div>'}).join("")}
 function entry(line,n,title,desc){return '<button class="choice" data-go="'+line+'"><b>'+n+'</b><span><strong>'+title+'</strong><small>'+desc+'</small></span></button>'}
-function story(){const [period,key,name,main,side,comment]=quarters[page];return '<div class="eyebrow">2026 / '+period+'</div><h2>Q'+(page+1)+'</h2>'+(key?asset(key,name):'')+(page===1?'<article class="panel gw"><time>04/26 — 05/05</time><h3>黄金周 · 10 天 6 场</h3><small>5/1–5/5 五天连开四场</small>'+rows(gw)+'</article>':'')+'<article class="panel">'+rows(main)+'</article><article class="panel"><small>同期记录</small>'+rows(side)+(page>=2?asset("memberBadge","会员徽章","1:1"):"")+'</article><p class="bubble">💬 '+comment+'</p>'+(page===3?entry("quiz","✧","去玩歌回统计 Quiz","8 题挑战"):"")}
+
+const q1Scenes=[
+ {day:'01.02',month:1,title:'新年的第一首歌',copy:'正月歌枠开麦，lilia 用 Vaundy 的《Tokimeki》唱响 2026。',media:'IryVLsHYf_k',label:'正月歌枠',art:'TOKIMEKI',color:'#cdb1ff'},
+ {day:'01.19',month:1,title:'从麦克风到召唤师峡谷',copy:'频道的第一场游戏直播，选了 League of Legends。',media:'MRgwtKGozkM',label:'首场游戏枠',art:'GAME START',color:'#87d7d8'},
+ {day:'01.31',month:1,title:'第一次，以 3D 登台',copy:'3D DEBUT LIVE。开年的第三个节点，从歌回走上了 3D 舞台。',label:'3D 初披露',art:'3D DEBUT',color:'#ecb8df'},
+ {day:'02.10',month:2,title:'舞台上，多了一个人',copy:'首次 3D 联动 LIVE，lilia 与エルセ同台演唱。',media:'L1KzGtXeMhc',label:'3D Collaboration LIVE',art:'DUET',color:'#a8cffe'},
+ {day:'03.14',month:3,title:'一场歌回，四种语言',copy:'白色情人节的 14 首歌，集齐了日、英、中、韩四语。',media:'OwdBZGkZS4s',label:'白色情人节歌回',art:'WHITE DAY',color:'#ffc8da'},
+ {day:'03.15',month:3,title:'登上 CONNECT V Fes',copy:'3 月 15 日参演春季 Fes。两天后的 3 月 17 日，回到频道开了一场感想杂谈。',label:'春季舞台',art:'CONNECT V',color:'#f0d294'},
+ {day:'01–03',month:3,title:'五首翻唱，收进春天',copy:'从《星座になれたら》到《春を告げる》，第一季度共发布五首翻唱 MV。',label:'季度返场',art:'SIDE A',color:'#c4b4fd'}
+];
+const quarterIndex=()=>Math.max(0,page-q1Scenes.length+1);
+function q1Scene(){
+ const v=q1Scenes[page],wrap=e('section','q1-scene');wrap.style.setProperty('--glow',v.color);
+ const strip=e('div','q1-strip');strip.setAttribute('aria-label','第一季度时间轴');
+ q1Scenes.forEach((item,j)=>{const b=button(item.day,'',()=>{page=j;render();card.focus({preventScroll:true})});b.setAttribute('aria-label',item.day+' '+item.title);b.setAttribute('aria-current',String(j===page));b.classList.toggle('passed',j<page);strip.append(b)});
+ const media=e('figure','q1-shot'),art=e('div','q1-art');art.setAttribute('aria-hidden','true');
+ art.innerHTML='<i></i><i></i><i></i><b>'+v.art+'</b>';
+ media.append(art);
+ const url=page===2&&ASSETS.q1LivePhoto?ASSETS.q1LivePhoto:v.media?'https://i.ytimg.com/vi/'+v.media+'/hqdefault.jpg':'';
+ if(url){const img=e('img');img.alt=v.label;img.onerror=()=>img.remove();img.src=url;media.append(img)}
+ if(v.media){const a=e('a','q1-watch','▶ 观看回放');a.href='https://www.youtube.com/watch?v='+v.media;a.target='_blank';a.rel='noopener';media.append(a)}
+ const text=e('div','q1-text');text.innerHTML='<div class="story-kicker">2026　/　Q1　·　'+v.label+'</div><time>'+v.day+'</time><h2>'+v.title+'</h2><p>'+v.copy+'</p>';
+ if(page===q1Scenes.length-1)text.append(e('p','q1-comment',quarters[0][5]));
+ const body=e('div','q1-body');body.append(text,media);wrap.append(strip,body);
+ if(motion()){sweep(media,60);pop(text.querySelector('time'),60);sweep(text.querySelector('h2'),245);sweep(text.querySelector('p'),395);if(text.lastChild.className==='q1-comment')sweep(text.lastChild,545)}
+ return wrap;
+}
+
+function story(){const page=quarterIndex();const [period,key,name,main,side,comment]=quarters[page];return '<div class="eyebrow">2026 / '+period+'</div><h2>Q'+(page+1)+'</h2>'+(key?asset(key,name):'')+(page===1?'<article class="panel gw"><time>04/26 — 05/05</time><h3>黄金周 · 10 天 6 场</h3><small>5/1–5/5 五天连开四场</small>'+rows(gw)+'</article>':'')+'<article class="panel">'+rows(main)+'</article><article class="panel"><small>同期记录</small>'+rows(side)+(page>=2?asset("memberBadge","会员徽章","1:1"):"")+'</article><p class="bubble">💬 '+comment+'</p>'+(page===3?entry("quiz","✧","去玩歌回统计 Quiz","8 题挑战"):"")}
 const rank=["Espresso","ダンスホール","春泥棒","Tokimeki","Mela!","怪獣","怪獣の花唄","Dive"], artists=["Vaundy","ヨルシカ","Aimer","Sabrina Carpenter","Billie Eilish","Olivia Rodrigo","Mrs. GREEN APPLE","YOASOBI","緑黄色社会","Gracie Abrams"],times=[40,34,24,19,14,12,11,11,9,8],unique=[13,11,10,5,8,6,5,5,2,3],monthly=[71,23,54,47,91,51,34,63,91,89,15],fresh=[65,14,41,29,51,23,9,23,42,23,5];
 function bars(names,values){return names.map((n,i)=>'<div class="bar"><span>'+n+'</span><i class="meter" style="width:'+values[i]/Math.max(...values)*100+'%"></i><b>'+values[i]+'</b></div>').join("")}
 function visual(i){if(i===0)return '<div class="chart bars">'+bars(rank,[7,6,6,5,5,5,5,5])+'</div>';
@@ -167,7 +199,7 @@ const q=id=>document.getElementById(id);
 let last='', previous=['home',0];
 function render(){
   chart?.destroy();chart=null;
-  const home=route==='home',over=route==='overview',s=route==='story',total=s?4:9,key=route+page;
+  const home=route==='home',over=route==='overview',s=route==='story',total=s?q1Scenes.length+3:9,key=route+page;
   const changed=key!==last,dir=last.startsWith(route)&&Number(last.slice(route.length))>page?-1:1;
   const win=$("#story-window");win.querySelectorAll('.leaving').forEach(n=>n.remove());
   if(last&&changed&&motion()){
@@ -175,7 +207,7 @@ function render(){
     old.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX('+(-dir*13)+'%) scale(.96) rotate('+(-dir*3)+'deg)'}],{duration:425,easing:ease,fill:'forwards'}).finished.then(()=>old.remove(),()=>old.remove());
   }
   const tones=s?['tone-plum','tone-ice','tone-teal','tone-tape']:['tone-rose','tone-plum','tone-teal','tone-ivory','tone-ice','tone-tape','tone-plum','tone-teal','tone-lilac'];
-  card.className='story-card '+(home?'tone-lilac story-cover':over?'tone-ivory':tones[page]);
+  card.className='story-card '+(home?'tone-lilac story-cover':over?'tone-ivory':tones[s?quarterIndex():page]);
   const inner=e('div','story-card-inner');
   if(home){
     inner.classList.add('story-cover-grid');
@@ -183,6 +215,7 @@ function render(){
     const img=inner.querySelector('img');img.onerror=()=>{img.hidden=true};img.src=ASSETS.heroVisual||'https://i.ytimg.com/vi/Xz9SsGCdJMY/hqdefault.jpg';pop(inner.firstChild,100);
     if(motion())inner.querySelector('figure').animate([{transform:'translateX(25px) rotate(14deg) scale(.86)',opacity:0},{transform:'none',opacity:1}],{duration:850,delay:130,fill:'backwards',easing:ease});
   }else if(over){inner.append(numbers(),monthlySlide())}
+  else if(s&&page<q1Scenes.length){inner.append(q1Scene())}
   else{
     inner.innerHTML=s?story():page===8?score():question();
     inner.querySelector('.eyebrow')?.classList.add('story-kicker');inner.querySelector('h2')?.classList.add('story-title');inner.querySelector('.options')?.classList.add('story-choices');
@@ -193,13 +226,13 @@ function render(){
   if(changed){card.scrollTop=0;if(last&&motion()){lightPass(dir);card.animate([{opacity:0,transform:'translateX('+(dir*14)+'%) scale(.96) rotate('+(dir*4)+'deg)'},{opacity:1,transform:'none'}],{duration:510,easing:ease,fill:'backwards'})}inner.querySelectorAll('.row,.options button').forEach((n,j)=>sweep(n,100+j*45))}
   last=key;$("#overview").textContent=over?'返回故事':'数据全览';$("#nav").hidden=home||over;$("#progress").replaceChildren();
   if(!home&&!over)for(let j=0;j<total;j++){const b=button('','',()=>{page=j;render();card.focus({preventScroll:true})});b.setAttribute('aria-label','第 '+(j+1)+' 张');b.setAttribute('aria-current',String(j===page));b.classList.toggle('past',j<page);b.disabled=!s&&answers.slice(0,j).includes(null);$("#progress").append(b)}
-  $("#next").disabled=route==='quiz'&&page<8&&answers[page]===null;$("#next").textContent=s&&page===3?'去玩 Quiz':route==='quiz'&&page===8?'去逛时间线':'下一张';$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  $("#next").disabled=route==='quiz'&&page<8&&answers[page]===null;$("#next").textContent=s&&page===total-1?'去玩 Quiz':s&&page===q1Scenes.length-1?'进入 Q2':route==='quiz'&&page===8?'去逛时间线':'下一张';$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
 view.querySelectorAll("[data-num]").forEach(el=>{const v=+el.dataset.num,t=performance.now();function tick(now){if(!el.isConnected)return;const p=reduced?1:Math.min(1,(now-t)/760),n=Math.round(v*(1-(1-p)**3));el.textContent=v===2475?Math.floor(n/60)+"h "+n%60+"m":n;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
 const ticket=view.querySelector(".ticket");if(ticket&&!reduced){ticket.onpointermove=e=>{const r=ticket.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ticket.style.transform='perspective(800px) rotateX('+((.5-y)*10)+'deg) rotateY('+((x-.5)*12)+'deg)';ticket.style.setProperty("--x",x*100+"%");ticket.style.setProperty("--y",y*100+"%")};ticket.onpointerleave=ticket.onpointerup=()=>ticket.style.transform=""}}
 
 $("#overview").onclick=()=>{if(route==='overview'){[route,page]=previous;render()}else{previous=[route,page];go('overview')}};
 function go(r){if(r==="reset"){answers.fill(null);r="quiz"}route=r;page=0;render();view.focus({preventScroll:true});tone("turn")}
-function move(d){if(route==="overview"||route==="home"||$("#clip").open)return;if(d<0&&page===0)return go("home");if(d>0&&$("#next").disabled)return;if(d>0&&page===(route==="story"?3:8))return go(route==="story"?"quiz":"story");page+=d;render();view.focus({preventScroll:true});tone(route==="quiz"&&page===8?"end":"turn")}
+function move(d){if(route==="overview"||route==="home"||$("#clip").open)return;if(d<0&&page===0)return go("home");if(d>0&&$("#next").disabled)return;if(d>0&&page===(route==="story"?q1Scenes.length+2:8))return go(route==="story"?"quiz":"story");page+=d;render();view.focus({preventScroll:true});tone(route==="quiz"&&page===8?"end":"turn")}
 function tone(kind){if(muted||!ctx)return;const freqs={turn:[390,590],tap:[640],yes:[523,659,784],no:[196,165],end:[392,494,587,784]}[kind];freqs.forEach((f,j)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*(kind==="yes"?.014:.055);o.type=kind==="turn"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.043,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.21)})}
 function activate(){
   if(!ctx && window.AudioContext) ctx=new AudioContext();
@@ -287,6 +320,7 @@ sheet.onclose=()=>{
 view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-song")){$("#sound").click();return}if(b.dataset.go){activate();return go(b.dataset.go)}if(b.dataset.clip!==undefined)return openClip(+b.dataset.clip);if(b.dataset.answer===undefined||answers[page]!==null)return;const a=+b.dataset.answer;answers[page]=a;tone("tap");render();const ok=a===quiz[page][3];tone(a===-1?"turn":ok?"yes":"no");pop(view.querySelector(".reveal"),25);if(ok)burst(view.querySelector(".reveal"));if(!ok&&a>=0&&!reduced)view.querySelector(".wrong")?.animate([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"none"}],210);view.querySelector(".reveal").scrollIntoView({block:"nearest",behavior:reduced?"instant":"smooth"})};
 $("#home").onclick=()=>go("home");$("#prev").onclick=()=>move(-1);$("#next").onclick=()=>move(1);window.addEventListener("keydown",e=>{if(!$("#clip").open&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}});let touch;stage.addEventListener("touchstart",e=>{touch=e.touches[0]},{passive:true});stage.addEventListener("touchend",e=>{if(!touch||e.target.closest(".ticket"))return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)move(dx<0?1:-1);touch=null},{passive:true});
 
+if(new URLSearchParams(location.search).get('chapter')==='q1')route='story';
 render();
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="if(document.querySelector('#plot'))plot()"></script>
