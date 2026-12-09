@@ -86,13 +86,14 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 .cover-captions{display:grid;min-width:0;align-items:center}.cover-captions>*{grid-area:1/1}.cover-captions .sleeve-note[inert]{visibility:hidden;animation:none}.spring-sleeves .step-hint{min-height:2.8em;margin:0}.cover-captions .sleeve-note{animation-delay:0s}
 .gw-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.gw-status-slot{display:grid;align-items:start}.gw-status-slot>*{grid-area:1/1;line-height:1.5;overflow-wrap:anywhere}.gw-reserve{visibility:hidden;pointer-events:none;user-select:none}.gw-controls .step-hint{margin:0}.gw-board{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.gw-meter strong{font-variant-numeric:tabular-nums}.monthend .q2-face b{font-family:inherit;font-style:normal;font-weight:900;font-variant-numeric:tabular-nums}.end-actions{margin-top:1rem}.story-orbit{opacity:1;border-color:color-mix(in srgb,currentColor 19%,transparent)}.story-orbit:before,.story-orbit:after{border-color:inherit}.orbit-planet{position:absolute;translate:-50% -50%;width:var(--diam);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,var(--tint) 34%,#665177 83%);box-shadow:0 0 8px color-mix(in srgb,var(--tint) 60%,transparent);opacity:.82}.orbit-planet:first-child:after{content:"";position:absolute;inset:25% -34%;border:1px solid var(--tint);border-radius:50%;transform:rotate(-26deg)}
 .collab-tile:first-child{grid-column:1/-1;aspect-ratio:5}.win-sky{position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:inherit;pointer-events:none}.win-bit{position:absolute;font-style:normal;text-shadow:0 1px 4px #232039}.win-badge{position:absolute;top:9%;left:50%;padding:.45em 1em;border-radius:2em;background:#25183e;color:#fff3ff;border:2px solid #c6efff;box-shadow:0 0 18px #bd9ae8;font-size:clamp(18px,3vw,36px);white-space:nowrap;animation:win-stamp 1.6s both}.quiz-win>small:first-child{display:inline-block;background:#312148;color:#d8fffa;border:1px solid #a1e9ef;border-radius:1em;padding:.22em .7em;font-weight:850}@keyframes win-stamp{0%{opacity:0;transform:translate(-50%,12px) scale(.75)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}28%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}@media(max-width:700px){.collab-tile:first-child{aspect-ratio:3.4}}
-</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
+.win-bit,.gw-fireworks i,.badge-cheer i{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;line-height:1}</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
   <div class="audio-actions"><button id="mute" aria-pressed="false">静音</button></div>
 </dialog>
 <script>
 window.RECAP={"months": [{"m": 1, "shows": 7, "total": 71, "new": 65, "return": 6, "repeat": 0}, {"m": 2, "shows": 3, "total": 23, "new": 14, "return": 8, "repeat": 1}, {"m": 3, "shows": 4, "total": 54, "new": 41, "return": 8, "repeat": 5}, {"m": 4, "shows": 4, "total": 47, "new": 29, "return": 9, "repeat": 9}, {"m": 5, "shows": 6, "total": 91, "new": 51, "return": 18, "repeat": 22}, {"m": 6, "shows": 4, "total": 51, "new": 23, "return": 2, "repeat": 26}, {"m": 7, "shows": 4, "total": 34, "new": 9, "return": 3, "repeat": 22}, {"m": 8, "shows": 6, "total": 63, "new": 23, "return": 1, "repeat": 39}, {"m": 9, "shows": 9, "total": 91, "new": 42, "return": 6, "repeat": 43}, {"m": 10, "shows": 10, "total": 89, "new": 23, "return": 2, "repeat": 64}, {"m": 11, "shows": 1, "total": 15, "new": 5, "return": 0, "repeat": 10}], "distinct": 388, "shows": 58, "songs": 629, "insights": {"solo": 251}};
+const cheerEmoji=["💠","👾"];
 const ASSETS={heroVisual:"",q1LivePhoto:"",q1Frames:{postcard:["",""],arcade:["","",""],marquee:["",""],duet:["",""],admit:["",""]},q2Frames:{monthend:["",""],credits:["","","",""]},q3BirthdayLive:"",q4AutumnFes:"",memberBadge:"",mizukiPhoto:"",summerArt:"",vaundySet:"",figaroPhoto:"",autumnPhoto:""};
 const ids="IryVLsHYf_k 951EPvr68R0 Nd6IlhQUSqg 5Qv_erLnLPg MRgwtKGozkM 3lxYnzzrY94 LY8zFXLZVhI AxNN9UVnTMY KKYG3eDUFxQ L1KzGtXeMhc -ESxSYDX8qw OwdBZGkZS4s 1OW9LfXYH_s VNUTBjC2PrE 0y12LnAxv7k UPIvnTztjps hR6X2O8w_o4 v9EzQt_Uh6Y".split(" ");
 const quarters=[
@@ -188,16 +189,16 @@ function goldenWeek(){
  const controls=e("div","gw-controls"),slot=e("div","gw-status-slot");
  const caption=v=>v.date+"　"+v.title+"　+"+gwClock(v.seconds)+" / +"+v.songs+" 曲次";
  const complete="五场叠满！11 小时 17 分 18 秒，54 曲次。";
- for(const line of [...gwBroadcasts.map(caption),complete+" 😱"]){
+ for(const line of [...gwBroadcasts.map(caption),complete+" "+cheerEmoji.join("")]){
    const reserve=e("p","gw-status gw-reserve",line);reserve.setAttribute("aria-hidden","true");slot.append(reserve)
  }
  slot.append(status);controls.append(slot,hint);
  const board=e("div","gw-board");board.append(stack,charts);section.append(heading,board,controls);
  function fireworks(){
-   if(reduced){status.append(" 😱");return}
+   if(reduced){status.append(" "+cheerEmoji.join(""));return}
    const layer=e("div","gw-fireworks");layer.setAttribute("aria-hidden","true");section.append(layer);
    for(let i=0;i<20;i++){
-     const bit=e("i","","😱"),angle=i*Math.PI/10,dist=55+i%4*24;
+     const bit=e("i","",cheerEmoji[i%2]),angle=i*Math.PI/10,dist=55+i%4*24;
      bit.style.setProperty("--dx",Math.cos(angle)*dist+"px");bit.style.setProperty("--dy",Math.sin(angle)*dist+"px");bit.style.setProperty("--spin",(i%2?60:-60)+"deg");layer.append(bit);
    }
    setTimeout(()=>layer.remove(),1100);
@@ -272,8 +273,7 @@ function membershipCard(){
    panel.dataset.phase=i;
    if(direction!==1||i===1)return;
    const cheer=e("div","badge-cheer");cheer.setAttribute("aria-hidden","true");
-   const glyphs=i===0?["✦","◆","✧"]:["✧","♥","✦"];
-   for(let j=0;j<20;j++){const angle=j*Math.PI/10,bit=e("i","",glyphs[j%3]),dist=42+(j%4)*15;
+   for(let j=0;j<20;j++){const angle=j*Math.PI/10,bit=e("i","",cheerEmoji[(j+(i===2?1:0))%2]),dist=42+(j%4)*15;
      bit.style.setProperty("--dx",Math.cos(angle)*dist+"px");bit.style.setProperty("--dy",Math.sin(angle)*dist+"px");bit.style.setProperty("--spin",(j%2?35:-45)+"deg");cheer.append(bit)}
    badge.append(cheer);setTimeout(()=>cheer.remove(),1250);
  },hint,"会员记事","会员已恢复　3 / 3");
@@ -386,7 +386,7 @@ const max=Math.max(...vals),x=j=>20+j*260/(labels.length-1),y=v=>155-v/max*125;
 const marks=type==="line"?ds.map((d,k)=>{const path=d.data.map((v,j)=>x(j)+','+y(v)).join(' ');return '<polygon points="20,155 '+path+' 280,155" fill="'+colors[k]+'" opacity=".12"/><polyline points="'+path+'" stroke="'+colors[k]+'" stroke-width="3" fill="none"/>'}).join(''):vals.map((v,j)=>'<rect x="'+(x(j)-10)+'" y="'+y(v)+'" width="20" height="'+(155-y(v))+'" rx="3" fill="'+ds[0].backgroundColor[j]+'"/><text x="'+x(j)+'" y="'+(y(v)-5)+'">'+v+'</text>').join('');
 box.innerHTML='<svg viewBox="0 0 300 185" style="width:100%;height:100%;fill:#d9e6fa;font:10px sans-serif;text-anchor:middle">'+marks+labels.map((l,j)=>'<text x="'+x(j)+'" y="174">'+l+'</text>').join('')+'</svg>';return}
 Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#ccd9ee";chart=new Chart(canvas,{type,data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?"y":"x",animation:reduced?false:{duration:500},plugins:{legend:{display:type==="line"||type==="doughnut"}},scales:type==="doughnut"?{}:{x:{grid:{color:"#ffffff12"}},y:{beginAtZero:true,grid:{color:"#ffffff12"}}}}})}
-function question(){const [name,q,opts,correct,fact]=quiz[page],a=answers[page];return '<div class="eyebrow">QUIZ '+String(page+1).padStart(2,"0")+' / 08 · '+name+'</div><h2>'+q+'</h2><div class="options">'+opts.split("|").map((s,j)=>'<button data-answer="'+j+'" '+(a===null?'':'disabled class="'+(j===correct?'right':a===j?'wrong':'')+'"')+'><b>'+String.fromCharCode(65+j)+'</b>'+s+'</button>').join("")+'</div>'+(a===null?'<p class="step-hint">选一个答案后，轻点右半屏继续。</p>':'<article class="panel reveal"><small>'+ (a===-1?'答案揭晓':a===correct?'✧ 答对了':'正确答案 · '+opts.split("|")[correct])+'</small><h3>'+fact+'</h3>'+visual(page)+(clips[page]||[]).map((c,j)=>'<button data-clip="'+j+'">▶ 听 15 秒原声切片 · '+c[0]+'</button>').join("")+'</article>')}
+function question(){const [name,q,opts,correct,fact]=quiz[page],a=answers[page];return '<div class="eyebrow">QUIZ '+String(page+1).padStart(2,"0")+' / 08 · '+name+'</div><h2>'+q+'</h2><div class="options">'+opts.split("|").map((s,j)=>'<button data-answer="'+j+'" '+(a===null?'':'disabled class="'+(j===correct?'right':a===j?'wrong':'')+'"')+'><b>'+String.fromCharCode(65+j)+'</b>'+s+'</button>').join("")+'</div>'+(a===null?'<p class="step-hint">选一个答案后，轻点右半屏继续。</p>':'<article class="panel reveal"><small>'+ (a===-1?'答案揭晓':a===correct?cheerEmoji[0]+" 答对了":'正确答案 · '+opts.split("|")[correct])+'</small><h3>'+fact+'</h3>'+visual(page)+(clips[page]||[]).map((c,j)=>'<button data-clip="'+j+'">▶ 听 15 秒原声切片 · '+c[0]+'</button>').join("")+'</article>')}
 function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">LILIANS / 2026</div><article class="ticket"><small>💠 LILIANS 浓度结算卡 👾</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?'刚推开咖啡厅门的新朋友':n<6?'周末常驻 LILIANS':'lilia 2026 歌单活字典')+'</h2>'+(n>=6?'<small>骨灰级 LILIANS👾</small>':'')+'<div class="stats">'+[["629","曲次"],["388","不重复曲目"],["2475","纯唱"],["58","场歌回"],["Espresso","单曲王 · 7 次"],["Vaundy","真爱歌手 · 40 次"]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'}
   const card=view, spark='✦', d=window.RECAP, max=Math.max(...monthly);
 const q=id=>document.getElementById(id);
@@ -443,12 +443,12 @@ const q=id=>document.getElementById(id);
   function burst(from){
     from.classList.add("quiz-win");
     if(!motion())return;
-    const layer=e("div","win-sky"),badge=e("b","win-badge","✦　答对了！");
+    const layer=e("div","win-sky"),badge=e("b","win-badge",cheerEmoji[1]+"　答对了！");
     layer.setAttribute("aria-hidden","true");layer.append(badge);$("#story-window").append(layer);
     const w=layer.clientWidth,h=layer.clientHeight;
     for(let j=0;j<60;j++){
       const side=j%2, t=((j*37)%61)/60, dx=(side?-1:1)*w*(.08+.54*t), dy=-h*(.08+.44*(1-t));
-      const bit=e("i","win-bit",["✦","●","◆","✧","▪"][j%5]);
+      const bit=e("i","win-bit",cheerEmoji[(j+Math.floor(j/20))%2]);
       bit.style.cssText="left:"+(side?96:4)+"%;top:"+((j%3===0)?55:72)+"%;color:"+["#90eaff","#ecc4ff","#ffe493","#adffe0"][j%4]+";font-size:"+(10+j%13)+"px";layer.append(bit);
       bit.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,offset:.12},{opacity:1,offset:.58,transform:"translate("+dx*.66+"px,"+dy+"px) rotate("+j*9+"deg)"},{opacity:0,transform:"translate("+dx+"px,"+(dy+h*.17)+"px) rotate("+j*16+"deg) scale(.6)"}],{duration:850+j%6*70,delay:Math.floor(j/20)*150,fill:"both",easing:"ease-out"});
     }
