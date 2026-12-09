@@ -110,7 +110,7 @@ const quiz=[
 ["曲库深度","388 首不重复曲目里，多少只唱过一次？","约 25%|约 45%|约 65%|约 85%",2,"251 首只唱过一次，占 64.7%。年度曲库横跨 254 位原唱。"],
 ["单场极值","全年纯唱 41 小时 15 分，单场最多唱了多少首？","15 首|18 首|22 首|26 首",2,"5/1《平成アニソン歌枠》一口气唱了 22 首，纯唱 97 分钟。5 月和 9 月均达到 91 曲次。"],
 ["开播生物钟","58 场歌回里，最常在星期几开唱？","周五|周六|周日|周三",2,"周日 21 场，占 36.2%。加上周六的 13 场，周末占了全年 58.6%。"],
-["四语神回","3 月 14 日的白色情人节四语歌回里，lilia 唱了哪首中文歌？","日不落|爱爱爱|普通朋友|空白格",1,"是《爱爱爱》！这场《今日ホワイトデーじゃ！！》共唱了 14 首，横跨日、英、中、韩四语。后来她还唱了韩语的《Love wins all》。"],
+["四语神回","9 场多语歌回中，哪场集齐了日、英、中、韩四语？","01/17 冬歌回|03/14 白色情人节歌回|09/12 浠Mizuki 3D 联动|10/11 lilia 咖啡店歌回",1,"是 3 月 14 日的白色情人节歌回！这场唱了 14 首歌，日、英、中、韩四语都到齐了。"],
 ["开场热身王","至少 5 首的正式歌回中，哪两首并列开场第一？","Espresso & Tokimeki|Mela! & 残酷な天使のテーゼ|春泥棒 & 晴る|ダンスホール & 踊り子",1,"两首开场王各领唱 3 次。《Espresso》同时进入开场和压轴 Top 5！"]];
 // Use a fixed seed so revisiting a question keeps its options in place.
 function arrangeQuizOptions(items,seed){
@@ -377,7 +377,7 @@ const rank=["Espresso","ダンスホール","春泥棒","Tokimeki","Mela!","怪�
 function bars(names,values){return names.map((n,i)=>'<div class="bar"><span>'+n+'</span><i class="meter" style="width:'+values[i]/Math.max(...values)*100+'%"></i><b>'+values[i]+'</b></div>').join("")}
 function visual(i){if(i===0)return '<div class="chart bars">'+bars(rank,[7,6,6,5,5,5,5,5])+'</div>';
 if(i===3)return '<div class="chart"><div class="stairs">'+[251,80,29,13,15].map((v,j)=>'<div class="step">'+v+'<i style="height:'+v/251*105+'px"></i>'+(j+1)+(j===4?"+":"")+'次</div>').join("")+'</div><div class="capsule"><i style="width:83.76%"></i><b></b></div><small>薄荷绿 · 新曲 325 首　丁香紫 · 返场 63 首</small></div>';
-if(i===6)return '<section class="white-day"><header><time>2026.03.14</time><b>白色情人节歌回</b><span>14 首 · 日 / 英 / 中 / 韩</span></header><ol><li><time>1:05:11</time><span>中文　《爱爱爱》</span></li><li><time>1:12:04</time><span>韩语　《Love wins all》</span></li></ol></section>';
+if(i===6)return '<section class="white-day"><header><time>2026.03.14</time><b>两种语言的「爱」</b><span>先听中文的《爱爱爱》，再听韩语的《Love wins all》。白色情人节这天，两首歌连歌名都呼应上了。两个原声片段的起点只隔 6 分 53 秒。</span></header><ol><li><time>1:05:11</time><span>中文　《爱爱爱》</span></li><li><time>1:12:04</time><span>韩语　《Love wins all》</span></li></ol></section>';
 if(i===7)return '<div class="chart wing">'+[["开场","Mela!","残酷な天使のテーゼ","From The Start","Espresso","踊り子"],["压轴","春よ、来い","from Y to Y","Espresso","ブルーバード","BIRDS OF A FEATHER"]].map((side,k)=>'<div><b>'+side[0]+' Top 5</b>'+side.slice(1).map((s,j)=>{const v=!k&&j<2?3:2;return '<div>'+s+' · '+v+'<i style="width:'+v/3*100+'%"></i></div>'}).join("")+'</div>').join("")+'</div>';
 return '<div class="chart" style="height:'+(i===1?310:225)+'px"><canvas id="plot"></canvas></div><small id="chartText"></small>'}
 function plot(){const canvas=$("#plot");if(!canvas)return;
