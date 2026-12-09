@@ -85,6 +85,7 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 @media(prefers-reduced-motion:reduce){.members-0{transition:none}.badge-cheer i{animation:none;transform:translate(var(--dx),var(--dy))}}
 .cover-captions{display:grid;min-width:0;align-items:center}.cover-captions>*{grid-area:1/1}.cover-captions .sleeve-note[inert]{visibility:hidden;animation:none}.spring-sleeves .step-hint{min-height:2.8em;margin:0}.cover-captions .sleeve-note{animation-delay:0s}
 .gw-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.gw-status-slot{display:grid;align-items:start}.gw-status-slot>*{grid-area:1/1;line-height:1.5;overflow-wrap:anywhere}.gw-reserve{visibility:hidden;pointer-events:none;user-select:none}.gw-controls .step-hint{margin:0}.gw-board{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.gw-meter strong{font-variant-numeric:tabular-nums}.monthend .q2-face b{font-family:inherit;font-style:normal;font-weight:900;font-variant-numeric:tabular-nums}.end-actions{margin-top:1rem}.story-orbit{opacity:1;border-color:color-mix(in srgb,currentColor 19%,transparent)}.story-orbit:before,.story-orbit:after{border-color:inherit}.orbit-planet{position:absolute;translate:-50% -50%;width:var(--diam);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,var(--tint) 34%,#665177 83%);box-shadow:0 0 8px color-mix(in srgb,var(--tint) 60%,transparent);opacity:.82}.orbit-planet:first-child:after{content:"";position:absolute;inset:25% -34%;border:1px solid var(--tint);border-radius:50%;transform:rotate(-26deg)}
+.collab-tile:first-child{grid-column:1/-1;aspect-ratio:5}.win-sky{position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:inherit;pointer-events:none}.win-bit{position:absolute;font-style:normal;text-shadow:0 1px 4px #232039}.win-badge{position:absolute;top:9%;left:50%;padding:.45em 1em;border-radius:2em;background:#25183e;color:#fff3ff;border:2px solid #c6efff;box-shadow:0 0 18px #bd9ae8;font-size:clamp(18px,3vw,36px);white-space:nowrap;animation:win-stamp 1.6s both}.quiz-win>small:first-child{display:inline-block;background:#312148;color:#d8fffa;border:1px solid #a1e9ef;border-radius:1em;padding:.22em .7em;font-weight:850}@keyframes win-stamp{0%{opacity:0;transform:translate(-50%,12px) scale(.75)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}28%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}@media(max-width:700px){.collab-tile:first-child{aspect-ratio:3.4}}
 </style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
@@ -226,7 +227,9 @@ const q4Start=q3Start+summer.length;
 const coverPage=q4Start+autumn.length;
 const collabPage=coverPage+1;
 const storyCount=collabPage+1;
+const debutCollab=q1Scenes.find(scene=>scene.layout==="duet");
 const collabs=[
+ [debutCollab.day,"エルセ",debutCollab.media],
  ["05.16","あまねもも","7V_Bjmi9poY"],
  ["06.06","皇 美緒奈","3KNU8ugS9rM"],
  ["09.12","浠 Mizuki","qRzHc5sV5pk"],
@@ -234,7 +237,7 @@ const collabs=[
 ];
 function annualCollabs(){
  const section=e("section","annual-collabs");
- section.append(e("p","story-kicker","2026.05.16 — 10.26"),e("h2","","年度合作舞台"),e("p","collab-intro","从 2 月与エルセ的首次同台开始，lilia 全年完成五场 3D 联动。接下来的四位嘉宾，依次登台。"));
+ section.append(e("p","story-kicker","2026.02.10 — 10.26"),e("h2","","年度合作舞台"),e("p","collab-intro","2 月 10 日，エルセ和 lilia 首次在 3D 舞台同台。点开封面，重看这一年的五场合作。"));
  const grid=e("div","collab-grid");
  collabs.forEach(([date,guest,id],i)=>{
    const name=guest+" × lilia",tile=button("","collab-tile",()=>openAudio(name,id,0,undefined,"3D LIVE"));
@@ -438,21 +441,18 @@ const q=id=>document.getElementById(id);
     light.animate([{transform:'translate3d('+(-dir*70)+'%,0,0) rotate(-9deg)',opacity:0},{opacity:.8,offset:.48},{transform:'translate3d('+(dir*70)+'%,0,0) rotate(-9deg)',opacity:0}],{duration:540,easing:ease}).finished.then(()=>light.remove(),()=>light.remove());
   }
   function burst(from){
+    from.classList.add("quiz-win");
     if(!motion())return;
-    const bounds=card.getBoundingClientRect(), at=from.getBoundingClientRect(), layer=e('div','story-sparks');
-    layer.setAttribute('aria-hidden','true');card.append(layer);
-    const x=at.left+at.width/2-bounds.left,y=at.top+at.height/2-bounds.top;
-    let last;
-    for(let j=0;j<22;j++){
-      const dot=e('i','',j%3===0?'✦':'·');dot.style.setProperty('--sz',(11+j%15)+'px');layer.append(dot);
-      const a=j*2.39996,n=57+(j*49)%135,dx=Math.cos(a)*n,dy=Math.sin(a)*n;
-      last=dot.animate([
-        {transform:'translate('+x+'px,'+y+'px) scale(.4)',opacity:0},
-        {opacity:1,offset:.25},
-        {transform:'translate('+(x+dx)+'px,'+(y+dy)+'px) rotate('+(j*37)+'deg) scale(.68)',opacity:0}
-      ],{duration:690+(j%5)*72,delay:j*8,easing:ease});
+    const layer=e("div","win-sky"),badge=e("b","win-badge","✦　答对了！");
+    layer.setAttribute("aria-hidden","true");layer.append(badge);$("#story-window").append(layer);
+    const w=layer.clientWidth,h=layer.clientHeight;
+    for(let j=0;j<60;j++){
+      const side=j%2, t=((j*37)%61)/60, dx=(side?-1:1)*w*(.08+.54*t), dy=-h*(.08+.44*(1-t));
+      const bit=e("i","win-bit",["✦","●","◆","✧","▪"][j%5]);
+      bit.style.cssText="left:"+(side?96:4)+"%;top:"+((j%3===0)?55:72)+"%;color:"+["#90eaff","#ecc4ff","#ffe493","#adffe0"][j%4]+";font-size:"+(10+j%13)+"px";layer.append(bit);
+      bit.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,offset:.12},{opacity:1,offset:.58,transform:"translate("+dx*.66+"px,"+dy+"px) rotate("+j*9+"deg)"},{opacity:0,transform:"translate("+dx+"px,"+(dy+h*.17)+"px) rotate("+j*16+"deg) scale(.6)"}],{duration:850+j%6*70,delay:Math.floor(j/20)*150,fill:"both",easing:"ease-out"});
     }
-    last.finished.then(()=>layer.remove(),()=>layer.remove());
+    setTimeout(()=>layer.remove(),1660)
   }
   function numbers(){
     const w=frame('01  /  THE YEAR IN NUMBERS','这一年，唱了这么多','从 1 月 1 日到 11 月 30 日，按 Sheet 里的演唱记录统计。');
@@ -484,6 +484,7 @@ const q=id=>document.getElementById(id);
 
 let last='', previous=['home',0];
 function render(){
+ $("#story-window").querySelector(".win-sky")?.remove();
  advanceBeat=reverseBeat=null;beatPosition=0;
   chart?.destroy();chart=null;
   const home=route==='home',over=route==='overview',s=route==='story',total=s?storyCount:9,key=route+page;
