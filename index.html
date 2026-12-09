@@ -93,6 +93,7 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 .chart.bars,.chart.wing{height:auto;overflow:visible}.chart.bars{gap:.45rem}.rank-row{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr) 2ch;gap:6px;align-items:center;font-size:.82rem;overflow-wrap:anywhere}
 .chart.wing{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem}.wing>b:first-child,.wing .opener{text-align:right}.wing-cell{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-width:0;overflow-wrap:anywhere}.wing .opener{align-items:flex-end}.wing .closer{align-items:flex-start}.wing-cell i{margin:0}.wing .opener i{transform-origin:right}
 .quiz-win>small:first-child{animation:answer-mark .4s ease-out}.reveal>small:has(.recap-emoji){display:inline-block;background:#312148;color:#d8fffa;border:1px solid #a1e9ef;border-radius:1em;padding:.22em .7em;font-weight:850}@keyframes answer-mark{from{transform:scale(.9)}65%{transform:scale(1.06)}}
+.stat-switch{display:flex;flex-wrap:wrap;gap:8px;margin:1em 0}.stat-switch [aria-pressed=true]{background:#32214c;color:#fff}.stat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}.stat-list>div{border:1px solid #795c994d;padding:12px;border-radius:12px}.stat-list dt{font-weight:700}.stat-list dd{margin:0}.stat-list strong,.stat-list span{display:block}.stat-list strong{font-size:clamp(24px,4vw,42px)}.stat-list span{font-size:.9em;line-height:1.5}
 </style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
@@ -193,7 +194,7 @@ function goldenWeek(){
    track.setAttribute("aria-hidden","true");track.append(fill);box.append(value,track,e("span","",label));charts.append(box);return {fill,value};
  });
  const sleeves=gwBroadcasts.map((v,i)=>{
-   const node=button("","gw-sleeve",()=>openAudio(v.title,v.id,0,undefined,"直播回放"));
+   const node=button("","gw-sleeve",()=>openAudio(v.title,v.id,0,"直播回放"));
    node.style.setProperty("--i",i);node.style.setProperty("--tilt",[-7,5,-4,6,-3][i]+"deg");
    node.setAttribute("aria-label","播放 "+v.date+" "+v.title);node.hidden=true;
    const img=e("img");img.alt="";img.onerror=()=>img.remove();img.src="https://i.ytimg.com/vi/"+v.id+"/mqdefault.jpg";
@@ -255,7 +256,7 @@ function annualCollabs(){
  section.append(e("p","story-kicker","2026.02.10 — 10.26"),e("h2","","年度合作舞台"),e("p","collab-intro","2 月 10 日，エルセ和 lilia 首次在 3D 舞台同台。点开封面，重看这一年的五场合作。"));
  const grid=e("div","collab-grid");
  collabs.forEach(([date,guest,id],i)=>{
-   const name=guest+" × lilia",tile=button("","collab-tile",()=>openAudio(name,id,0,undefined,"3D LIVE"));
+   const name=guest+" × lilia",tile=button("","collab-tile",()=>openAudio(name,id,0,"3D LIVE"));
    const image=e("img");image.alt="";image.onerror=()=>image.remove();image.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";
    const label=e("span","collab-label");label.append(e("time","",date),e("b","",guest),e("span","","▶"));
    tile.setAttribute("aria-label","播放 "+date+" "+name);tile.append(image,label);grid.append(tile);if(motion())sweep(tile,100+i*135);
@@ -278,7 +279,7 @@ function membershipCard(){
  });
  stage.append(badge);
  const hint=e("p","step-hint"),controls=e("div","members-controls");
- const music=button("▶ 纪念歌回","story-data",()=>openAudio("会员开设纪念歌回","hTe7PMmMXxg",0,undefined,"直播回放"));
+ const music=button("▶ 纪念歌回","story-data",()=>openAudio("会员开设纪念歌回","hTe7PMmMXxg",0,"直播回放"));
  controls.append(hint,music);panel.append(stage,controls);
  bindBeats(states.length,(i,direction)=>{
    intro.setAttribute("aria-hidden",String(i>=0));
@@ -303,10 +304,10 @@ function seasonCard(){
    face.append(e("span","",id?item.date:title));
    const src=ASSETS[key]||(id&&"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg");
    if(src){const img=e("img");img.alt=title;img.onerror=()=>img.remove();img.src=src;face.append(img)}
-   if(id)face.append(button("▶ 播放","qplay",()=>openAudio(title,id,0,undefined,kind)));
+   if(id)face.append(button("▶ 播放","qplay",()=>openAudio(title,id,0,kind)));
    frame.append(face,caption);section.append(frame);if(motion())sweep(face,110+i*145);
  });
- if(item.form==="festival")head.append(button("▶ 10.20 接力回放","story-data",()=>openAudio("秋 Fes 歌枠接力","ATASOZ20Ado",0,undefined,"直播回放")));
+ if(item.form==="festival")head.append(button("▶ 10.20 接力回放","story-data",()=>openAudio("秋 Fes 歌枠接力","ATASOZ20Ado",0,"直播回放")));
  if(motion()){pop(head.querySelector("time"),65);sweep(head.querySelector("h2"),180);sweep(head.lastChild,315)}
  return section;
 }
@@ -323,7 +324,7 @@ function q2Card(){
    const number=e("b","",scene.type==="monthend"?"0":graphic);if(scene.type==="monthend")number.dataset.num=graphic;face.append(number);
    const source=ASSETS.q2Frames[scene.type][i]||(video&&"https://i.ytimg.com/vi/"+video+"/hqdefault.jpg");
    if(source){const img=e("img");img.alt=label;img.onerror=()=>img.remove();img.src=source;face.append(img)}
-   if(video)face.append(button("▶ 播放","qplay",()=>openAudio(label,video,0,undefined,kind||"直播回放")));
+   if(video)face.append(button("▶ 播放","qplay",()=>openAudio(label,video,0,kind||"直播回放")));
    fig.append(face,e("figcaption","",caption));section.append(fig);
    if(motion())sweep(face,90+i*140);
  });
@@ -344,9 +345,9 @@ function annualSleeves(){
    image.alt='';image.onerror=()=>image.remove();
    image.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
    picture.append(e('span','',title),image);
-   const play=button('','sleeve-play',()=>openAudio(title,id,0,undefined,'翻唱 MV'));play.setAttribute('aria-label','播放 '+title);play.append(picture);
+   const play=button('','sleeve-play',()=>openAudio(title,id,0,'翻唱 MV'));play.setAttribute('aria-label','播放 '+title);play.append(picture);
    sleeve.append(play,e('figcaption','',date+'　/　'+title));stack.append(sleeve);
-   const li=e('li'),link=button(title,'track-play',()=>openAudio(title,id,0,undefined,'翻唱 MV'));
+   const li=e('li'),link=button(title,'track-play',()=>openAudio(title,id,0,'翻唱 MV'));
    li.append(e('time','',date),link);list.append(li);
  });
  const hint=e("p","step-hint"),intro=e("div","cover-intro");
@@ -370,7 +371,7 @@ function q1Scene(){
    const source=ASSETS.q1Frames[scene.layout][i]||(i===0&&scene.layout==="marquee"&&ASSETS.q1LivePhoto)||(video&&"https://i.ytimg.com/vi/"+video+"/hqdefault.jpg");
    if(source){const img=e("img");img.alt=label;img.onerror=()=>img.remove();img.src=source;mat.append(img)}
    frame.append(mat);
-   if(video)frame.append(button("▶ 回放","qplay",()=>openAudio(scene.label,video,0,undefined,"直播回放")));
+   if(video)frame.append(button("▶ 回放","qplay",()=>openAudio(scene.label,video,0,"直播回放")));
    section.append(frame);if(motion())sweep(mat,100+145*i);
  });
  if(scene.layout==="admit")section.append(e("blockquote","",quarters[0][5]));
@@ -382,7 +383,7 @@ const rank=["Espresso","ダンスホール","春泥棒","Tokimeki","Mela!","怪�
 function bars(names,values){return names.map((n,i)=>'<div class="rank-row"><span>'+n+'</span><i class="meter" style="width:'+values[i]/Math.max(...values)*100+'%"></i><b>'+values[i]+'</b></div>').join("")}
 function visual(i){if(i===0)return '<div class="chart bars">'+bars(rank,[7,6,6,5,5,5,5,5])+'</div>';
 if(i===3)return '<div class="chart"><div class="stairs">'+[251,80,29,13,15].map((v,j)=>'<div class="step">'+v+'<i style="height:'+v/251*105+'px"></i>'+(j+1)+(j===4?"+":"")+'次</div>').join("")+'</div><div class="capsule"><i style="width:83.76%"></i><b></b></div><small>薄荷绿 · 新曲 325 首　丁香紫 · 返场 63 首</small></div>';
-if(i===6)return '<section class="white-day"><header><time>2026.03.14</time><b>两种语言的「爱」</b><span>先听中文的《爱爱爱》，再听韩语的《Love wins all》。白色情人节这天，两首歌连歌名都呼应上了。两个原声片段的起点只隔 6 分 53 秒。</span></header><ol><li><time>1:05:11</time><span>中文　《爱爱爱》</span></li><li><time>1:12:04</time><span>韩语　《Love wins all》</span></li></ol></section>';
+if(i===6)return '<section class="white-day"><header><time>2026.03.14</time><b>两种语言的「爱」</b><span>先听中文的《爱爱爱》，再听韩语的《Love wins all》。白色情人节这天，两首歌连歌名都呼应上了。两个播放起点只隔 6 分 53 秒。</span></header><ol><li><time>1:05:11</time><span>中文　《爱爱爱》</span></li><li><time>1:12:04</time><span>韩语　《Love wins all》</span></li></ol></section>';
 if(i===7){
  const open=["Mela!","残酷な天使のテーゼ","From The Start","Espresso","踊り子"],close=["春よ、来い","from Y to Y","Espresso","ブルーバード","BIRDS OF A FEATHER"];
  const cell=(song,v,side)=>'<div class="wing-cell '+side+'"><span>'+song+' · '+v+'</span><i style="width:'+v/3*100+'%"></i></div>';
@@ -404,7 +405,7 @@ const max=Math.max(...vals),x=j=>20+j*260/(labels.length-1),y=v=>155-v/max*125;
 const marks=type==="line"?ds.map((d,k)=>{const path=d.data.map((v,j)=>x(j)+','+y(v)).join(' ');return '<polygon points="20,155 '+path+' 280,155" fill="'+colors[k]+'" opacity=".12"/><polyline points="'+path+'" stroke="'+colors[k]+'" stroke-width="3" fill="none"/>'}).join(''):vals.map((v,j)=>'<rect x="'+(x(j)-10)+'" y="'+y(v)+'" width="20" height="'+(155-y(v))+'" rx="3" fill="'+ds[0].backgroundColor[j]+'"/><text x="'+x(j)+'" y="'+(y(v)-5)+'">'+v+'</text>').join('');
 box.innerHTML='<svg viewBox="0 0 300 185" style="width:100%;height:100%;fill:#d9e6fa;font:10px sans-serif;text-anchor:middle">'+marks+labels.map((l,j)=>'<text x="'+x(j)+'" y="174">'+l+'</text>').join('')+'</svg>';return}
 Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#ccd9ee";chart=new Chart(canvas,{type,data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?"y":"x",animation:reduced?false:{duration:500},plugins:{legend:{display:type==="line"||type==="doughnut"}},scales:type==="doughnut"?{}:{x:{grid:{color:"#ffffff12"}},y:{beginAtZero:true,grid:{color:"#ffffff12"}}}}})}
-function question(){const [name,q,opts,correct,fact]=quiz[page],a=answers[page];return '<div class="eyebrow">QUIZ '+String(page+1).padStart(2,"0")+' / 08 · '+name+'</div><h2>'+q+'</h2><div class="options">'+opts.split("|").map((s,j)=>'<button data-answer="'+j+'" '+(a===null?'':'disabled class="'+(j===correct?'right':a===j?'wrong':'')+'"')+'><b>'+String.fromCharCode(65+j)+'</b>'+s+'</button>').join("")+'</div>'+(a===null?'<p class="step-hint">选一个答案后，轻点右半屏继续。</p>':'<article class="panel reveal"><small>'+ (a===-1?'答案揭晓':a===correct?'<span class="recap-emoji" aria-hidden="true">'+cheerEmoji[0]+'</span> 答对了':'正确答案 · '+opts.split("|")[correct])+'</small><h3>'+fact+'</h3>'+visual(page)+(clips[page]||[]).map((c,j)=>'<button data-clip="'+j+'">▶ 听 15 秒原声切片 · '+c[0]+'</button>').join("")+'</article>')}
+function question(){const [name,q,opts,correct,fact]=quiz[page],a=answers[page];return '<div class="eyebrow">QUIZ '+String(page+1).padStart(2,"0")+' / 08 · '+name+'</div><h2>'+q+'</h2><div class="options">'+opts.split("|").map((s,j)=>'<button data-answer="'+j+'" '+(a===null?'':'disabled class="'+(j===correct?'right':a===j?'wrong':'')+'"')+'><b>'+String.fromCharCode(65+j)+'</b>'+s+'</button>').join("")+'</div>'+(a===null?'<p class="step-hint">选一个答案后，轻点右半屏继续。</p>':'<article class="panel reveal"><small>'+ (a===-1?'答案揭晓':a===correct?'<span class="recap-emoji" aria-hidden="true">'+cheerEmoji[0]+'</span> 答对了':'正确答案 · '+opts.split("|")[correct])+'</small><h3>'+fact+'</h3>'+visual(page)+(clips[page]||[]).map((c,j)=>'<button data-clip="'+j+'">▶ 从 '+gwClock(c[2])+' 播放 · '+c[0]+'</button>').join("")+'</article>')}
 function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">LILIANS / 2026</div><article class="ticket"><small>💠 LILIANS 浓度结算卡 👾</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?'刚推开咖啡厅门的新朋友':n<6?'周末常驻 LILIANS':'lilia 2026 歌单活字典')+'</h2>'+(n>=6?'<small>骨灰级 LILIANS👾</small>':'')+'<div class="stats">'+[["629","曲次"],["388","不重复曲目"],["2475","纯唱"],["58","场歌回"],["Espresso","单曲王 · 7 次"],["Vaundy","真爱歌手 · 40 次"]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'}
   const card=view, spark='✦', d=window.RECAP, max=Math.max(...monthly);
 const q=id=>document.getElementById(id);
@@ -484,6 +485,27 @@ const q=id=>document.getElementById(id);
     w.append(shelf,e('p','story-frequency',d.distinct+' 首里，'+d.insights.solo+' 首只唱过一次（约 '+Math.round(d.insights.solo/d.distinct*100)+'%）。'));
     return w;
   }
+  function listeningStats(){
+    const w=frame('02  /  SETLIST NOTES','换个角度听这一年','选一个角度，看看相同的演唱记录能讲出什么。');
+    const months=d.months, sum=key=>months.reduce((n,x)=>n+x[key],0);
+    const pct=(n,total)=>(100*n/total).toFixed(1)+'%';
+    const peaks=months.filter(x=>x.total===Math.max(...months.map(m=>m.total)));
+    const sections=[
+      ['新歌与返场','每一首歌都有第一次',[
+        [sum('new'),'首首次解锁','统计期内首次唱到、此前曲库中未收录的歌。'],
+        [sum('return'),'首旧歌回归','此前已唱过，今年又回到歌单。'],
+        [sum('repeat'),'次年内复唱','同一首歌在今年第一次唱过后，再唱就计作复唱。']]],
+      ['双峰对照','同样的曲次，不同的节奏',peaks.map(x=>[x.m+' 月',x.shows+' 场 · '+x.total+' 曲次','每场平均 '+(x.total/x.shows).toFixed(1)+' 曲次，其中当月首次解锁 '+x.new+' 首。'])],
+      ['只唱一次','只出现一次的歌，占了多少？',[
+        [pct(d.insights.solo,d.distinct),'按不重复曲目算',d.insights.solo+' 首只唱一次 ÷ '+d.distinct+' 首不同歌曲。'],
+        [pct(d.insights.solo,d.songs),'按全部演唱曲次算',d.insights.solo+' 次演唱 ÷ '+d.songs+' 总曲次。曲库里的多数，换成演唱曲次就不到一半。']]]
+    ];
+    const nav=e('div','stat-switch'),detail=e('section','stat-detail');detail.setAttribute('aria-live','polite');
+    function show(idx){const [,title,rows]=sections[idx];Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===idx)));
+      const list=e('dl','stat-list');for(const [value,label,copy] of rows){const row=e('div'),term=e('dt','',label),def=e('dd');def.append(e('strong','',String(value)),e('span','',copy));row.append(term,def);list.append(row)}
+      detail.replaceChildren(e('h2','',title),list)}
+    sections.forEach(([label],i)=>nav.append(button(label,'story-data',()=>show(i))));show(0);w.append(nav,detail);return w
+  }
   function monthlySlide(){
     const best=d.months.filter(x=>x.total===max);
     const w=frame('03  /  MONTHLY PULSE','哪几个月唱得最多？','柱子是演唱次数。点任意一个月，也能看到那个月开了几场。');
@@ -520,7 +542,7 @@ function render(){
     inner.innerHTML='<div><p class="story-kicker">LILIA_OXO / 2026 RECAP</p><h1 class="story-title">丁香紫的<br><em>歌声回顾</em></h1><p class="story-copy">从年初的舞台到 58 场歌回，一张一张翻回去。</p><p class="story-kicker">01.01 — 11.30　·　JST</p><div class="story-action-row"><button class="story-cta" data-go="story">2026 时间线</button><button class="story-data" data-go="quiz">歌回统计 Quiz</button></div></div><figure class="story-album"><button class="recap-media-button" data-song aria-label="试听 Anyway I Want"><img alt="Anyway I Want 官方封面"><span>Anyway I Want · lilia</span></button><figcaption>Anyway I Want · lilia</figcaption></figure>';
     const img=inner.querySelector('img');img.onerror=()=>{img.hidden=true};img.src=ASSETS.heroVisual||'https://i.ytimg.com/vi/Xz9SsGCdJMY/hqdefault.jpg';pop(inner.firstChild,100);
     if(motion())inner.querySelector('figure').animate([{transform:'translateX(25px) rotate(14deg) scale(.86)',opacity:0},{transform:'none',opacity:1}],{duration:850,delay:130,fill:'backwards',easing:ease});
-  }else if(over){inner.append(numbers(),monthlySlide())}
+  }else if(over){inner.append(numbers(),listeningStats(),monthlySlide())}
   else if(s&&page<q2Start){inner.append(q1Scene())}
   else if(s&&page===coverPage){inner.append(annualSleeves())}
   else if(s&&page===collabPage){inner.append(annualCollabs())}
@@ -590,7 +612,7 @@ function bindPlayer(){
   });
 }
 window.onYouTubeIframeAPIReady=bindPlayer;
-function openAudio(name,id,start,end,kind="歌回原声 · 15 秒"){
+function openAudio(name,id,start,kind="歌回原声"){
   if(sheet.open)return;
   activate();
   isSong=kind==="lilia 首支原创曲";
@@ -600,7 +622,6 @@ function openAudio(name,id,start,end,kind="歌回原声 · 15 秒"){
   sheet.showModal();
   if(!webOrigin){film.textContent="双击工程里的 preview.cmd，可在此试听。";return}
   const params=new URLSearchParams({start,autoplay:1,playsinline:1,enablejsapi:1,origin:location.origin,mute:muted?1:0});
-  if(end!==undefined)params.set("end",end);
   const frame=document.createElement("iframe");
   frame.title=name;
   frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-presentation");
@@ -611,10 +632,10 @@ function openAudio(name,id,start,end,kind="歌回原声 · 15 秒"){
   film.replaceChildren(frame);
   bindPlayer();
 }
-$("#sound").onclick=()=>openAudio("Anyway I Want","Xz9SsGCdJMY",musicPosition,undefined,"lilia 首支原创曲");
+$("#sound").onclick=()=>openAudio("Anyway I Want","Xz9SsGCdJMY",musicPosition,"lilia 首支原创曲");
 function openClip(j){
   const [name,id,start]=clips[page][j];
-  openAudio(name,id,start,start+15);
+  openAudio(name,id,start);
 }
 $("#mute").onclick=()=>{
   muted=!muted;
