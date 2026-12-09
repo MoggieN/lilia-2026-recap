@@ -79,6 +79,10 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 .members-art{position:absolute;right:4%;width:37%;aspect-ratio:1;overflow:hidden;border:4px solid #f4daef;box-shadow:0 10px 25px #160d2540;border-radius:18%;transform:rotate(7deg);background:repeating-radial-gradient(circle,#463255 0 8px,#584268 9px 10px)}.members-art img{width:100%;height:100%;object-fit:cover}.members-2 .members-art{border-color:#d4ffe6}.members-controls,.members-phases{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.members-controls{margin-top:12px}.members-phases{margin-right:auto}.members-phases [aria-pressed=true]{background:#e7d6ee;color:#30223a}
 @media(max-width:700px){.members-layer{min-height:320px;padding:16px;align-items:end}.members-art{width:37%;right:7%;top:8%}.members-copy{width:100%}.members-copy .story-kicker,.members-copy time{max-width:52%}.members-copy h2{max-width:88%}.members-controls button{padding:5px 9px}.members-controls{gap:5px}}
 @media(prefers-reduced-motion:reduce){.members-layer{transition:none}}
+
+.step-hint{font-size:.82rem;color:inherit;opacity:.86;margin:8px 0}.members-controls .step-hint{margin-right:auto}.spring-sleeves .step-hint{grid-column:1/-1}.cover-intro h2{font-size:clamp(26px,4vw,55px);margin:.25em 0}.sleeve-stack .falling-sleeve{animation-delay:0s}.spring-sleeves .sleeve-note{animation-delay:.5s}.members-intro{grid-area:1/1;align-self:center;padding:clamp(18px,4vw,55px);color:#f2deff}.members-intro h2{max-width:55%;font-size:clamp(25px,4vw,48px);line-height:1.15}.members-0{transition:clip-path .6s ease-out}.members-badge{position:absolute;right:6%;top:50%;z-index:2;transform:translateY(-50%) rotate(5deg);margin:0;width:clamp(75px,25%,180px);aspect-ratio:1;display:grid;place-items:center;border:3px double #f4cffa;border-radius:23%;background:radial-gradient(at 25% 20%,#675782,#302639);color:#f8ddff;box-shadow:0 8px 20px #130b2444;pointer-events:none}.members-badge img{width:100%;height:100%;object-fit:contain;padding:8%}.members-badge>span{font-size:clamp(10px,1.3vw,15px)}.members-panel[data-phase="1"] .members-badge{filter:grayscale(1)}.members-panel[data-phase="2"] .members-badge{border-color:#bbffe3;background:radial-gradient(at 30% 20%,#538377,#283a42)}.badge-cheer{position:absolute;inset:0;pointer-events:none}.badge-cheer i{position:absolute;top:50%;left:50%;color:#ffdf83;font-size:clamp(17px,2.4vw,30px);animation:gw-burst 1.1s ease-out both}.badge-cheer i:nth-child(3n){color:#f9aee9}.badge-cheer i:nth-child(3n+1){color:#b3fff0}
+@media(max-width:700px){.members-badge{top:10%;right:8%;transform:rotate(5deg)}.members-copy p:last-child{max-width:98%}.cover-intro h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.members-0{transition:none}.badge-cheer i{animation:none;transform:translate(var(--dx),var(--dy))}}
 </style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一张</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
@@ -150,6 +154,17 @@ function gwPing(i){
  gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.075,t+.012);
  gain.gain.exponentialRampToValueAtTime(.001,t+.32);osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.34);
 }
+let advanceBeat=null;
+function bindBeats(count,draw,hint,instruction,finished){
+ let shown=0;
+ hint.setAttribute("aria-live","polite");
+ hint.textContent=instruction+"　0 / "+count;
+ advanceBeat=()=>{
+   if(shown===count)return;
+   activate();draw(shown++);
+   hint.textContent=shown===count?finished:instruction+"　"+shown+" / "+count;
+ };
+}
 function goldenWeek(){
  const section=e("section","gw-show"), stack=e("div","gw-stack"), charts=e("div","gw-charts");
  const heading=e("header","gw-heading");heading.append(e("p","story-kicker","Q2　/　04.28 — 05.05"),e("h2","","黄金周 · 五场连播"));
@@ -165,9 +180,8 @@ function goldenWeek(){
    const img=e("img");img.alt="";img.onerror=()=>img.remove();img.src="https://i.ytimg.com/vi/"+v.id+"/mqdefault.jpg";
    node.append(img,e("span","",v.date+"　"+v.title));stack.append(node);return node;
  });
- const status=e("p","gw-status","五张直播封面，按开播顺序入场。"), replay=button("再叠一次","story-cta",()=>{activate();play()});
- status.setAttribute("aria-live","polite");
- const controls=e("div","gw-controls");controls.append(replay,status);
+ const status=e("p","gw-status"),hint=e("p","step-hint");
+ const controls=e("div","gw-controls");controls.append(status,hint);
  const board=e("div","gw-board");board.append(stack,charts);section.append(heading,board,controls);
  function fireworks(){
    if(reduced){status.append(" 😱");return}
@@ -178,30 +192,15 @@ function goldenWeek(){
    }
    setTimeout(()=>layer.remove(),1100);
  }
- async function play(){
-   if(replay.disabled)return;replay.disabled=true;
-   section.querySelector(".gw-fireworks")?.remove();
-   if(!section.isConnected)return;
-   const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-   sleeves.forEach(n=>n.hidden=true);
-   meters.forEach(({fill,value},i)=>{fill.style.transform="scaleY(0)";value.textContent=i?"0 曲次":"0:00:00"});
-   let seconds=0,songs=0;
-   for(const [i,v] of gwBroadcasts.entries()){
-     if(!section.isConnected)return;
-     sleeves[i].hidden=false;
-     if(!reduced)await pause(330);
-     if(!section.isConnected)return;
-     seconds+=v.seconds;songs+=v.songs;
-     meters[0].fill.style.transform="scaleY("+seconds/totals[0]+")";meters[1].fill.style.transform="scaleY("+songs/totals[1]+")";
-     meters[0].value.textContent=gwClock(seconds);meters[1].value.textContent=songs+" 曲次";
-     status.textContent=v.date+"　"+v.title+"　+"+gwClock(v.seconds)+" / +"+v.songs+" 曲次";
-     gwPing(i);await pause(reduced?220:440);
-   }
-   if(!section.isConnected)return;
-   status.textContent="五场叠满！11 小时 17 分 18 秒，54 曲次。";fireworks();
-   replay.disabled=false;replay.textContent="再叠一次";
- }
- requestAnimationFrame(()=>{if(section.isConnected)play()});
+ let seconds=0,songs=0;
+ bindBeats(sleeves.length,i=>{
+   const v=gwBroadcasts[i];sleeves[i].hidden=false;seconds+=v.seconds;songs+=v.songs;
+   meters[0].fill.style.transform="scaleY("+seconds/totals[0]+")";meters[1].fill.style.transform="scaleY("+songs/totals[1]+")";
+   meters[0].value.textContent=gwClock(seconds);meters[1].value.textContent=songs+" 曲次";
+   status.textContent=v.date+"　"+v.title+"　+"+gwClock(v.seconds)+" / +"+v.songs+" 曲次";
+   gwPing(i);
+   if(i===sleeves.length-1){status.textContent="五场叠满！11 小时 17 分 18 秒，54 曲次。";fireworks()}
+ },hint,"轻点空白处，放下一场直播","5 / 5");
  return section;
 }
 const q3Start=q2Start+q2Scenes.length;
@@ -242,24 +241,30 @@ function membershipCard(){
    ["10.19","会员恢复","欢迎回来，LILIANS！","等待了 33 天，会员终于重新开放。"]
  ];
  const panel=e("section","members-panel"),stage=e("div","members-stage");
+ const intro=e("div","members-intro");intro.append(e("p","story-kicker","LILIANS　/　2026"),e("h2","","LILIANS 会员记事"));stage.append(intro);
+ const badge=e("figure","members-badge"),badgeLabel=e("span","","会员标记 · 1:1");
+ badge.append(badgeLabel);if(ASSETS.memberBadge){const img=e("img");img.alt="LILIANS 会员标记";img.onload=()=>badgeLabel.hidden=true;img.onerror=()=>img.remove();img.src=ASSETS.memberBadge;badge.append(img)}
  const layers=states.map(([date,label,title,detail],i)=>{
-   const layer=e("article","members-layer members-"+i);
-   const artwork=e("div","members-art");artwork.setAttribute("aria-hidden","true");
-   const image=e("img");image.alt="";image.src=ASSETS.memberBadge||"https://i.ytimg.com/vi/hTe7PMmMXxg/hqdefault.jpg";image.onerror=()=>image.remove();artwork.append(image);
-   const copy=e("div","members-copy");copy.append(e("p","story-kicker","LILIANS　/　2026"),e("time","",date),e("small","",label),e("h2","",title),e("p","",detail));layer.append(artwork,copy);stage.append(layer);return layer;
+   const layer=e("article","members-layer members-"+i);layer.setAttribute("aria-hidden","true");
+   const copy=e("div","members-copy");copy.append(e("p","story-kicker","LILIANS　/　2026"),e("time","",date),e("small","",label),e("h2","",title),e("p","",detail));layer.append(copy);stage.append(layer);return layer;
  });
- const controls=e("div","members-controls"),phases=e("div","members-phases");let timer;
- const keys=states.map(([date,label],i)=>{const key=button(label,"story-data",()=>show(i,false));key.setAttribute("aria-label",date+" "+label);phases.append(key);return key});
- const replay=button("重播","story-data",()=>show(0,true));
- const music=button("▶ 纪念歌回","story-data",()=>{if(timer)clearTimeout(timer);openAudio("会员开设纪念歌回","hTe7PMmMXxg",0,undefined,"直播回放")});
- controls.append(phases,replay,music);panel.append(stage,controls);
- function show(i,advance){
-   clearTimeout(timer);
-   layers.forEach((layer,j)=>{layer.classList.toggle("laid",j<=i);layer.setAttribute("aria-hidden",String(i!==j));keys[j].setAttribute("aria-pressed",String(i===j))});
+ stage.append(badge);
+ const hint=e("p","step-hint"),controls=e("div","members-controls");
+ const music=button("▶ 纪念歌回","story-data",()=>openAudio("会员开设纪念歌回","hTe7PMmMXxg",0,undefined,"直播回放"));
+ controls.append(hint,music);panel.append(stage,controls);
+ bindBeats(states.length,i=>{
+   intro.setAttribute("aria-hidden","true");
+   stage.querySelector(".badge-cheer")?.remove();
+   layers.forEach((layer,j)=>{layer.classList.toggle("laid",j<=i);layer.setAttribute("aria-hidden",String(i!==j))});
    panel.dataset.phase=i;
-   if(advance&&i<2)timer=setTimeout(()=>{if(panel.isConnected)show(i+1,true)},i===0?2400:2700);
- }
- show(0,true);return panel;
+   if(i===1)return;
+   const cheer=e("div","badge-cheer");cheer.setAttribute("aria-hidden","true");
+   const glyphs=i===0?["✦","◆","✧"]:["✧","♥","✦"];
+   for(let j=0;j<20;j++){const angle=j*Math.PI/10,bit=e("i","",glyphs[j%3]),dist=42+(j%4)*15;
+     bit.style.setProperty("--dx",Math.cos(angle)*dist+"px");bit.style.setProperty("--dy",Math.sin(angle)*dist+"px");bit.style.setProperty("--spin",(j%2?35:-45)+"deg");cheer.append(bit)}
+   badge.append(cheer);setTimeout(()=>cheer.remove(),1250);
+ },hint,"轻点空白处，翻开会员记事","会员已恢复　3 / 3");
+ return panel;
 }
 function seasonCard(){
  const isSummer=page<q4Start, item=isSummer?summer[page-q3Start]:autumn[page-q4Start];
@@ -302,12 +307,12 @@ function annualSleeves(){
  const section=e('section','spring-sleeves');
  const stack=e('div','sleeve-stack');
  stack.setAttribute('aria-label','翻唱 MV 封面');
- const note=e('div','sleeve-note');
+ const note=e('div','sleeve-note');note.hidden=true;
  note.append(e('p','story-kicker','2026.01 — 11　/　COVER MV'),e('h2','','年度翻唱 · 八首'));
  const list=e('ol','sleeve-tracks');
  annualCovers.forEach(([date,title,id],i)=>{
    const sleeve=e('figure','falling-sleeve');
-   sleeve.style.setProperty('--i',i);
+   sleeve.hidden=true;sleeve.style.setProperty('--i',i);
    const picture=e('div','sleeve-image'),image=e('img');
    image.alt='';image.onerror=()=>image.remove();
    image.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
@@ -317,7 +322,14 @@ function annualSleeves(){
    const li=e('li'),link=button(title,'track-play',()=>openAudio(title,id,0,undefined,'翻唱 MV'));
    li.append(e('time','',date),link);list.append(li);
  });
- note.append(list);section.append(stack,note);return section;
+ const hint=e("p","step-hint"),intro=e("div","cover-intro");
+ intro.append(e("p","story-kicker","2026　/　COVER MV"),e("h2","","年度翻唱"));
+ note.append(list);section.append(stack,intro,note,hint);
+ bindBeats(annualCovers.length,i=>{
+   stack.children[i].hidden=false;
+   if(i===annualCovers.length-1){intro.hidden=true;note.hidden=false}
+ },hint,"轻点空白处，放下一张封面","八张封面已集齐　8 / 8");
+ return section;
 }
 function q1Scene(){
  const scene=q1Scenes[page],section=e("section","qstage "+scene.layout);
@@ -454,6 +466,7 @@ const q=id=>document.getElementById(id);
 
 let last='', previous=['home',0];
 function render(){
+ advanceBeat=null;
   chart?.destroy();chart=null;
   const home=route==='home',over=route==='overview',s=route==='story',total=s?storyCount:9,key=route+page;
   const changed=key!==last,dir=last.startsWith(route)&&Number(last.slice(route.length))>page?-1:1;
@@ -579,6 +592,21 @@ function clearMedia(){
   film.replaceChildren();
   $("#sound").classList.remove("play");
 };
+// Advance one reveal per background tap. Native controls keep their own actions.
+const interactiveTarget="button,a,input,select,textarea,summary,dialog,iframe,[role=button],.leaving";
+let press=null,dragged=false;
+document.addEventListener("pointerdown",ev=>{press=[ev.clientX,ev.clientY];dragged=false},{passive:true});
+document.addEventListener("pointermove",ev=>{if(press&&Math.hypot(ev.clientX-press[0],ev.clientY-press[1])>12)dragged=true},{passive:true});
+document.addEventListener("pointercancel",()=>{press=null;dragged=true});
+document.addEventListener("pointerup",()=>{press=null});
+document.addEventListener("click",ev=>{
+ if(!advanceBeat||dragged||ev.defaultPrevented||sheet.open||ev.target.closest(interactiveTarget)||window.getSelection()?.toString())return;
+ advanceBeat();
+});
+document.addEventListener("keydown",ev=>{
+ if(!advanceBeat||ev.repeat||ev.key!==" "||sheet.open||ev.target.closest(interactiveTarget))return;
+ ev.preventDefault();advanceBeat();
+});
 view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-song")){$("#sound").click();return}if(b.dataset.go){activate();return go(b.dataset.go)}if(b.dataset.clip!==undefined)return openClip(+b.dataset.clip);if(b.dataset.answer===undefined||answers[page]!==null)return;const a=+b.dataset.answer;answers[page]=a;tone("tap");render();const ok=a===quiz[page][3];tone(a===-1?"turn":ok?"yes":"no");pop(view.querySelector(".reveal"),25);if(ok)burst(view.querySelector(".reveal"));if(!ok&&a>=0&&!reduced)view.querySelector(".wrong")?.animate([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"none"}],210);view.querySelector(".reveal").scrollIntoView({block:"nearest",behavior:reduced?"instant":"smooth"})};
 $("#home").onclick=()=>go("home");$("#prev").onclick=()=>move(-1);$("#next").onclick=()=>move(1);window.addEventListener("keydown",e=>{if(!$("#clip").open&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}});let touch;stage.addEventListener("touchstart",e=>{touch=e.touches[0]},{passive:true});stage.addEventListener("touchend",e=>{if(!touch||e.target.closest(".ticket"))return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)move(dx<0?1:-1);touch=null},{passive:true});
 
