@@ -155,17 +155,17 @@ function gwPing(i){
  gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.075,t+.012);
  gain.gain.exponentialRampToValueAtTime(.001,t+.32);osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.34);
 }
-let advanceBeat=null;
+let advanceBeat=null,reverseBeat=null,beatPosition=0,restoreBeat=0,quizFromStory=false;
 function bindBeats(count,draw,hint,instruction,finished){
- let shown=0;
+ let shown=Math.min(restoreBeat,count);
  hint.setAttribute("aria-live","polite");
- hint.textContent=instruction+"　0 / "+count;
- advanceBeat=()=>{
-   if(shown===count)return false;
-   activate();draw(shown++);
-   hint.textContent=shown===count?finished+"　·　轻点翻页":instruction+"　"+shown+" / "+count;
-   return true;
- };
+ function paint(direction){
+   beatPosition=shown;draw(shown-1,direction);
+   hint.textContent=(shown===count?finished:instruction+"　"+shown+" / "+count)+"　·　左退 / 右进";
+ }
+ advanceBeat=()=>{if(shown===count)return false;activate();shown++;paint(1);return true};
+ reverseBeat=()=>{if(!shown)return false;shown--;paint(-1);return true};
+ paint(0);
 }
 function goldenWeek(){
  const section=e("section","gw-show"), stack=e("div","gw-stack"), charts=e("div","gw-charts");
@@ -194,15 +194,16 @@ function goldenWeek(){
    }
    setTimeout(()=>layer.remove(),1100);
  }
- let seconds=0,songs=0;
- bindBeats(sleeves.length,i=>{
-   const v=gwBroadcasts[i];sleeves[i].hidden=false;seconds+=v.seconds;songs+=v.songs;
+ bindBeats(sleeves.length,(i,direction)=>{
+   const v=gwBroadcasts[i],[seconds,songs]=gwBroadcasts.slice(0,i+1).reduce(([t,n],b)=>[t+b.seconds,n+b.songs],[0,0]);
+   sleeves.forEach((node,j)=>node.hidden=j>i);
+   section.querySelector(".gw-fireworks")?.remove();
    meters[0].fill.style.transform="scaleY("+seconds/totals[0]+")";meters[1].fill.style.transform="scaleY("+songs/totals[1]+")";
    meters[0].value.textContent=gwClock(seconds);meters[1].value.textContent=songs+" 曲次";
-   status.textContent=v.date+"　"+v.title+"　+"+gwClock(v.seconds)+" / +"+v.songs+" 曲次";
-   gwPing(i);
-   if(i===sleeves.length-1){status.textContent="五场叠满！11 小时 17 分 18 秒，54 曲次。";fireworks()}
- },hint,"轻点空白处，放下一场直播","5 / 5");
+   status.textContent=!v?"":v.date+"　"+v.title+"　+"+gwClock(v.seconds)+" / +"+v.songs+" 曲次";
+   if(direction===1)gwPing(i);
+   if(i===sleeves.length-1){status.textContent="五场叠满！11 小时 17 分 18 秒，54 曲次。";if(direction===1)fireworks()}
+ },hint,"直播","5 / 5");
  return section;
 }
 const q3Start=q2Start+q2Scenes.length;
@@ -254,18 +255,18 @@ function membershipCard(){
  const hint=e("p","step-hint"),controls=e("div","members-controls");
  const music=button("▶ 纪念歌回","story-data",()=>openAudio("会员开设纪念歌回","hTe7PMmMXxg",0,undefined,"直播回放"));
  controls.append(hint,music);panel.append(stage,controls);
- bindBeats(states.length,i=>{
-   intro.setAttribute("aria-hidden","true");
+ bindBeats(states.length,(i,direction)=>{
+   intro.setAttribute("aria-hidden",String(i>=0));
    stage.querySelector(".badge-cheer")?.remove();
    layers.forEach((layer,j)=>{layer.classList.toggle("laid",j<=i);layer.setAttribute("aria-hidden",String(i!==j))});
    panel.dataset.phase=i;
-   if(i===1)return;
+   if(direction!==1||i===1)return;
    const cheer=e("div","badge-cheer");cheer.setAttribute("aria-hidden","true");
    const glyphs=i===0?["✦","◆","✧"]:["✧","♥","✦"];
    for(let j=0;j<20;j++){const angle=j*Math.PI/10,bit=e("i","",glyphs[j%3]),dist=42+(j%4)*15;
      bit.style.setProperty("--dx",Math.cos(angle)*dist+"px");bit.style.setProperty("--dy",Math.sin(angle)*dist+"px");bit.style.setProperty("--spin",(j%2?35:-45)+"deg");cheer.append(bit)}
    badge.append(cheer);setTimeout(()=>cheer.remove(),1250);
- },hint,"轻点空白处，翻开会员记事","会员已恢复　3 / 3");
+ },hint,"会员记事","会员已恢复　3 / 3");
  return panel;
 }
 function seasonCard(){
@@ -328,9 +329,9 @@ function annualSleeves(){
  intro.append(e("p","story-kicker","2026.01.03 — 09.19"),e("h2","","年度翻唱"));
  const captions=e('div','cover-captions');note.append(list);captions.append(intro,note);section.append(stack,captions,hint);
  bindBeats(annualCovers.length,i=>{
-   stack.children[i].hidden=false;
-   if(i===annualCovers.length-1){intro.hidden=true;note.inert=false}
- },hint,"轻点空白处，放下一张封面","八张封面已集齐　8 / 8");
+   Array.from(stack.children).forEach((el,j)=>el.hidden=j>i);
+   intro.hidden=i===annualCovers.length-1;note.inert=!intro.hidden;
+ },hint,"翻唱封面","八张封面已集齐　8 / 8");
  return section;
 }
 function q1Scene(){
@@ -375,7 +376,7 @@ const max=Math.max(...vals),x=j=>20+j*260/(labels.length-1),y=v=>155-v/max*125;
 const marks=type==="line"?ds.map((d,k)=>{const path=d.data.map((v,j)=>x(j)+','+y(v)).join(' ');return '<polygon points="20,155 '+path+' 280,155" fill="'+colors[k]+'" opacity=".12"/><polyline points="'+path+'" stroke="'+colors[k]+'" stroke-width="3" fill="none"/>'}).join(''):vals.map((v,j)=>'<rect x="'+(x(j)-10)+'" y="'+y(v)+'" width="20" height="'+(155-y(v))+'" rx="3" fill="'+ds[0].backgroundColor[j]+'"/><text x="'+x(j)+'" y="'+(y(v)-5)+'">'+v+'</text>').join('');
 box.innerHTML='<svg viewBox="0 0 300 185" style="width:100%;height:100%;fill:#d9e6fa;font:10px sans-serif;text-anchor:middle">'+marks+labels.map((l,j)=>'<text x="'+x(j)+'" y="174">'+l+'</text>').join('')+'</svg>';return}
 Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#ccd9ee";chart=new Chart(canvas,{type,data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?"y":"x",animation:reduced?false:{duration:500},plugins:{legend:{display:type==="line"||type==="doughnut"}},scales:type==="doughnut"?{}:{x:{grid:{color:"#ffffff12"}},y:{beginAtZero:true,grid:{color:"#ffffff12"}}}}})}
-function question(){const [name,q,opts,correct,fact]=quiz[page],a=answers[page];return '<div class="eyebrow">QUIZ '+String(page+1).padStart(2,"0")+' / 08 · '+name+'</div><h2>'+q+'</h2><div class="options">'+opts.split("|").map((s,j)=>'<button data-answer="'+j+'" '+(a===null?'':'disabled class="'+(j===correct?'right':a===j?'wrong':'')+'"')+'><b>'+String.fromCharCode(65+j)+'</b>'+s+'</button>').join("")+'</div>'+(a===null?'<button class="skip" data-answer="-1">直接看答案</button>':'<article class="panel reveal"><small>'+ (a===-1?'答案揭晓':a===correct?'✧ 答对了':'正确答案 · '+opts.split("|")[correct])+'</small><h3>'+fact+'</h3>'+visual(page)+(clips[page]||[]).map((c,j)=>'<button data-clip="'+j+'">▶ 听 15 秒原声切片 · '+c[0]+'</button>').join("")+'</article>')}
+function question(){const [name,q,opts,correct,fact]=quiz[page],a=answers[page];return '<div class="eyebrow">QUIZ '+String(page+1).padStart(2,"0")+' / 08 · '+name+'</div><h2>'+q+'</h2><div class="options">'+opts.split("|").map((s,j)=>'<button data-answer="'+j+'" '+(a===null?'':'disabled class="'+(j===correct?'right':a===j?'wrong':'')+'"')+'><b>'+String.fromCharCode(65+j)+'</b>'+s+'</button>').join("")+'</div>'+(a===null?'<p class="step-hint">选一个答案后，轻点右半屏继续。</p>':'<article class="panel reveal"><small>'+ (a===-1?'答案揭晓':a===correct?'✧ 答对了':'正确答案 · '+opts.split("|")[correct])+'</small><h3>'+fact+'</h3>'+visual(page)+(clips[page]||[]).map((c,j)=>'<button data-clip="'+j+'">▶ 听 15 秒原声切片 · '+c[0]+'</button>').join("")+'</article>')}
 function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">LILIANS / 2026</div><article class="ticket"><small>💠 LILIANS 浓度结算卡 👾</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?'刚推开咖啡厅门的新朋友':n<6?'周末常驻 LILIANS':'lilia 2026 歌单活字典')+'</h2>'+(n>=6?'<small>骨灰级 LILIANS👾</small>':'')+'<div class="stats">'+[["629","曲次"],["388","不重复曲目"],["2475","纯唱"],["58","场歌回"],["Espresso","单曲王 · 7 次"],["Vaundy","真爱歌手 · 40 次"]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'+entry("reset","↻","重新挑战 Quiz","重置本轮成绩")+entry("story","✧","去逛 2026 时间线","四季舞台记录")}
   const card=view, spark='✦', d=window.RECAP, max=Math.max(...monthly);
 const q=id=>document.getElementById(id);
@@ -468,7 +469,7 @@ const q=id=>document.getElementById(id);
 
 let last='', previous=['home',0];
 function render(){
- advanceBeat=null;
+ advanceBeat=reverseBeat=null;beatPosition=0;
   chart?.destroy();chart=null;
   const home=route==='home',over=route==='overview',s=route==='story',total=s?storyCount:9,key=route+page;
   const changed=key!==last,dir=last.startsWith(route)&&Number(last.slice(route.length))>page?-1:1;
@@ -498,15 +499,15 @@ function render(){
   }
   const backdrop=e('div','recap-backdrop');backdrop.setAttribute('aria-hidden','true');backdrop.append(e('div','story-orbit'),stars(page+1,home?24:14));card.replaceChildren(backdrop,inner);applyAssets();plot();
   if(changed){card.scrollTop=0;if(last&&motion()){lightPass(dir);card.animate([{opacity:0,transform:'translateX('+(dir*14)+'%) scale(.96) rotate('+(dir*4)+'deg)'},{opacity:1,transform:'none'}],{duration:510,easing:ease,fill:'backwards'})}inner.querySelectorAll('.row,.options button').forEach((n,j)=>sweep(n,100+j*45))}
-  last=key;$("#overview").textContent=over?'返回故事':'数据全览';$("#nav").hidden=home||over;$("#progress").replaceChildren();
+  restoreBeat=0;last=key;$("#overview").textContent=over?'返回故事':'数据全览';$("#nav").hidden=home||over;$("#progress").replaceChildren();
   if(!home&&!over)for(let j=0;j<total;j++){const b=button('','',()=>{page=j;render();card.focus({preventScroll:true})});b.setAttribute('aria-label','第 '+(j+1)+' 张');b.setAttribute('aria-current',String(j===page));b.classList.toggle('past',j<page);b.disabled=!s&&answers.slice(0,j).includes(null);$("#progress").append(b)}
-  $("#next").disabled=false;$("#next").textContent=s&&page===total-1?'去玩 Quiz':s&&page===coverPage-1?'年度翻唱':s&&page===coverPage?'年度合作':route==='quiz'&&page===8?'去逛时间线':'下一张';$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  $("#next").disabled=choicePending();$("#next").textContent=s&&page===total-1?'去玩 Quiz':s&&page===coverPage-1?'年度翻唱':s&&page===coverPage?'年度合作':route==='quiz'&&page===8?'去逛时间线':'下一张';$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
 view.querySelectorAll("[data-num]").forEach(el=>{const v=+el.dataset.num,t=performance.now();function tick(now){if(!el.isConnected)return;const p=reduced?1:Math.min(1,(now-t)/760),n=Math.round(v*(1-(1-p)**3));el.textContent=v===2475?Math.floor(n/60)+"h "+n%60+"m":n;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
 const ticket=view.querySelector(".ticket");if(ticket&&!reduced){ticket.onpointermove=e=>{const r=ticket.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ticket.style.transform='perspective(800px) rotateX('+((.5-y)*10)+'deg) rotateY('+((x-.5)*12)+'deg)';ticket.style.setProperty("--x",x*100+"%");ticket.style.setProperty("--y",y*100+"%")};ticket.onpointerleave=ticket.onpointerup=()=>ticket.style.transform=""}}
 
-$("#overview").onclick=()=>{if(route==='overview'){[route,page]=previous;render()}else{previous=[route,page];go('overview')}};
-function go(r){if(r==="reset"){answers.fill(null);r="quiz"}route=r;page=0;render();view.focus({preventScroll:true});tone("turn")}
-function move(d){if(route==="overview"||route==="home"||$("#clip").open)return;if(d<0&&page===0)return go("home");if(d>0&&$("#next").disabled)return;if(d>0&&page===(route==="story"?storyCount-1:8))return go(route==="story"?"quiz":"story");page+=d;render();view.focus({preventScroll:true});tone(route==="quiz"&&page===8?"end":"turn")}
+$("#overview").onclick=()=>{if(route==='overview'){[route,page]=previous;restoreBeat=previous[2]||0;render()}else{previous=[route,page,beatPosition];go('overview')}};
+function go(r){if(r==="quiz"||r==="reset")quizFromStory=route==="story";if(r==="reset"){answers.fill(null);r="quiz"}route=r;page=0;render();view.focus({preventScroll:true});tone("turn")}
+function move(d){if(route==="overview"||route==="home"||$("#clip").open)return;if(d<0&&page===0){if(route==="quiz"&&quizFromStory){route="story";page=storyCount-1;render();return}return go("home")}if(d>0&&$("#next").disabled)return;if(d>0&&page===(route==="story"?storyCount-1:8))return go(route==="story"?"quiz":"story");page+=d;if(d<0)restoreBeat=Infinity;render();view.focus({preventScroll:true});tone(route==="quiz"&&page===8?"end":"turn")}
 function tone(kind){if(muted||!ctx)return;const freqs={turn:[390,590],tap:[640],yes:[523,659,784],no:[196,165],end:[392,494,587,784]}[kind];freqs.forEach((f,j)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*(kind==="yes"?.014:.055);o.type=kind==="turn"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.043,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.21)})}
 function activate(){
   if(!ctx && window.AudioContext) ctx=new AudioContext();
@@ -595,13 +596,17 @@ function clearMedia(){
   $("#sound").classList.remove("play");
 };
 // Advance one reveal per background tap. Native controls keep their own actions.
+function choicePending(){return route==='home'||(route==='quiz'&&(page===8||answers[page]===null))}
 function forward(){
- if(sheet.open)return;
+ if(sheet.open||choicePending())return;
  if(advanceBeat?.())return;
- if(route==='home'){activate();go('story');return}
  if(route==='overview'){$("#overview").click();return}
- if(route==='quiz'&&page<8&&answers[page]===null){view.querySelector('.skip')?.click();return}
  move(1);
+}
+function backward(){
+ if(sheet.open||reverseBeat?.())return;
+ if(route==='overview'){$("#overview").click();return}
+ move(-1);
 }
 const interactiveTarget="button,a,input,select,textarea,summary,dialog,iframe,[role=button],.leaving";
 let press=null,dragged=false;
@@ -611,14 +616,14 @@ document.addEventListener("pointercancel",()=>{press=null;dragged=true});
 document.addEventListener("pointerup",()=>{press=null});
 document.addEventListener("click",ev=>{
  if(dragged||ev.defaultPrevented||sheet.open||ev.target.closest(interactiveTarget)||window.getSelection()?.toString())return;
- forward();
+ ev.clientX<window.innerWidth/2?backward():forward();
 });
 document.addEventListener("keydown",ev=>{
  if(ev.repeat||ev.key!==" "||sheet.open||ev.target.closest(interactiveTarget))return;
  ev.preventDefault();forward();
 });
 view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-song")){$("#sound").click();return}if(b.dataset.go){activate();return go(b.dataset.go)}if(b.dataset.clip!==undefined)return openClip(+b.dataset.clip);if(b.dataset.answer===undefined||answers[page]!==null)return;const a=+b.dataset.answer;answers[page]=a;tone("tap");render();const ok=a===quiz[page][3];tone(a===-1?"turn":ok?"yes":"no");pop(view.querySelector(".reveal"),25);if(ok)burst(view.querySelector(".reveal"));if(!ok&&a>=0&&!reduced)view.querySelector(".wrong")?.animate([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"none"}],210);view.querySelector(".reveal").scrollIntoView({block:"nearest",behavior:reduced?"instant":"smooth"})};
-$("#home").onclick=()=>go("home");$("#prev").onclick=()=>move(-1);$("#next").onclick=forward;window.addEventListener("keydown",e=>{if(!$("#clip").open&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();e.key==="ArrowLeft"?move(-1):forward()}});let touch;stage.addEventListener("touchstart",e=>{touch=e.target.closest(interactiveTarget)?null:e.touches[0]},{passive:true});stage.addEventListener("touchend",e=>{if(!touch||e.target.closest(".ticket"))return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)dx<0?forward():move(-1);touch=null},{passive:true});
+$("#home").onclick=()=>go("home");$("#prev").onclick=backward;$("#next").onclick=forward;window.addEventListener("keydown",e=>{if(!$("#clip").open&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();e.key==="ArrowLeft"?backward():forward()}});let touch;stage.addEventListener("touchstart",e=>{touch=e.target.closest(interactiveTarget)?null:e.touches[0]},{passive:true});stage.addEventListener("touchend",e=>{if(!touch||e.target.closest(".ticket"))return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)dx<0?forward():backward();touch=null},{passive:true});
 
 const chapter=new URLSearchParams(location.search).get('chapter');
 if(['q1','q2','q3','q4','covers','collabs','members'].includes(chapter)){route='story';page=chapter==='members'?q3Start+summer.findIndex(item=>item.form==='membership'):chapter==='q4'?q4Start:chapter==='q3'?q3Start:chapter==='q2'?q2Start:chapter==='covers'?coverPage:chapter==='collabs'?collabPage:0}
