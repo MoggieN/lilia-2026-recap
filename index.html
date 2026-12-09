@@ -68,6 +68,9 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 .twovoices,.release{background:linear-gradient(106deg,#443251 0 49.8%,#a792c1 50%,#253b52 50.2%)}.twovoices .season-head,.release .season-head{grid-column:1/-1}.twovoices .shot0,.release .shot0{grid-column:1/7;transform:rotate(-2deg)}.twovoices .shot1,.release .shot1{grid-column:7/13;transform:rotate(2deg)}.release{--season:#ffcfaa;background:radial-gradient(ellipse at 76% 60%,#794a67,#35273f 73%)}.release .season-face{border:4px solid #e4c9db}
 .lantern{--season:#ffce94;background:radial-gradient(ellipse at 30% 45%,#7e4c52,#30263f 75%)}.lantern .shot0,.sides .shot0{grid-column:7/13;grid-row:1/3}.lantern .shot1,.sides .shot1{grid-column:2/6}.lantern .shot1 .season-face,.sides .shot1 .season-face{aspect-ratio:2.7}.sides{background:repeating-linear-gradient(0deg,#342c41 0 24px,#51465a 25px 26px)}.sides .shot0{transform:rotate(3deg)}.festival.season-card{--season:#ffdcaa;background:linear-gradient(90deg,#432f40 0 66%,#634b36 66%);border-radius:10px}.festival .season-head{grid-column:1/9}.festival .shot0{grid-column:9/13;grid-row:1/3;border-left:2px dashed #efd4ac;padding-left:10px}.festival .shot0 .season-face{aspect-ratio:3/5}.festival .shot1{grid-column:1/9}
 @media(max-width:700px){.season-card{gap:9px;padding:13px}.season-card .season-head{grid-column:1/-1;grid-row:1}.season-card .shot0{grid-column:1/8;grid-row:2}.season-card .shot1{grid-column:8/13;grid-row:2}.season-face{aspect-ratio:5/4}.season-head .story-kicker{margin-bottom:6px}.twovoices .shot0,.release .shot0{grid-column:1/7}.twovoices .shot1,.release .shot1{grid-column:7/13}.season-shot figcaption{font-size:.7rem}.lantern .shot1 .season-face,.sides .shot1 .season-face{aspect-ratio:1}.season-face .qplay{font-size:11px}}
+
+.sleeve-stack .falling-sleeve{width:61%}.falling-sleeve:nth-child(5){--x:10%;--y:38%}.falling-sleeve:nth-child(6){--turn:5deg;--angle:5deg;--x:27%;--y:44%}.falling-sleeve:nth-child(7){--angle:-10deg;--x:17%;--y:50%}.falling-sleeve:nth-child(8){--angle:6deg;--x:29%;--y:55%}.sleeve-note{animation-delay:2.62s}
+.annual-collabs{max-width:900px;margin:auto}.annual-collabs h2{font-size:clamp(28px,4vw,54px);line-height:1.07;margin:.25em 0}.collab-intro{font-size:clamp(13px,1.4vw,17px);max-width:38em}.collab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}.collab-tile{padding:0;position:relative;isolation:isolate;aspect-ratio:2.55;background:radial-gradient(at 40% 20%,#796386,#30273f);border:1px solid #cfbad6;border-radius:8px;overflow:hidden;cursor:pointer;color:white;text-align:left}.collab-tile img{width:100%;height:100%;object-fit:cover}.collab-label{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;gap:8px;padding:16px 10px 6px;background:linear-gradient(transparent,#170e22ed)}.collab-label time{font-size:.72rem}.collab-label span{margin-left:auto}.collab-label b{font-size:clamp(13px,1.8vw,21px)}@media(max-width:700px){.collab-tile{aspect-ratio:1.22}.collab-label{flex-wrap:wrap;gap:3px 5px}.collab-label time{flex-basis:100%}.sleeve-tracks li{padding:.15em 0}}
 </style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一张</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
@@ -106,15 +109,17 @@ const q1Scenes=[
  {day:"02.10",layout:"duet",label:"3D Collaboration LIVE",title:"lilia × エルセ",copy:"首次 3D 联动 LIVE，两人同台演唱。",media:"L1KzGtXeMhc",frames:["联动回放封面","双人同台"]},
  {day:"03.15",layout:"admit",label:"春季舞台",title:"CONNECT V Fes",copy:"3 月 15 日登台，3 月 17 日回到频道，聊起这次演出的感想。",frames:["春 Fes 舞台","演出海报"]}
 ];
-const springCovers=[
+const annualCovers=[
  ["01.03","星座になれたら","BRTKqbWU1ss"],
  ["01.24","プロポーズ","BeOtUT-IglU"],
  ["02.14","One Last Kiss","2Kv4LbrTKHE"],
  ["02.28","法螺話","DujPjYNiY-k"],
- ["03.21","春を告げる","KWmGX3ZTZEM"]
+ ["03.21","春を告げる","KWmGX3ZTZEM"],
+ ["04.25","私は、私達は","blSCArL5GJw"],
+ ["06.06","オノマトペ","xeVrU-xMA3o"],
+ ["09.19","夏灯篭","XuKgRTao4YA"]
 ];
-const coverPage=q1Scenes.length;
-const q2Start=coverPage+1;
+const q2Start=q1Scenes.length;
 const gwBroadcasts=[
  {date:"04.28",title:"お話タイム",id:"SX6xnM2IoAc",seconds:7288,songs:0},
  {date:"05.01",title:"平成アニソン歌枠",id:"yT_4-Rv-9Bo",seconds:9290,songs:22},
@@ -125,11 +130,7 @@ const gwBroadcasts=[
 const q2Scenes=[
  {type:"goldenweek"},
  {type:"monthend",title:"五月总结",text:"六场歌回唱了 91 曲次，与九月并列全年最高。其中 51 首是这一年首次唱到的歌。",frames:[["91","五月总曲次","五月歌回合影"],["51","年内首次演唱的歌曲","五月歌单"]]},
- {type:"credits",title:"两场同台，两支翻唱",frames:[
- ["3D LIVE","05.16 · あまねもも × lilia","あまねもも × lilia","7V_Bjmi9poY","3D LIVE"],
- ["3D LIVE","06.06 · 皇 美緒奈 × lilia","皇 美緒奈 × lilia","3KNU8ugS9rM","3D LIVE"],
- ["私は、私達は","04.25 · 私は、私達は","私は、私達は","blSCArL5GJw","翻唱 MV"],
- ["オノマトペ","06.06 · オノマトペ","オノマトペ","xeVrU-xMA3o","翻唱 MV"]]}
+
 ];
 function gwClock(seconds){
  return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map((n,i)=>i?String(n).padStart(2,"0"):n).join(":");
@@ -198,19 +199,36 @@ function goldenWeek(){
 const q3Start=q2Start+q2Scenes.length;
 const summer=[
  {form:"concert",date:"07.31",title:"lilia’s Birthday Concert 2026",text:"七月的最后一天，lilia 为自己办了一场生日演唱会。8 月 2 日，她回到频道聊起那天的舞台。",shots:[["生日演唱会主视觉","","","q3BirthdayLive"],["08.02　演唱会感想","rV1Tp2z0PlI","杂谈回放"]]},
- {form:"club",date:"08.30",title:"Be my LILIANS 👾",text:"频道会员开启。9 月 3 日，lilia 把开设纪念唱成了一场歌回。",shots:[["09.03　会员开设纪念歌回","hTe7PMmMXxg","直播回放"],["LILIANS 会员徽章","","","memberBadge"]]},
- {form:"twovoices",date:"09.12",title:"浠 Mizuki × lilia",text:"两人的声音在同一座 3D 舞台相遇。",shots:[["3D Singing Collaboration LIVE","qRzHc5sV5pk","3D LIVE"],["双人舞台合照","","","mizukiPhoto"]]},
- {form:"lantern",date:"09.16 — 09.19",title:"九月的《夏灯篭》",text:"会员在开通 17 天后按下暂停键。三天后，翻唱《夏灯篭》发布。",shots:[["09.19　夏灯篭","XuKgRTao4YA","翻唱 MV"],["MV 美术细节","","","summerArt"]]}
+ {form:"club",date:"08.30",title:"Be my LILIANS 👾",text:"8 月 30 日开通会员，9 月 3 日唱了开设纪念歌回。9 月 16 日，LILIANS 暂停。",shots:[["09.03　会员开设纪念歌回","hTe7PMmMXxg","直播回放"],["LILIANS 会员徽章","","","memberBadge"]]},
 ];
 const autumn=[
  {form:"sides",date:"10.01",title:"只唱 Vaundy 的一晚",text:"十月的第一场限定歌枠，把整晚的歌单留给一位原唱。",shots:[["Vaundy 限定歌枠","j2Mffc6ydZA","直播回放"],["当晚歌单","","","vaundySet"]]},
  {form:"club",date:"10.19 — 10.20",title:"会员回来了",text:"暂停 33 天后，LILIANS 恢复。第二天，lilia 接下秋 Fes 歌枠接力的第一棒。",shots:[["10.20　秋 Fes 歌枠接力","ATASOZ20Ado","直播回放"],["LILIANS 会员徽章","","","memberBadge"]]},
  {form:"release",date:"10.25",title:"Anyway I Want",text:"出道一周年这天，lilia 在频道庆祝周年，也发布了自己的第一首原创曲。",shots:[["一周年纪念配信","60j_zmZOqIw","直播回放"],["首支原创曲 · Anyway I Want","Xz9SsGCdJMY","原创曲 MV"]]},
- {form:"twovoices",date:"10.26",title:"Figaro × lilia",text:"一周年的第二天，两人同台，唱完今年第五场 3D 联动。",shots:[["3D 歌コラボ LIVE","JcT90JkX-iQ","3D LIVE"],["双人舞台合照","","","figaroPhoto"]]},
  {form:"festival",date:"11.07",title:"CONNECT V Fes 2026 秋",text:"秋葉原エンタス，第 1 部。11 月 11 日的感想杂谈，为这段线下舞台记忆收尾。",shots:[["秋 Fes · 第 1 部海报","","","q4AutumnFes"],["秋叶原现场","","","autumnPhoto"]]}
 ];
 const q4Start=q3Start+summer.length;
-const storyCount=q4Start+autumn.length;
+const coverPage=q4Start+autumn.length;
+const collabPage=coverPage+1;
+const storyCount=collabPage+1;
+const collabs=[
+ ["05.16","あまねもも","7V_Bjmi9poY"],
+ ["06.06","皇 美緒奈","3KNU8ugS9rM"],
+ ["09.12","浠 Mizuki","qRzHc5sV5pk"],
+ ["10.26","Figaro","JcT90JkX-iQ"]
+];
+function annualCollabs(){
+ const section=e("section","annual-collabs");
+ section.append(e("p","story-kicker","2026　/　3D LIVE"),e("h2","","年度合作舞台"),e("p","collab-intro","从 2 月与エルセ的首次同台开始，lilia 全年完成五场 3D 联动。接下来的四位嘉宾，依次登台。"));
+ const grid=e("div","collab-grid");
+ collabs.forEach(([date,guest,id],i)=>{
+   const name=guest+" × lilia",tile=button("","collab-tile",()=>openAudio(name,id,0,undefined,"3D LIVE"));
+   const image=e("img");image.alt="";image.onerror=()=>image.remove();image.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";
+   const label=e("span","collab-label");label.append(e("time","",date),e("b","",guest),e("span","","▶"));
+   tile.setAttribute("aria-label","播放 "+date+" "+name);tile.append(image,label);grid.append(tile);if(motion())sweep(tile,100+i*135);
+ });
+ section.append(grid);return section;
+}
 function seasonCard(){
  const isSummer=page<q4Start, item=isSummer?summer[page-q3Start]:autumn[page-q4Start];
  const section=e("section","season-card "+item.form),head=e("header","season-head");
@@ -246,14 +264,14 @@ function q2Card(){
  if(motion()){sweep(heading.querySelector("h2"),165);if(scene.text)sweep(heading.lastChild,295)}
  return section;
 }
-function springSleeves(){
+function annualSleeves(){
  const section=e('section','spring-sleeves');
  const stack=e('div','sleeve-stack');
  stack.setAttribute('aria-label','翻唱 MV 封面');
  const note=e('div','sleeve-note');
- note.append(e('p','story-kicker','2026.01 — 03　/　COVER MV'),e('h2','','春天的五首翻唱'));
+ note.append(e('p','story-kicker','2026.01 — 11　/　COVER MV'),e('h2','','年度翻唱 · 八首'));
  const list=e('ol','sleeve-tracks');
- springCovers.forEach(([date,title,id],i)=>{
+ annualCovers.forEach(([date,title,id],i)=>{
    const sleeve=e('figure','falling-sleeve');
    sleeve.style.setProperty('--i',i);
    const picture=e('div','sleeve-image'),image=e('img');
@@ -419,8 +437,9 @@ function render(){
     const img=inner.querySelector('img');img.onerror=()=>{img.hidden=true};img.src=ASSETS.heroVisual||'https://i.ytimg.com/vi/Xz9SsGCdJMY/hqdefault.jpg';pop(inner.firstChild,100);
     if(motion())inner.querySelector('figure').animate([{transform:'translateX(25px) rotate(14deg) scale(.86)',opacity:0},{transform:'none',opacity:1}],{duration:850,delay:130,fill:'backwards',easing:ease});
   }else if(over){inner.append(numbers(),monthlySlide())}
-  else if(s&&page<coverPage){inner.append(q1Scene())}
-  else if(s&&page===coverPage){inner.append(springSleeves())}
+  else if(s&&page<q2Start){inner.append(q1Scene())}
+  else if(s&&page===coverPage){inner.append(annualSleeves())}
+  else if(s&&page===collabPage){inner.append(annualCollabs())}
   else if(s&&page>=q2Start&&page<q3Start){inner.append(q2Card())}
   else if(s){inner.append(seasonCard())}
   else{
@@ -432,7 +451,7 @@ function render(){
   if(changed){card.scrollTop=0;if(last&&motion()){lightPass(dir);card.animate([{opacity:0,transform:'translateX('+(dir*14)+'%) scale(.96) rotate('+(dir*4)+'deg)'},{opacity:1,transform:'none'}],{duration:510,easing:ease,fill:'backwards'})}inner.querySelectorAll('.row,.options button').forEach((n,j)=>sweep(n,100+j*45))}
   last=key;$("#overview").textContent=over?'返回故事':'数据全览';$("#nav").hidden=home||over;$("#progress").replaceChildren();
   if(!home&&!over)for(let j=0;j<total;j++){const b=button('','',()=>{page=j;render();card.focus({preventScroll:true})});b.setAttribute('aria-label','第 '+(j+1)+' 张');b.setAttribute('aria-current',String(j===page));b.classList.toggle('past',j<page);b.disabled=!s&&answers.slice(0,j).includes(null);$("#progress").append(b)}
-  $("#next").disabled=route==='quiz'&&page<8&&answers[page]===null;$("#next").textContent=s&&page===total-1?'去玩 Quiz':s&&page===coverPage-1?'翻唱 MV':s&&page===coverPage?'进入 Q2':s&&page===q3Start-1?'进入 Q3':s&&page===q4Start-1?'进入 Q4':route==='quiz'&&page===8?'去逛时间线':'下一张';$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  $("#next").disabled=route==='quiz'&&page<8&&answers[page]===null;$("#next").textContent=s&&page===total-1?'去玩 Quiz':s&&page===coverPage-1?'年度翻唱':s&&page===coverPage?'年度合作':s&&page===q2Start-1?'进入 Q2':s&&page===q3Start-1?'进入 Q3':s&&page===q4Start-1?'进入 Q4':route==='quiz'&&page===8?'去逛时间线':'下一张';$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
 view.querySelectorAll("[data-num]").forEach(el=>{const v=+el.dataset.num,t=performance.now();function tick(now){if(!el.isConnected)return;const p=reduced?1:Math.min(1,(now-t)/760),n=Math.round(v*(1-(1-p)**3));el.textContent=v===2475?Math.floor(n/60)+"h "+n%60+"m":n;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
 const ticket=view.querySelector(".ticket");if(ticket&&!reduced){ticket.onpointermove=e=>{const r=ticket.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ticket.style.transform='perspective(800px) rotateX('+((.5-y)*10)+'deg) rotateY('+((x-.5)*12)+'deg)';ticket.style.setProperty("--x",x*100+"%");ticket.style.setProperty("--y",y*100+"%")};ticket.onpointerleave=ticket.onpointerup=()=>ticket.style.transform=""}}
 
@@ -530,7 +549,7 @@ view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribu
 $("#home").onclick=()=>go("home");$("#prev").onclick=()=>move(-1);$("#next").onclick=()=>move(1);window.addEventListener("keydown",e=>{if(!$("#clip").open&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}});let touch;stage.addEventListener("touchstart",e=>{touch=e.touches[0]},{passive:true});stage.addEventListener("touchend",e=>{if(!touch||e.target.closest(".ticket"))return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)move(dx<0?1:-1);touch=null},{passive:true});
 
 const chapter=new URLSearchParams(location.search).get('chapter');
-if(['q1','q2','q3','q4','covers'].includes(chapter)){route='story';page=chapter==='q4'?q4Start:chapter==='q3'?q3Start:chapter==='q2'?q2Start:chapter==='covers'?coverPage:0}
+if(['q1','q2','q3','q4','covers','collabs'].includes(chapter)){route='story';page=chapter==='q4'?q4Start:chapter==='q3'?q3Start:chapter==='q2'?q2Start:chapter==='covers'?coverPage:chapter==='collabs'?collabPage:0}
 render();
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="if(document.querySelector('#plot'))plot()"></script>
