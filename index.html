@@ -84,7 +84,8 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 @media(max-width:700px){.members-badge{top:10%;right:8%;transform:rotate(5deg)}.members-copy p:last-child{max-width:98%}.cover-intro h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.members-0{transition:none}.badge-cheer i{animation:none;transform:translate(var(--dx),var(--dy))}}
 .cover-captions{display:grid;min-width:0;align-items:center}.cover-captions>*{grid-area:1/1}.cover-captions .sleeve-note[inert]{visibility:hidden;animation:none}.spring-sleeves .step-hint{min-height:2.8em;margin:0}.cover-captions .sleeve-note{animation-delay:0s}
-</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一张</button></footer></section><dialog id="clip" aria-labelledby="clipName">
+.gw-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.gw-status-slot{display:grid;align-items:start}.gw-status-slot>*{grid-area:1/1;line-height:1.5;overflow-wrap:anywhere}.gw-reserve{visibility:hidden;pointer-events:none;user-select:none}.gw-controls .step-hint{margin:0}.gw-board{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.gw-meter strong{font-variant-numeric:tabular-nums}.monthend .q2-face b{font-family:inherit;font-style:normal;font-weight:900;font-variant-numeric:tabular-nums}.end-actions{margin-top:1rem}.story-orbit{opacity:1;border-color:color-mix(in srgb,currentColor 19%,transparent)}.story-orbit:before,.story-orbit:after{border-color:inherit}.orbit-planet{position:absolute;translate:-50% -50%;width:var(--diam);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,var(--tint) 34%,#665177 83%);box-shadow:0 0 8px color-mix(in srgb,var(--tint) 60%,transparent);opacity:.82}.orbit-planet:first-child:after{content:"";position:absolute;inset:25% -34%;border:1px solid var(--tint);border-radius:50%;transform:rotate(-26deg)}
+</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button><button id="sound" class="story-data" aria-haspopup="dialog">◉ 试听</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
   <div class="audio-actions"><button id="mute" aria-pressed="false">静音</button></div>
@@ -183,7 +184,13 @@ function goldenWeek(){
    node.append(img,e("span","",v.date+"　"+v.title));stack.append(node);return node;
  });
  const status=e("p","gw-status"),hint=e("p","step-hint");
- const controls=e("div","gw-controls");controls.append(status,hint);
+ const controls=e("div","gw-controls"),slot=e("div","gw-status-slot");
+ const caption=v=>v.date+"　"+v.title+"　+"+gwClock(v.seconds)+" / +"+v.songs+" 曲次";
+ const complete="五场叠满！11 小时 17 分 18 秒，54 曲次。";
+ for(const line of [...gwBroadcasts.map(caption),complete+" 😱"]){
+   const reserve=e("p","gw-status gw-reserve",line);reserve.setAttribute("aria-hidden","true");slot.append(reserve)
+ }
+ slot.append(status);controls.append(slot,hint);
  const board=e("div","gw-board");board.append(stack,charts);section.append(heading,board,controls);
  function fireworks(){
    if(reduced){status.append(" 😱");return}
@@ -200,9 +207,9 @@ function goldenWeek(){
    section.querySelector(".gw-fireworks")?.remove();
    meters[0].fill.style.transform="scaleY("+seconds/totals[0]+")";meters[1].fill.style.transform="scaleY("+songs/totals[1]+")";
    meters[0].value.textContent=gwClock(seconds);meters[1].value.textContent=songs+" 曲次";
-   status.textContent=!v?"":v.date+"　"+v.title+"　+"+gwClock(v.seconds)+" / +"+v.songs+" 曲次";
+   status.textContent=v?caption(v):"";
    if(direction===1)gwPing(i);
-   if(i===sleeves.length-1){status.textContent="五场叠满！11 小时 17 分 18 秒，54 曲次。";if(direction===1)fireworks()}
+   if(i===sleeves.length-1){status.textContent=complete;if(direction===1)fireworks()}
  },hint,"直播","5 / 5");
  return section;
 }
@@ -296,7 +303,7 @@ function q2Card(){
  section.append(heading);
  scene.frames.forEach(([graphic,caption,label,video,kind],i)=>{
    const fig=e("figure","q2-frame slot"+i),face=e("div","q2-face");
-   face.append(e("b","",graphic));
+   const number=e("b","",scene.type==="monthend"?"0":graphic);if(scene.type==="monthend")number.dataset.num=graphic;face.append(number);
    const source=ASSETS.q2Frames[scene.type][i]||(video&&"https://i.ytimg.com/vi/"+video+"/hqdefault.jpg");
    if(source){const img=e("img");img.alt=label;img.onerror=()=>img.remove();img.src=source;face.append(img)}
    if(video)face.append(button("▶ 播放","qplay",()=>openAudio(label,video,0,undefined,kind||"直播回放")));
@@ -377,7 +384,7 @@ const marks=type==="line"?ds.map((d,k)=>{const path=d.data.map((v,j)=>x(j)+','+y
 box.innerHTML='<svg viewBox="0 0 300 185" style="width:100%;height:100%;fill:#d9e6fa;font:10px sans-serif;text-anchor:middle">'+marks+labels.map((l,j)=>'<text x="'+x(j)+'" y="174">'+l+'</text>').join('')+'</svg>';return}
 Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#ccd9ee";chart=new Chart(canvas,{type,data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?"y":"x",animation:reduced?false:{duration:500},plugins:{legend:{display:type==="line"||type==="doughnut"}},scales:type==="doughnut"?{}:{x:{grid:{color:"#ffffff12"}},y:{beginAtZero:true,grid:{color:"#ffffff12"}}}}})}
 function question(){const [name,q,opts,correct,fact]=quiz[page],a=answers[page];return '<div class="eyebrow">QUIZ '+String(page+1).padStart(2,"0")+' / 08 · '+name+'</div><h2>'+q+'</h2><div class="options">'+opts.split("|").map((s,j)=>'<button data-answer="'+j+'" '+(a===null?'':'disabled class="'+(j===correct?'right':a===j?'wrong':'')+'"')+'><b>'+String.fromCharCode(65+j)+'</b>'+s+'</button>').join("")+'</div>'+(a===null?'<p class="step-hint">选一个答案后，轻点右半屏继续。</p>':'<article class="panel reveal"><small>'+ (a===-1?'答案揭晓':a===correct?'✧ 答对了':'正确答案 · '+opts.split("|")[correct])+'</small><h3>'+fact+'</h3>'+visual(page)+(clips[page]||[]).map((c,j)=>'<button data-clip="'+j+'">▶ 听 15 秒原声切片 · '+c[0]+'</button>').join("")+'</article>')}
-function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">LILIANS / 2026</div><article class="ticket"><small>💠 LILIANS 浓度结算卡 👾</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?'刚推开咖啡厅门的新朋友':n<6?'周末常驻 LILIANS':'lilia 2026 歌单活字典')+'</h2>'+(n>=6?'<small>骨灰级 LILIANS👾</small>':'')+'<div class="stats">'+[["629","曲次"],["388","不重复曲目"],["2475","纯唱"],["58","场歌回"],["Espresso","单曲王 · 7 次"],["Vaundy","真爱歌手 · 40 次"]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'+entry("reset","↻","重新挑战 Quiz","重置本轮成绩")+entry("story","✧","去逛 2026 时间线","四季舞台记录")}
+function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">LILIANS / 2026</div><article class="ticket"><small>💠 LILIANS 浓度结算卡 👾</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?'刚推开咖啡厅门的新朋友':n<6?'周末常驻 LILIANS':'lilia 2026 歌单活字典')+'</h2>'+(n>=6?'<small>骨灰级 LILIANS👾</small>':'')+'<div class="stats">'+[["629","曲次"],["388","不重复曲目"],["2475","纯唱"],["58","场歌回"],["Espresso","单曲王 · 7 次"],["Vaundy","真爱歌手 · 40 次"]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'}
   const card=view, spark='✦', d=window.RECAP, max=Math.max(...monthly);
 const q=id=>document.getElementById(id);
   const e=(tag,cl,txt)=>{ const v=document.createElement(tag); if(cl)v.className=cl; if(txt!=null)v.textContent=txt; return v; };
@@ -409,6 +416,14 @@ const q=id=>document.getElementById(id);
       if(motion())b.animate([{opacity:0,transform:'scale(.3)'},{opacity:.58,transform:'scale(1)'}],{duration:580,delay:(i*41)%650,easing:ease,fill:'backwards'});
     }
     return a;
+  }
+  function orbitPlanets(){
+    const ring=e('div','story-orbit');
+    for(const [radius,angle,size,color] of [[50,142,12,'#b5e7fc'],[50,77,5,'#ffdbac'],[42,154,7,'#eac3ff'],[42,105,10,'#a6ebdc'],[30,128,6,'#ffe6aa'],[30,65,4,'#fbc8dc']]){
+      const planet=e('i','orbit-planet'),a=angle*Math.PI/180;
+      planet.style.cssText='left:'+(50+radius*Math.cos(a))+'%;top:'+(50+radius*Math.sin(a))+'%;--diam:'+size+'px;--tint:'+color;ring.append(planet)
+    }
+    return ring
   }
   function frame(label,title,copy){
     const w=e('div','story-card-inner');w.append(e('p','story-kicker',label),e('h1','story-title',title));
@@ -497,17 +512,24 @@ function render(){
     inner.querySelector('.eyebrow')?.classList.add('story-kicker');inner.querySelector('h2')?.classList.add('story-title');inner.querySelector('.options')?.classList.add('story-choices');
     inner.querySelectorAll('.skip,[data-clip]').forEach(n=>n.classList.add('story-data'));inner.querySelectorAll('.choice').forEach(n=>n.classList.add('story-cta'));
   }
-  const backdrop=e('div','recap-backdrop');backdrop.setAttribute('aria-hidden','true');backdrop.append(e('div','story-orbit'),stars(page+1,home?24:14));card.replaceChildren(backdrop,inner);applyAssets();plot();
+  if(atEnding()){
+    const actions=e("div","story-action-row end-actions");
+    for(const [dest,label] of (s?[["quiz","去玩歌回 Quiz"],["home","返回首页"]]:[["story","去逛时间线"],["reset","重新挑战 Quiz"],["home","返回首页"]])){
+      const link=e("button",actions.childElementCount?"story-data":"story-cta",label);link.dataset.go=dest;actions.append(link)
+    }
+    inner.append(actions)
+  }
+  const backdrop=e('div','recap-backdrop');backdrop.setAttribute('aria-hidden','true');backdrop.append(orbitPlanets(),stars(page+1,home?24:14));card.replaceChildren(backdrop,inner);applyAssets();plot();
   if(changed){card.scrollTop=0;if(last&&motion()){lightPass(dir);card.animate([{opacity:0,transform:'translateX('+(dir*14)+'%) scale(.96) rotate('+(dir*4)+'deg)'},{opacity:1,transform:'none'}],{duration:510,easing:ease,fill:'backwards'})}inner.querySelectorAll('.row,.options button').forEach((n,j)=>sweep(n,100+j*45))}
   restoreBeat=0;last=key;$("#overview").textContent=over?'返回故事':'数据全览';$("#nav").hidden=home||over;$("#progress").replaceChildren();
   if(!home&&!over)for(let j=0;j<total;j++){const b=button('','',()=>{page=j;render();card.focus({preventScroll:true})});b.setAttribute('aria-label','第 '+(j+1)+' 张');b.setAttribute('aria-current',String(j===page));b.classList.toggle('past',j<page);b.disabled=!s&&answers.slice(0,j).includes(null);$("#progress").append(b)}
-  $("#next").disabled=choicePending();$("#next").textContent=s&&page===total-1?'去玩 Quiz':s&&page===coverPage-1?'年度翻唱':s&&page===coverPage?'年度合作':route==='quiz'&&page===8?'去逛时间线':'下一张';$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  $("#next").hidden=atEnding();$("#next").disabled=atEnding()||choicePending();$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
 view.querySelectorAll("[data-num]").forEach(el=>{const v=+el.dataset.num,t=performance.now();function tick(now){if(!el.isConnected)return;const p=reduced?1:Math.min(1,(now-t)/760),n=Math.round(v*(1-(1-p)**3));el.textContent=v===2475?Math.floor(n/60)+"h "+n%60+"m":n;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
 const ticket=view.querySelector(".ticket");if(ticket&&!reduced){ticket.onpointermove=e=>{const r=ticket.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ticket.style.transform='perspective(800px) rotateX('+((.5-y)*10)+'deg) rotateY('+((x-.5)*12)+'deg)';ticket.style.setProperty("--x",x*100+"%");ticket.style.setProperty("--y",y*100+"%")};ticket.onpointerleave=ticket.onpointerup=()=>ticket.style.transform=""}}
 
 $("#overview").onclick=()=>{if(route==='overview'){[route,page]=previous;restoreBeat=previous[2]||0;render()}else{previous=[route,page,beatPosition];go('overview')}};
 function go(r){if(r==="quiz"||r==="reset")quizFromStory=route==="story";if(r==="reset"){answers.fill(null);r="quiz"}route=r;page=0;render();view.focus({preventScroll:true});tone("turn")}
-function move(d){if(route==="overview"||route==="home"||$("#clip").open)return;if(d<0&&page===0){if(route==="quiz"&&quizFromStory){route="story";page=storyCount-1;render();return}return go("home")}if(d>0&&$("#next").disabled)return;if(d>0&&page===(route==="story"?storyCount-1:8))return go(route==="story"?"quiz":"story");page+=d;if(d<0)restoreBeat=Infinity;render();view.focus({preventScroll:true});tone(route==="quiz"&&page===8?"end":"turn")}
+function move(d){if(route==="overview"||route==="home"||$("#clip").open)return;if(d<0&&page===0){if(route==="quiz"&&quizFromStory){route="story";page=storyCount-1;render();return}return go("home")}if(d>0&&$("#next").disabled)return;if(d>0&&atEnding())return;page+=d;if(d<0)restoreBeat=Infinity;render();view.focus({preventScroll:true});tone(route==="quiz"&&page===8?"end":"turn")}
 function tone(kind){if(muted||!ctx)return;const freqs={turn:[390,590],tap:[640],yes:[523,659,784],no:[196,165],end:[392,494,587,784]}[kind];freqs.forEach((f,j)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*(kind==="yes"?.014:.055);o.type=kind==="turn"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.043,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.21)})}
 function activate(){
   if(!ctx && window.AudioContext) ctx=new AudioContext();
@@ -596,9 +618,10 @@ function clearMedia(){
   $("#sound").classList.remove("play");
 };
 // Advance one reveal per background tap. Native controls keep their own actions.
+function atEnding(){return (route==="story"&&page===storyCount-1)||(route==="quiz"&&page===8)}
 function choicePending(){return route==='home'||(route==='quiz'&&(page===8||answers[page]===null))}
 function forward(){
- if(sheet.open||choicePending())return;
+ if(sheet.open||atEnding()||choicePending())return;
  if(advanceBeat?.())return;
  if(route==='overview'){$("#overview").click();return}
  move(1);
