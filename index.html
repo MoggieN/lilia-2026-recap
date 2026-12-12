@@ -65,9 +65,9 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 .season-shot{margin:0;min-width:0}.season-face{isolation:isolate;position:relative;display:grid;place-items:center;aspect-ratio:16/9;border:1px solid #e7c6f477;border-radius:8px;overflow:hidden;background:repeating-radial-gradient(ellipse at 40% 120%,transparent 0 16px,#f1cdf41a 17px 18px),linear-gradient(135deg,#493c58,#292438);color:var(--season)}.season-face .season-date{font-weight:700;font-size:.83rem;background:#292338cc;padding:.3em .6em}.season-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.season-shot figcaption{margin-top:4px;font-size:.8rem}
 .concert{background:conic-gradient(from 148deg at 47% -10%,#36243d,#704974,#36233f,#644360,#302136)}.concert .shot0{grid-column:7/13;grid-row:1/3}.concert .shot0 .season-face{aspect-ratio:4/5}.concert .shot1{grid-column:2/7}
 .club{--season:#c2f4d8;background:linear-gradient(110deg,#264840,#2c3942);border-style:dashed}.club .season-head{grid-column:1/9}.club .shot0{grid-column:1/9;grid-row:2}.club .shot1{grid-column:9/13;grid-row:1/3;transform:rotate(5deg)}.club .shot1 .season-face{aspect-ratio:1;border-radius:40%;border:3px double #cafbe6}
-.twovoices,.release{background:linear-gradient(106deg,#443251 0 49.8%,#a792c1 50%,#253b52 50.2%)}.twovoices .season-head,.release .season-head{grid-column:1/-1}.twovoices .shot0,.release .shot0{grid-column:1/7;transform:rotate(-2deg)}.twovoices .shot1,.release .shot1{grid-column:7/13;transform:rotate(2deg)}.release{--season:#ffcfaa;background:radial-gradient(ellipse at 76% 60%,#794a67,#35273f 73%)}.release .season-face{border:4px solid #e4c9db}
+
 .lantern{--season:#ffce94;background:radial-gradient(ellipse at 30% 45%,#7e4c52,#30263f 75%)}.lantern .shot0,.sides .shot0{grid-column:7/13;grid-row:1/3}.lantern .shot1,.sides .shot1{grid-column:2/6}.lantern .shot1 .season-face,.sides .shot1 .season-face{aspect-ratio:2.7}.sides{background:repeating-linear-gradient(0deg,#342c41 0 24px,#51465a 25px 26px)}.sides .shot0{transform:rotate(3deg)}.festival.season-card{--season:#ffdcaa;background:linear-gradient(90deg,#432f40 0 66%,#634b36 66%);border-radius:10px}.festival .season-head{grid-column:1/9}.festival .shot0{grid-column:9/13;grid-row:1/3;border-left:2px dashed #efd4ac;padding-left:10px}.festival .shot0 .season-face{aspect-ratio:3/5}.festival .shot1{grid-column:1/9}
-@media(max-width:700px){.season-card{gap:9px;padding:13px}.season-card .season-head{grid-column:1/-1;grid-row:1}.season-card .shot0{grid-column:1/8;grid-row:2}.season-card .shot1{grid-column:8/13;grid-row:2}.season-face{aspect-ratio:5/4}.season-head .story-kicker{margin-bottom:6px}.twovoices .shot0,.release .shot0{grid-column:1/7}.twovoices .shot1,.release .shot1{grid-column:7/13}.season-shot figcaption{font-size:.7rem}.lantern .shot1 .season-face,.sides .shot1 .season-face{aspect-ratio:1}.season-face .qplay{font-size:11px}}
+@media(max-width:700px){.season-card{gap:9px;padding:13px}.season-card .season-head{grid-column:1/-1;grid-row:1}.season-card .shot0{grid-column:1/8;grid-row:2}.season-card .shot1{grid-column:8/13;grid-row:2}.season-face{aspect-ratio:5/4}.season-head .story-kicker{margin-bottom:6px}.twovoices .shot0{grid-column:1/7}.twovoices .shot1{grid-column:7/13}.season-shot figcaption{font-size:.7rem}.lantern .shot1 .season-face,.sides .shot1 .season-face{aspect-ratio:1}.season-face .qplay{font-size:11px}}
 
 .sleeve-stack .falling-sleeve{width:61%}.falling-sleeve:nth-child(5){--x:10%;--y:38%}.falling-sleeve:nth-child(6){--turn:5deg;--angle:5deg;--x:27%;--y:44%}.falling-sleeve:nth-child(7){--angle:-10deg;--x:17%;--y:50%}.falling-sleeve:nth-child(8){--angle:6deg;--x:29%;--y:55%}.sleeve-note{animation-delay:2.62s}
 .annual-collabs{max-width:900px;margin:auto}.annual-collabs h2{font-size:clamp(28px,4vw,54px);line-height:1.07;margin:.25em 0}.collab-intro{font-size:clamp(13px,1.4vw,17px);max-width:38em}.collab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}.collab-tile{padding:0;position:relative;isolation:isolate;aspect-ratio:2.55;background:radial-gradient(at 40% 20%,#796386,#30273f);border:1px solid #cfbad6;border-radius:8px;overflow:hidden;cursor:pointer;color:white;text-align:left}.collab-tile img{width:100%;height:100%;object-fit:cover}.collab-label{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;gap:8px;padding:16px 10px 6px;background:linear-gradient(transparent,#170e22ed)}.collab-label time{font-size:.72rem}.collab-label span{margin-left:auto}.collab-label b{font-size:clamp(13px,1.8vw,21px)}@media(max-width:700px){.collab-tile{aspect-ratio:1.22}.collab-label{flex-wrap:wrap;gap:3px 5px}.collab-label time{flex-basis:100%}.sleeve-tracks li{padding:.15em 0}}
@@ -144,12 +144,12 @@ body,body *,body *::before,body *::after{font-family:var(--recap-font)!important
 .overview-grid{display:grid;gap:44px;padding-bottom:10px}
 .overview-grid .story-title{font-size:clamp(28px,4.4vw,58px)!important}
 .stat-source{font-size:.8rem}
-.story-card:has(.qstage,.season-card,.gw-show){padding:clamp(10px,2.5vw,36px)}
+.story-card:has(.qstage,.season-card,.premiere,.gw-show){padding:clamp(10px,2.5vw,36px)}
 .qstage,.season-card,.gw-show{min-height:min(66dvh,650px);align-content:center}
 .gw-board{align-self:center}.gw-show{display:grid}
 .marquee .f0 .qmat{background:radial-gradient(ellipse at top,#c580a0,#311433 85%)}
 .marquee .qmat span{font-size:clamp(14px,2.7vw,36px)}
-.release .shot1 .season-face{border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 6px #362541,0 0 0 8px #715380,0 0 0 14px #251734}
+
 .cinema-bar{display:none}.cinema .story-top,.cinema .story-bottom,.cinema .step-hint,.cinema .end-actions,.cinema .qplay{display:none}
 .story-app.cinema{padding:0;width:min(100vw,177.777778dvh);height:min(100dvh,56.25vw);max-width:none;container-type:size;cursor:none;position:relative;background:#160f25}
 body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;overflow:hidden;background:#090712}
@@ -182,14 +182,14 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
 .postcard .f0 .qplay{right:auto;left:5%}
 .setlist-poster.concert{padding:clamp(16px,4vw,40px);border-radius:20px;background:linear-gradient(150deg,#223756,#463879 60%,#713c66);border:1px solid #fffeff45}
 .summer-photo{max-height:22dvh;max-width:100%;border-radius:12px}
-.release .shot1 .qplay{bottom:20%;right:50%;transform:translateX(50%);white-space:nowrap}
-.release .shot1 .season-face{margin:10px}
-.release button.season-face{width:100%;padding:0;cursor:pointer}
-.release .shot1 button.season-face{width:calc(100% - 20px);overflow:visible}
-.release .shot1 button.season-face img{border-radius:50%}
-.release .shot1 button.season-face::after{content:"";position:absolute;inset:-18px;border-radius:50%}
-.release button.season-face:is(:hover,:focus-visible) .qplay{background:#55336e;border-color:white}
-.release button.season-face:focus-visible{outline:3px solid white;outline-offset:2px}
+
+
+
+
+
+
+
+
 .admit .f1 .qmat{animation:tear-in .75s ease-out}
 @keyframes tear-in{from{translate:15% -15%;rotate:10deg;opacity:0}}
 .style-6 button{background:linear-gradient(135deg,#4a2654,#302044);min-height:100px}
@@ -224,7 +224,7 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
 .cinema .gw-stack{max-height:56cqh;max-width:100%;justify-self:center;width:65cqh}
 .cinema .gw-track{height:34cqh}
 .cinema .marquee .f0 .qmat{max-height:65cqh}
-.cinema .release .season-face{max-height:50cqh}
+
 .cinema .setlist-poster,.cinema .weeks,.cinema .finale{max-width:76cqw}
 .cinema .setlist-poster ol{columns:2;column-gap:6em}
 .cinema .setlist-poster li{break-inside:avoid}
@@ -265,8 +265,8 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
 .reveal .chart{overflow:visible}
 .reveal .chart svg{display:block}
 .verdict.quiz-win{animation:answer-mark .4s ease-out}
-.cinema .release .shot1 .season-face{width:min(43cqh,100%);margin:auto}
-.cinema .release .shot1 figcaption{text-align:center}
+
+
 
 .folio,.duo-album{display:grid;width:min(100%,1100px,125dvh);margin:auto;gap:clamp(14px,2.4vw,34px);align-items:center}
 .folio h2,.duo-album h2{margin:.18em 0;font-size:clamp(26px,4vw,60px);line-height:1.1;letter-spacing:-.045em}
@@ -359,6 +359,48 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
 #sound-panel .music-now small{margin:0;color:#aacdda}
 #sound-panel #bg-toggle[aria-pressed=true]{background:#abebdf}
 #sound-panel .music-now b{font-size:14px}
+/* Anniversary screening: keep both 16:9 images unobstructed. */
+.premiere{
+ --peach:#ffdaae;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);
+ grid-template-areas:"intro mv" "live mv";align-content:center;align-items:center;
+ gap:clamp(16px,2.1vw,30px) 4%;padding:clamp(22px,3vw,42px);color:#fff3fc;
+ border:1px solid #e5b9ed55;border-radius:20px;
+ background:radial-gradient(ellipse at 85% 50%,#774f87,transparent 69%),linear-gradient(145deg,#251934,#49263e);
+ min-height:min(66dvh,650px);isolation:isolate
+}
+.premiere header{grid-area:intro;align-self:end}
+.premiere time{display:block;font-weight:800;letter-spacing:.12em;color:var(--peach);font-size:clamp(13px,1.35vw,18px)}
+.premiere h2{text-wrap:balance;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.06em;margin:.27em 0}
+.premiere p{margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.7}
+.screening{display:block;width:100%;padding:0;min-width:0;color:inherit;background:#1a1129;border:1px solid #e7c8ea55;border-radius:12px;overflow:hidden;text-align:left;box-shadow:0 14px 35px #0f021d55}
+button.screening{cursor:pointer;transition:border-color .2s,box-shadow .2s}
+button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:0 0 0 2px #ffdaae55,0 14px 35px #12062662}
+.screening .still{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;overflow:hidden;color:#eedcff;background:radial-gradient(ellipse at 60% 10%,#895885,transparent 65%),linear-gradient(35deg,#261e4d,#43365d)}
+.screening img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#120d20}
+.screening .slate{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(13px,1.3vw,18px);font-weight:750}
+.screening .cue{white-space:nowrap;font-size:12px;color:var(--peach);font-weight:700}
+.screening.mv{grid-area:mv;padding:0 clamp(7px,1vw,13px) 12px;border-radius:9px}
+.mv .still{border-radius:3px}
+.mv .slate{padding:1px 2px 0}
+.mv::before,.mv .slate-wrap::before{content:"";display:block;height:6px;margin:11px 0;background:repeating-linear-gradient(90deg,#d9bada88 0 9px,transparent 9px 17px);border-radius:1px}
+.screening.live{grid-area:live;align-self:start;display:grid;grid-template-columns:47% 1fr;align-items:center;gap:9px;padding:6px}
+.live .still{border-radius:7px;font-size:11px}
+.live .slate{align-items:start;flex-direction:column;font-size:clamp(12px,1.1vw,16px)}
+@media(max-width:760px){
+ .premiere{grid-template-columns:100%;grid-template-areas:"intro" "mv" "live";gap:16px;padding:clamp(12px,4vw,22px);min-height:62svh}
+ .premiere h2{font-size:clamp(26px,7.3vw,42px);margin:.32em 0}
+ .premiere p{font-size:14px}
+ .screening.live{grid-template-columns:36% 1fr;gap:12px}
+ .live .slate{font-size:14px}
+ .mv .slate{font-size:13px}
+}
+@media(max-width:760px) and (max-height:720px){
+ .premiere{gap:10px;padding-block:10px}
+ .mv::before,.mv .slate-wrap::before{margin:7px 0}
+}
+.cinema .premiere{grid-template-columns:minmax(0,34fr) minmax(0,66fr);grid-template-areas:"intro mv" "live mv";gap:3cqh 4%;min-height:82cqh;padding:4cqh}
+.cinema .premiere h2{font-size:8cqh}.cinema .premiere p,.cinema .screening .slate{font-size:2.5cqh}
+.cinema .premiere time{font-size:2cqh}
 </style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><div class="sound-tools"><button id="eq" aria-label="声音设置" aria-haspopup="dialog" aria-controls="sound-panel"><i></i><i></i><i></i></button><button id="overview" class="story-data">数据全览</button></div></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
@@ -533,30 +575,37 @@ function annualCollabs(){
  return section
 }
 function seasonCard(){
- const item=anniversary;
- const section=e("section","season-card "+item.form),head=e("header","season-head");
- head.append(e("time","","2026."+item.date),e("h2","",item.title),e("p","",item.text));section.append(head);
- item.shots.forEach(([title,id,kind,key],i)=>{
-   const frame=e("figure","season-shot shot"+i),face=id&&!cinema?button("","season-face",()=>openAudio(title,id,0,kind)):e("div","season-face"),caption=e("figcaption","",title);
-   face.append(e("span","season-date",id?item.date:title));
-   const src=ASSETS[key]||(id&&"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg");
-   if(src){const img=e("img");img.alt=title;img.onerror=()=>img.remove();img.src=src;face.append(img)}
-   if(id&&!cinema){
-     face.setAttribute("aria-label","播放 "+title);
-     face.append(e("span","qplay","▶ 播放"));
+ const item=anniversary,section=e("section","premiere"),head=e("header");
+ head.append(e("time","","2026."+item.date),e("h2","",item.title),e("p","",item.text));
+ section.append(head);
+ for(const i of [1,0]){
+   const [title,id,kind]=item.shots[i],cls="screening "+(i?"mv":"live");
+   const frame=cinema?e("div",cls):button("",cls,()=>openAudio(title,id,0,kind));
+   const still=e("span","still",i?item.title:"10.25"),img=e("img");
+   img.alt="";
+   const base="https://i.ytimg.com/vi/"+id+"/";
+   let hd=!!i;
+   function fallback(){
+     if(hd){hd=false;img.src=base+"mqdefault.jpg"}
+     else img.remove()
    }
-   frame.append(face,caption);section.append(frame);
-   if(!motion())return;
-   if(i===1){
-     // Keep the record's slide, rotation and fade on one timeline.
-     face.animate([
-       {transform:"translateX(-55%) rotate(-30deg)",opacity:0},
-       {transform:"translateX(0%) rotate(0deg)",opacity:1}
-     ],{duration:850,delay:255,easing:ease,fill:"backwards"});
-   }else sweep(face,110);
- });
- if(motion()){pop(head.querySelector("time"),65);sweep(head.querySelector("h2"),180);sweep(head.lastChild,315)}
- return section;
+   img.onerror=fallback;
+   img.onload=()=>{if(img.naturalWidth<300||Math.abs(img.naturalWidth/img.naturalHeight-16/9)>.03)fallback()};
+   img.src=base+(hd?"maxresdefault":"mqdefault")+".jpg";
+   still.append(img);
+   const info=e("span","slate-wrap"),slate=e("span","slate",i?"首支原创曲 · MV":title);
+   if(!cinema){
+     frame.setAttribute("aria-label","播放 "+title);
+     slate.append(e("span","cue",i?"▶ 播放":"▶ 回放"))
+   }
+   info.append(slate);frame.append(still,info);section.append(frame);
+   if(motion()&&i)frame.animate([
+    {opacity:0,clipPath:"inset(48% 0 round 8px)"},
+    {opacity:1,clipPath:"inset(0 round 8px)"}
+   ],{duration:630,delay:180,easing:ease,fill:"backwards"});
+   if(!i)sweep(frame,475)
+ }
+ sweep(head,60);return section;
 }
 const storyTones=['tone-rose','tone-teal','tone-plum','tone-tape','tone-ice','tone-ice','tone-plum','tone-plum','tone-teal'];
 function q2Card(){
@@ -1246,7 +1295,7 @@ function effect(kind,index=0){
   case "month":
    if(!reduced)[0,.045,.1,.17,.25,.35,.48,.62].forEach((d,j)=>sound("triangle",390+j*53,d,.055,.085));
    bell(988,reduced?0:.76);break;
-  case "record":sound("noise",580,.255,.68,.18,2700,0,.11);sound("triangle",215,.27,.48,.07,330);paper(.86);break;
+  case "premiere":air(.18);bell(659,.42,.12);bell(988,.58,.085);break;
   case "cover":paper(.09);bell(coverNote(index),.16,.17,.64);break;
   case "album":tune([220,330,440,554.37,659.25],0,.047);break;
   case "photo":snap();sound("sine",600,.09,.3,.046,1440);break;
@@ -1281,7 +1330,7 @@ function pageSound(previousKey,dir){
   if(page===1)return effect("firsts");
   if(page===2)return effect("debut");
   if(page===q2Start+1)return effect("month");
-  if(page===anniversaryPage)return effect("record");
+  if(page===anniversaryPage)return effect("premiere");
   if(page===collabPage)return effect("photo");
   if(page===endingPage)return effect("final");
  }
