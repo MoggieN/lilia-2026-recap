@@ -532,7 +532,16 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
 .home-title [data-go="overview"]{--entry:#bdebf4}
 @media(max-width:700px){.home-title .story-action-row{margin-inline:auto}}
 @container (max-width:820px){.home-title .story-action-row button{font-size:clamp(13px,3.95cqw,15px)}}
-</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><div class="sound-tools"><button id="eq" data-t-aria="sound.title" aria-haspopup="dialog" aria-controls="sound-panel"><i></i><i></i><i></i></button><button id="stats-home" class="story-data" data-t="nav.home" hidden></button></div></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn" data-t="nav.prev"></button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next" data-t="nav.next"></button></footer></section><dialog id="clip" aria-labelledby="clipName">
+.gw-controls .step-hint{min-height:1.5em}
+.stat-list strong{overflow-wrap:anywhere;text-wrap:balance}
+.stat-detail[data-lens="0"] .stat-list>div:nth-child(2) strong{font-size:clamp(21px,2.8cqw,32px);line-height:1.32;margin-block:.2em}
+.story-card .premiere header p,.story-card .reveal h3{white-space:pre-line}
+.story-card .home-title [data-go="overview"]{padding-inline:2px}
+@container(max-width:340px){.story-card .home-title [data-go="overview"]{font-size:12px}}
+@media(min-width:701px) and (max-width:865px){.story-card .home-title .story-action-row button{font-size:13px;padding-inline:1px}}
+@media(max-width:360px) and (max-height:680px){.premiere header p{margin-block:0;line-height:1.43}.premiere{gap:7px}}
+@media(min-width:601px) and (max-width:760px){.story-app:not(.cinema) .premiere{width:min(100%,58dvh)}}
+</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><div class="sound-tools"><button id="eq" data-t-aria="sound.title" aria-haspopup="dialog" aria-controls="sound-panel"><i></i><i></i><i></i></button><button id="stats-home" class="story-data" data-t="nav.back" hidden></button></div></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn" data-t="nav.prev"></button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next" data-t="nav.next"></button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus data-t="media.close"></button></div>
   <div id="film"></div>
   <div class="audio-actions"><button id="mute" aria-pressed="false" data-t="sound.mute"></button></div>
@@ -569,12 +578,12 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "home.scope": {
-    "zh": "2026.01.01 — 11.30　/　JST",
+    "zh": "2026.01.01 — 11.30",
     "ja": "",
     "en": ""
   },
   "home.numbers": {
-    "zh": "58 场直播　·　629 曲次　·　388 首歌",
+    "zh": "58 场直播、629 曲次和388 首歌曲",
     "ja": "",
     "en": ""
   },
@@ -594,12 +603,12 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "nav.overview": {
-    "zh": "数据全览",
+    "zh": "歌回数据全览",
     "ja": "",
     "en": ""
   },
   "nav.prev": {
-    "zh": "上一张",
+    "zh": "上一页",
     "ja": "",
     "en": ""
   },
@@ -608,13 +617,8 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "ja": "",
     "en": ""
   },
-  "nav.step": {
-    "zh": "左退 / 右进",
-    "ja": "",
-    "en": ""
-  },
   "nav.quiz": {
-    "zh": "去玩歌回 Quiz",
+    "zh": "去试试歌回 Quiz",
     "ja": "",
     "en": ""
   },
@@ -624,7 +628,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "nav.story": {
-    "zh": "去逛时间线",
+    "zh": "去看看时间线",
     "ja": "",
     "en": ""
   },
@@ -634,7 +638,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "nav.back": {
-    "zh": "返回故事",
+    "zh": "返回Recap",
     "ja": "",
     "en": ""
   },
@@ -644,7 +648,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p1.date": {
-    "zh": "2026.01.02　/　正月歌枠",
+    "zh": "2026.01.02　/　新年歌回",
     "ja": "",
     "en": ""
   },
@@ -654,7 +658,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p1.body": {
-    "zh": "从 Vaundy 的《Tokimeki》开始。",
+    "zh": "从 Vaundy 的《Tokimeki》开始",
     "ja": "",
     "en": ""
   },
@@ -668,11 +672,6 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "ja": "",
     "en": ""
   },
-  "p2.gameCopy": {
-    "zh": "这场歌单只有一首，K/DA 的《POP/STARS》。",
-    "ja": "",
-    "en": ""
-  },
   "p2.title": {
     "zh": "两个第一次",
     "ja": "",
@@ -683,23 +682,18 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "ja": "",
     "en": ""
   },
-  "p2.duetCopy": {
-    "zh": "六首歌，从《優しい彗星》唱到《創聖のアクエリオン》。",
-    "ja": "",
-    "en": ""
-  },
   "p3.date": {
     "zh": "2026.01.31　/　3D DEBUT LIVE",
     "ja": "",
     "en": ""
   },
   "p3.title": {
-    "zh": "第一次，以 3D 登台",
+    "zh": "动…动起来了！",
     "ja": "",
     "en": ""
   },
   "p3.body": {
-    "zh": "从《INSANE》到《One Last Kiss》，第一次 3D 舞台唱了五首。",
+    "zh": "第一次以 3D 登台",
     "ja": "",
     "en": ""
   },
@@ -714,7 +708,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p4.title": {
-    "zh": "黄金周，加大班！",
+    "zh": "你的黄金周，可以全是lilia！",
     "ja": "",
     "en": ""
   },
@@ -729,22 +723,17 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p4.caption": {
-    "zh": "5 月前 5 天开了 4 场，最后 3 天连续上班。",
+    "zh": "成就达成：别人放假你加班",
     "ja": "",
     "en": ""
   },
   "p4.summary": {
-    "zh": "8 天 5 场　·　3 场歌回、1 场杂谈、1 场游戏",
+    "zh": "8 天 5 场　·　3 场歌回、1 场杂谈回、1 场游戏回",
     "ja": "",
     "en": ""
   },
   "p4.step": {
     "zh": "直播",
-    "ja": "",
-    "en": ""
-  },
-  "p4.done": {
-    "zh": "5 / 5　加班成就达成",
     "ja": "",
     "en": ""
   },
@@ -789,7 +778,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p5.title": {
-    "zh": "五月总结",
+    "zh": "勤劳的五月",
     "ja": "",
     "en": ""
   },
@@ -809,7 +798,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p5.unique": {
-    "zh": "年内首次演唱的歌曲",
+    "zh": "其中年内首次演唱的歌曲",
     "ja": "",
     "en": ""
   },
@@ -819,12 +808,12 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p6.body": {
-    "zh": "一周年直播唱了《怪獣の花唄》。同一天，lilia 发布了自己的原创曲。",
+    "zh": "lilia 发布了自己的原创曲《Anyway I Want》\n*同一天的一周年直播里果然唱了《怪獣の花唄》",
     "ja": "",
     "en": ""
   },
   "p6.live": {
-    "zh": "一周年纪念配信",
+    "zh": "一周年纪念直播",
     "ja": "",
     "en": ""
   },
@@ -834,12 +823,12 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p6.mvLabel": {
-    "zh": "首支原创曲 · MV",
+    "zh": "首支原创曲 · Anyway I Want · MV",
     "ja": "",
     "en": ""
   },
   "p6.title": {
-    "zh": "Anyway I Want",
+    "zh": "原创歌曲！",
     "ja": "",
     "en": ""
   },
@@ -854,7 +843,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p7.title": {
-    "zh": "年度翻唱",
+    "zh": "发了这些翻唱",
     "ja": "",
     "en": ""
   },
@@ -869,7 +858,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p7.all": {
-    "zh": "年度一览",
+    "zh": "《春を告げる》第一其他随便！*个人的观点",
     "ja": "",
     "en": ""
   },
@@ -919,17 +908,17 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p8.title": {
-    "zh": "年度合作舞台",
+    "zh": "和朋友们的3D联动回",
     "ja": "",
     "en": ""
   },
   "p8.step": {
-    "zh": "合作舞台",
+    "zh": "3D联动回",
     "ja": "",
     "en": ""
   },
   "p8.done": {
-    "zh": "合作舞台　5 / 5",
+    "zh": "多多益善多多益善！　5 / 5",
     "ja": "",
     "en": ""
   },
@@ -964,27 +953,27 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "p9.from": {
-    "zh": "从 Tokimeki",
+    "zh": "从 第一首Tokimeki",
     "ja": "",
     "en": ""
   },
   "p9.to": {
-    "zh": "到 Espresso",
+    "zh": "到 最后一首Espresso",
     "ja": "",
     "en": ""
   },
   "p9.numbers": {
-    "zh": "629 次演唱，388 首不同的歌。",
+    "zh": "629 次演唱，388 首不同的歌",
     "ja": "",
     "en": ""
   },
   "p9.thanks": {
-    "zh": "谢谢你，今年也在这里唱歌。",
+    "zh": "今年这一年辛苦啦，谢谢你带来的歌声！",
     "ja": "",
     "en": ""
   },
   "quiz.correct": {
-    "zh": "✓ 正解",
+    "zh": "○ 正解",
     "ja": "",
     "en": ""
   },
@@ -999,7 +988,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "quiz.yes": {
-    "zh": "✓ 答对了！",
+    "zh": "○ 答对了！",
     "ja": "",
     "en": ""
   },
@@ -1014,12 +1003,12 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "quiz.pickTwo": {
-    "zh": "选两首，点第二首后揭晓。",
+    "zh": "选两首，点第二首后揭晓",
     "ja": "",
     "en": ""
   },
   "quiz.pickOne": {
-    "zh": "已选一首，再选一首。",
+    "zh": "已选一首，再选一首",
     "ja": "",
     "en": ""
   },
@@ -1039,7 +1028,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "quiz.join": {
-    "zh": " ＋ ",
+    "zh": "＋",
     "ja": "",
     "en": ""
   },
@@ -1069,7 +1058,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q1.fact": {
-    "zh": "《Espresso》今年唱了 7 次，频道累计 8 次。第八杯下肚，咖啡因超标。别人听完歌回就睡了，我把天听亮了。",
+    "zh": "《Espresso》今年唱了 7 次。七杯下肚，咖啡因超标。别人听完歌回就睡了，我把天听亮了。",
     "ja": "",
     "en": ""
   },
@@ -1099,7 +1088,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q2.fact": {
-    "zh": "Vaundy 以 40 曲次、13 首不重复曲目登顶。",
+    "zh": "Vaundy 40 曲次、13 首不重复曲目成为第一",
     "ja": "",
     "en": ""
   },
@@ -1109,7 +1098,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q2.jp": {
-    "zh": "日系",
+    "zh": "日本",
     "ja": "",
     "en": ""
   },
@@ -1149,22 +1138,22 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q3.ja": {
-    "zh": "日本語",
+    "zh": "日语",
     "ja": "",
     "en": ""
   },
   "q3.en": {
-    "zh": "英語",
+    "zh": "英语",
     "ja": "",
     "en": ""
   },
   "q3.zh": {
-    "zh": "中国語",
+    "zh": "中文",
     "ja": "",
     "en": ""
   },
   "q3.ko": {
-    "zh": "韓国語",
+    "zh": "韩语",
     "ja": "",
     "en": ""
   },
@@ -1239,7 +1228,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q5.question": {
-    "zh": "累计纯唱 41 小时 15 分，单场最多唱了多少首？",
+    "zh": "唱过的歌曲时长加起来有41 小时，那单场最多一次唱了多少首？",
     "ja": "",
     "en": ""
   },
@@ -1284,12 +1273,12 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q6.question": {
-    "zh": "58 场有演唱的直播里，最常在星期几开唱？",
+    "zh": "在58 场直播中唱了歌，周一到周日最常在哪一天开播？",
     "ja": "",
     "en": ""
   },
   "q6.fact": {
-    "zh": "周六 13 场，周日 21 场。58 场里有 34 场在周末（58.6%）。周一到周五上班，周末去 lilia 那儿打卡。全勤奖能发两天假吗？",
+    "zh": "周六 13 场，周日 21 场。58 场里有 34 场在周末（58.6%）。周一到周五去公司打卡，周末去 lilia 直播间打卡。全勤奖能多发两天的吗？",
     "ja": "",
     "en": ""
   },
@@ -1424,7 +1413,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q8.fact": {
-    "zh": "两首开场王各领唱 3 次。《Espresso》开场和压轴各 2 次，11 月 30 日还唱到了最后。",
+    "zh": "两首并列第一开场 3 次\n顺便《Espresso》开场和大轴各 2 次，咖啡还是爱喝多喝！",
     "ja": "",
     "en": ""
   },
@@ -1434,32 +1423,27 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "q8.close": {
-    "zh": "压轴 · 代表曲",
+    "zh": "大轴 · 代表曲",
     "ja": "",
     "en": ""
   },
   "score.title": {
-    "zh": "💠 LILIANS 浓度结算卡 👾",
-    "ja": "",
-    "en": ""
-  },
-  "score.bonus": {
-    "zh": "骨灰级 LILIANS👾",
+    "zh": "👾 你答对了几道题？ 👾",
     "ja": "",
     "en": ""
   },
   "score.tier1": {
-    "zh": "刚推开咖啡厅门的新朋友",
+    "zh": "新朋友？欢迎加入LILIANS",
     "ja": "",
     "en": ""
   },
   "score.tier2": {
-    "zh": "周末常驻 LILIANS",
+    "zh": "直播间常驻 LILIANS",
     "ja": "",
     "en": ""
   },
   "score.tier4": {
-    "zh": "满分 LILIANS",
+    "zh": "全对？lilia本人来了？",
     "ja": "",
     "en": ""
   },
@@ -1479,22 +1463,22 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "score.time": {
-    "zh": "纯唱",
+    "zh": "演唱歌曲时长合计",
     "ja": "",
     "en": ""
   },
   "score.streams": {
-    "zh": "场歌回",
+    "zh": "场唱过歌的直播",
     "ja": "",
     "en": ""
   },
   "score.bestSong": {
-    "zh": "单曲王 · 7 次",
+    "zh": "唱过的次数最多的单曲 · 7 次",
     "ja": "",
     "en": ""
   },
   "score.bestArtist": {
-    "zh": "真爱歌手 · 40 次",
+    "zh": "唱过的次数最多的歌手 · 40 次",
     "ja": "",
     "en": ""
   },
@@ -1504,7 +1488,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "score.label": {
-    "zh": "LILIANS / 2026",
+    "zh": "Quiz 结算 / 2026",
     "ja": "",
     "en": ""
   },
@@ -1514,17 +1498,17 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.yearTitle": {
-    "zh": "这一年，唱了这么多",
+    "zh": "这一年……",
     "ja": "",
     "en": ""
   },
   "stats.scope": {
-    "zh": "2026.01.01 — 11.30 · 含有演唱的游戏与杂谈直播。",
+    "zh": "2026.01.01 — 11.30 · 歌回直播以及含有演唱的其它直播",
     "ja": "",
     "en": ""
   },
   "stats.shows": {
-    "zh": "有演唱记录的场次",
+    "zh": "场有演唱记录的直播",
     "ja": "",
     "en": ""
   },
@@ -1549,7 +1533,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.intro": {
-    "zh": "选一个角度，看看相同的演唱记录能讲出什么。",
+    "zh": "看看相同的记录能统计出什么",
     "ja": "",
     "en": ""
   },
@@ -1559,7 +1543,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.lengthTitle": {
-    "zh": "周六早上八点按下播放",
+    "zh": "假设…周六早上八点按下播放",
     "ja": "",
     "en": ""
   },
@@ -1569,27 +1553,27 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.length": {
-    "zh": "把所有演唱连起来",
+    "zh": "把所有演唱连起来有",
     "ja": "",
     "en": ""
   },
   "stats.body": {
-    "zh": "按歌单起止时间相加，略去中间的空档。",
+    "zh": "按歌单起止时间相加，略去中间的空档",
     "ja": "",
     "en": ""
   },
   "stats.monday": {
-    "zh": "周一 01:15",
+    "zh": "已经是下周一 01:15了！",
     "ja": "",
     "en": ""
   },
   "stats.end": {
-    "zh": "听到最后一首",
+    "zh": "听到最后一首的话",
     "ja": "",
     "en": ""
   },
   "stats.endNote": {
-    "zh": "从周六早上八点开始，连续听完要跨过两个午夜。",
+    "zh": "从周六早上八点开始，连续听完要跨过两个午夜",
     "ja": "",
     "en": ""
   },
@@ -1599,7 +1583,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.averageNote": {
-    "zh": "每场平均约 10.8 曲次，纯唱约 42 分 41 秒。",
+    "zh": "每场平均约 10.8 曲次，纯唱约 42 分 41 秒",
     "ja": "",
     "en": ""
   },
@@ -1619,7 +1603,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.freshNote": {
-    "zh": "统计期内首次唱到、此前曲库中未收录的歌。",
+    "zh": "统计期间内首次唱到、此前曲库中未收录的歌",
     "ja": "",
     "en": ""
   },
@@ -1629,7 +1613,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.returnNote": {
-    "zh": "此前已唱过，今年又回到歌单。",
+    "zh": "去年已唱过，今年又唱过的歌",
     "ja": "",
     "en": ""
   },
@@ -1639,17 +1623,17 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.repeatNote": {
-    "zh": "同一首歌在今年第一次唱过后，再唱就计作复唱。",
+    "zh": "今年第一次唱过后，又唱过的歌",
     "ja": "",
     "en": ""
   },
   "stats.singleTab": {
-    "zh": "只唱一次",
+    "zh": "只唱一次的歌",
     "ja": "",
     "en": ""
   },
   "stats.singleTitle": {
-    "zh": "只出现一次的歌，占了多少？",
+    "zh": "只唱了一次的歌，占了多少？",
     "ja": "",
     "en": ""
   },
@@ -1669,7 +1653,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.source": {
-    "zh": "来源 · lilia_oxo_歌った曲（公開バージョン）　按歌名和原唱合并曲目，统计至 2026.11.30。",
+    "zh": "来源 · lilia_oxo_歌った曲（公開バージョン）　按歌名和原唱合并曲目，统计至 2026.11.30",
     "ja": "",
     "en": ""
   },
@@ -1694,7 +1678,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.frequency": {
-    "zh": "{total} 首里，{solo} 首只唱过一次（约 {percent}%）。",
+    "zh": "{total} 首里，{solo} 首只唱过一次（约 {percent}%）",
     "ja": "",
     "en": ""
   },
@@ -1709,17 +1693,17 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.monthlyDetail": {
-    "zh": "每场平均 {average} 曲次，其中当月首次解锁 {fresh} 首，年内复唱 {repeat} 次。",
+    "zh": "每场平均 {average} 曲次，其中当月首次解锁 {fresh} 首，年内复唱 {repeat} 次",
     "ja": "",
     "en": ""
   },
   "stats.singleRatio": {
-    "zh": "{solo} 首只唱一次 ÷ {total} 首不同歌曲。",
+    "zh": "{solo} 首只唱一次 ÷ {total} 首唱过的不同歌曲",
     "ja": "",
     "en": ""
   },
   "stats.allRatio": {
-    "zh": "{solo} 次演唱 ÷ {total} 总曲次。曲库里的多数，换成演唱曲次就不到一半。",
+    "zh": "{solo} 次演唱 ÷ {total} 总曲次。不少歌唱了好几次",
     "ja": "",
     "en": ""
   },
@@ -1734,7 +1718,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.tie": {
-    "zh": "{months}并列第一，各 {count} 次。",
+    "zh": "{months}并列第一，各 {count} 次",
     "ja": "",
     "en": ""
   },
@@ -1744,7 +1728,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "stats.detail": {
-    "zh": "{month} 月：{shows} 场，{total} 次演唱，场均 {average} 次。",
+    "zh": "{month} 月：{shows} 场，{total} 次演唱，场均 {average} 次",
     "ja": "",
     "en": ""
   },
@@ -1894,7 +1878,7 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "en": ""
   },
   "media.local": {
-    "zh": "双击工程里的 preview.cmd，可在此试听。",
+    "zh": "双击工程里的 preview.cmd，可在此试听",
     "ja": "",
     "en": ""
   },
@@ -2127,6 +2111,11 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "zh": "秋叶原UDX前 サボニウス広場（户外特设舞台）",
     "ja": "",
     "en": ""
+  },
+  "song.original": {
+    "zh": "Anyway I Want",
+    "ja": "",
+    "en": ""
   }
 }
 </script>
@@ -2184,7 +2173,7 @@ function applyAssets(){view.querySelectorAll(".art").forEach(el=>{const src=ASSE
 function rows(list){return list.map(s=>{const [d,t]=s.split("|");return '<div class="row"><time>'+d+'</time>'+t+'</div>'}).join("")}
 function entry(line,n,title,desc){return '<button class="choice" data-go="'+line+'"><b>'+n+'</b><span><strong>'+title+'</strong><small>'+desc+'</small></span></button>'}
 
-const firstGame=["01.19",tr("p2.game"),"MRgwtKGozkM",tr("p4.stream4"),tr("p2.gameCopy")];
+const firstGame=["01.19",tr("p2.game"),"MRgwtKGozkM",tr("p4.stream4")];
 const debutCollab=["02.10",tr("p8.guest1"),"L1KzGtXeMhc"];
 const openings=[newYear,firstTimes,debutStage];
 const annualCovers=[
@@ -2220,7 +2209,7 @@ function bindBeats(count,draw,hint,instruction,finished,offset=0,total=count+off
  hint.setAttribute("aria-live","polite");
  function paint(direction){
    beatPosition=shown;draw(shown-1,direction);if(direction){beatSound(direction,shown);requestAnimationFrame(planSlide)}
-   hint.textContent=(shown===count?finished:instruction+"　"+(shown+offset)+" / "+total)+"　·　"+tr("nav.step");
+   hint.textContent=shown===count?finished:instruction+"　"+(shown+offset)+" / "+total;
  }
  advanceBeat=()=>{if(shown===count)return false;shown++;paint(1);return true};
  reverseBeat=()=>{if(!shown)return false;shown--;paint(-1);return true};
@@ -2268,7 +2257,7 @@ function goldenWeek(){
    meters[0].value.textContent=gwClock(seconds);meters[1].value.textContent=tr("p4.count",{count:songs});
    status.textContent=v?caption(v):tr("p4.summary");
    if(i===sleeves.length-1){status.textContent=complete;if(direction===1)fireworks()}
- },hint,tr("p4.step"),tr("p4.done"));
+ },hint,tr("p4.step"),"");
  return section;
 }
 const anniversaryPage=q2Start+q2Scenes.length;
@@ -2335,7 +2324,7 @@ function seasonCard(){
  for(const i of [1,0]){
    const [title,id,kind]=item.shots[i],cls="screening "+(i?"mv":"live");
    const frame=cinema?e("div",cls):button("",cls,()=>openAudio(title,id,0,kind));
-   const still=e("span","still",i?item.title:"10.25"),img=e("img");
+   const still=e("span","still",i?tr("song.original"):"10.25"),img=e("img");
    img.alt="";
    const base="https://i.ytimg.com/vi/"+id+"/";
    let hd=!!i;
@@ -2434,10 +2423,10 @@ function firstTimes(){
  const section=e("section","folio firsts"),head=e("header");
  head.append(e("time","story-kicker","2026.01.19 — 02.10"),e("h2","",tr("p2.title")));
  section.append(head);
- [firstGame,[debutCollab[0],tr("p2.duet"),debutCollab[2],"lilia × "+debutCollab[1],tr("p2.duetCopy")]].forEach(([date,title,id,name,copy],i)=>{
+ [firstGame,[debutCollab[0],tr("p2.duet"),debutCollab[2],"lilia × "+debutCollab[1]]].forEach(([date,title,id,name],i)=>{
    const row=e("article"),play=button("","folio-play",()=>openAudio(name,id,0,tr("media.replay")));
    play.append(thumb(id),e("span","","▶　"+name));
-   row.append(e("h3","",date+"　"+title),play,e("p","",copy));section.append(row);sweep(row,120+i*300)
+   row.append(e("h3","",date+"　"+title),play);section.append(row);sweep(row,120+i*300)
  });return section
 }
 function debutStage(){
@@ -2551,7 +2540,7 @@ function chooseAnswer(button){
 function pourCoffee(){
  const box=view.querySelector(".cups");
  if(!box)return;
- const pile=[[0,0],[1,0],[-1,0],[2,0],[-2,0],[-.5,1],[.5,1],[1.5,1]];
+ const pile=[[0,0],[1,0],[-1,0],[2,0],[-2,0],[-.5,1],[.5,1]];
  pile.forEach(([x,y],j)=>{
    const cup=e("span","recap-emoji","☕");
    cup.style.left="calc(50% + "+(x*1.04-.5)+"em)";
@@ -2567,7 +2556,7 @@ function pourCoffee(){
    ],{duration:900,delay:j*140,fill:"backwards"})
  })
 }
-function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">'+ht('score.label')+'</div><article class="ticket"><small>'+ht('score.title')+'</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?ht("score.tier1"):n<6?ht("score.tier2"):n<8?ht("score.tier3"):ht("score.tier4"))+'</h2>'+(n>=6?'<small>'+ht('score.bonus')+'</small>':'')+'<div class="stats">'+[["629",ht("score.plays")],["388",ht("score.songs")],["2475",ht("score.time")],["58",ht("score.streams")],[ht("song.name1"),ht("score.bestSong")],[ht("artist.name1"),ht("score.bestArtist")]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'}
+function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">'+ht('score.label')+'</div><article class="ticket"><small>'+ht('score.title')+'</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?ht("score.tier1"):n<6?ht("score.tier2"):n<8?ht("score.tier3"):ht("score.tier4"))+'</h2>'+'<div class="stats">'+[["629",ht("score.plays")],["388",ht("score.songs")],["2475",ht("score.time")],["58",ht("score.streams")],[ht("song.name1"),ht("score.bestSong")],[ht("artist.name1"),ht("score.bestArtist")]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'}
   const card=view, spark='✦', d=window.RECAP, max=Math.max(...monthly);
 const q=id=>document.getElementById(id);
   const e=(tag,cl,txt)=>{ const v=document.createElement(tag); if(cl)v.className=cl; if(txt!=null)v.textContent=txt; return v; };
@@ -2758,7 +2747,7 @@ function typeMetrics(el){
 // Each fragment can still wrap if a translation exceeds the available line.
 function groupPhrases(root){
  for(const el of root.querySelectorAll(".folio header p:not(.story-kicker),.firsts article p,.premiere p,.q2-copy,.original-question p,.reveal h3,.overtime")){
-   if(el.childElementCount||!/[《，。！？；]/.test(el.textContent))continue;
+   if(el.childElementCount||el.textContent.includes("\n")||!/[《，。！？；]/.test(el.textContent))continue;
    const clauses=el.textContent.split(/(?<=[，。！？；])|(?=从《)|(?=到《)/u);
    const nodes=clauses.map(line=>{
      const part=e("span","phrase");
@@ -2836,7 +2825,7 @@ function render(){
   const inner=e('div','story-card-inner');
   if(home){
     inner.classList.add("new-home");
-    inner.innerHTML=`<div class="home-art"><div class="year-mark">2026</div><button class="jacket" data-song aria-label="${ht("home.play")}"><img alt="${ht('p6.title')}"><span>▶　${ht("p6.title")}</span></button></div>
+    inner.innerHTML=`<div class="home-art"><div class="year-mark">2026</div><button class="jacket" data-song aria-label="${ht("home.play")}"><img alt="${ht('song.original')}"><span>▶　${ht("song.original")}</span></button></div>
     <div class="home-title"><p class="story-kicker">${ht("home.scope")}</p><h1>lilia<span>${ht("home.recap")}</span></h1><p>${ht("home.numbers")}</p>
     <div class="story-action-row"><button class="story-cta" data-go="story">${ht("home.timeline")}</button><button class="story-cta" data-go="quiz">${ht("home.quiz")}</button><button class="story-cta" data-go="overview">${ht("nav.overview")}</button></div>
     <button class="cinema-start" data-cinema>${ht("home.cinema")}</button></div>`;
@@ -3194,7 +3183,7 @@ document.addEventListener("keydown",ev=>{
  if(!canNavigateSlides()||ev.repeat||ev.key!==" "||ev.target.closest(interactiveTarget))return;
  ev.preventDefault();if(cinema)pauseShow();else forward();
 });
-view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-cinema")){return setCinema(true)}if(b.hasAttribute("data-song")){openAudio(tr("p6.title"),"Xz9SsGCdJMY",mvResumeTime,tr("media.original"),true);return}if(b.dataset.go){return go(b.dataset.go)}if(b.dataset.clip!==undefined)return openClip(+b.dataset.clip);if(b.dataset.answer!==undefined&&answers[page]===null)chooseAnswer(b)};
+view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-cinema")){return setCinema(true)}if(b.hasAttribute("data-song")){openAudio(tr("song.original"),"Xz9SsGCdJMY",mvResumeTime,tr("media.original"),true);return}if(b.dataset.go){return go(b.dataset.go)}if(b.dataset.clip!==undefined)return openClip(+b.dataset.clip);if(b.dataset.answer!==undefined&&answers[page]===null)chooseAnswer(b)};
 $("#home").onclick=()=>go("home");
 $("#prev").onclick=backward;
 $("#next").onclick=forward;
