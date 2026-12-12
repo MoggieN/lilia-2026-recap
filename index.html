@@ -488,7 +488,7 @@ function bindBeats(count,draw,hint,instruction,finished,offset=0,total=count+off
  let shown=Math.min(restoreBeat,count);
  hint.setAttribute("aria-live","polite");
  function paint(direction){
-   beatPosition=shown;draw(shown-1,direction);if(direction){syncMusic();beatSound(direction,shown);requestAnimationFrame(planSlide)}
+   beatPosition=shown;draw(shown-1,direction);if(direction){beatSound(direction,shown);requestAnimationFrame(planSlide)}
    hint.textContent=(shown===count?finished:instruction+"　"+(shown+offset)+" / "+total)+"　·　左退 / 右进";
  }
  advanceBeat=()=>{if(shown===count)return false;shown++;paint(1);return true};
@@ -1065,19 +1065,14 @@ const sceneLevels={
  quiz:[92,45,86,82,0,100],result:[85,90,84,84,92,100],
  story:[
   [95,95,48,0,95,0],[100,80,94,94,0,100],[98,100,100,100,100,0],
-  [100,100,0,0,0,0],[100,100,93,48,0,96],[96,100,0,0,93,0],
+  [100,100,100,100,100,100],[100,100,93,48,0,96],[96,100,0,0,93,0],
   [100,95,45,0,0,0],[98,95,96,96,100,0],[77,83,0,0,0,0]
  ]
 };
 function arrangement(){
  if(route==="quiz")return page===8?sceneLevels.result:sceneLevels.quiz;
  if(route!=="story")return sceneLevels[route];
- const levels=sceneLevels.story[page].slice();
- if(page===q2Start){
-  const layers=[2,3,5,4];
-  for(let j=0;j<beatPosition-1;j++)levels[layers[j]]=100;
- }
- return levels
+ return sceneLevels.story[page]
 }
 let bgOn=true,bgVolume=28,unlocked=false,decoding=false,decodeError=false;
 let bgBuffers=null,bgBus=null,lanes=[],musicStart=0,cursor=0,hiddenPage=false;
@@ -1178,19 +1173,6 @@ document.addEventListener("DOMContentLoaded",syncMusic);
 window.addEventListener("pagehide",()=>{hiddenPage=true;stopMusic();quiet()});
 window.addEventListener("pageshow",()=>{hiddenPage=false;syncMusic()});
 
-// Keep each cover's note near its original pitch, using the current chord.
-function coverNote(i){
- const motif=[69,73,76,81,78,76,71,69];
- if(!lanes.length)return 440*2**((motif[i]-69)/12);
- const bar=Math.floor(positionAt(ctx.currentTime+.16)/(240/108));
- const symbols="GAFBGAFBGAFBEDGSGAFBESDABFGDEFGSGAFBGAXBEDGAGADD";
- const allowed={G:[7,11,2,6,9],A:[9,1,4,6,11],F:[6,9,1,4],B:[11,2,6,9,1],E:[4,7,11,2,6],D:[2,6,9,4],S:[9,2,4,7,11],X:[6,10,1,4,8]}[symbols[bar]];
- let note=motif[i];
- if(!allowed.includes(note%12)){
-  for(const delta of [1,-1,2,-2,3,-3])if(allowed.includes((note+delta)%12)){note+=delta;break}
- }
- return 440*2**((note-69)/12)
-}
 function saveFx(){
  try{
   localStorage.setItem("recap-fx-off",fxOn?"0":"1");
@@ -1296,7 +1278,7 @@ function effect(kind,index=0){
    if(!reduced)[0,.045,.1,.17,.25,.35,.48,.62].forEach((d,j)=>sound("triangle",390+j*53,d,.055,.085));
    bell(988,reduced?0:.76);break;
   case "premiere":air(.18);bell(659,.42,.12);bell(988,.58,.085);break;
-  case "cover":paper(.09);bell(coverNote(index),.16,.17,.64);break;
+  case "cover":paper(.09);bell([440,554.37,659.25,830.61,739.99,659.25,493.88,440][index],.16,.17,.64);break;
   case "album":tune([220,330,440,554.37,659.25],0,.047);break;
   case "photo":snap();sound("sine",600,.09,.3,.046,1440);break;
   case "final":bell(330,0,.14,1.4);logo(.74);break;
