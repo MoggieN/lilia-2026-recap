@@ -727,9 +727,13 @@
     "Quiz 结算",
     "结算卡"
   ],
+  "score.tier4": [
+    "Quiz 结算",
+    "答对 8 题"
+  ],
   "score.tier3": [
     "Quiz 结算",
-    "结算卡"
+    "答对 6–7 题"
   ],
   "score.plays": [
     "Quiz 结算",
