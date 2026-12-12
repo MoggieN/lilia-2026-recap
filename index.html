@@ -183,8 +183,7 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
 .setlist-poster.concert{padding:clamp(16px,4vw,40px);border-radius:20px;background:linear-gradient(150deg,#223756,#463879 60%,#713c66);border:1px solid #fffeff45}
 .summer-photo{max-height:22dvh;max-width:100%;border-radius:12px}
 .release .shot1 .qplay{bottom:20%;right:50%;transform:translateX(50%);white-space:nowrap}
-.release .shot1 .season-face{margin:10px;animation:slide-record 1s ease-out}
-@keyframes slide-record{from{translate:-55% 0;rotate:-30deg;opacity:0}}
+.release .shot1 .season-face{margin:10px}
 .admit .f1 .qmat{animation:tear-in .75s ease-out}
 @keyframes tear-in{from{translate:15% -15%;rotate:10deg;opacity:0}}
 .style-6 button{background:linear-gradient(135deg,#4a2654,#302044);min-height:100px}
@@ -508,7 +507,15 @@ function seasonCard(){
    const src=ASSETS[key]||(id&&"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg");
    if(src){const img=e("img");img.alt=title;img.onerror=()=>img.remove();img.src=src;face.append(img)}
    if(id)face.append(button("▶ 播放","qplay",()=>openAudio(title,id,0,kind)));
-   frame.append(face,caption);section.append(frame);if(motion())sweep(face,110+i*145);
+   frame.append(face,caption);section.append(frame);
+   if(!motion())return;
+   if(i===1){
+     // Keep the record's slide, rotation and fade on one timeline.
+     face.animate([
+       {transform:"translateX(-55%) rotate(-30deg)",opacity:0},
+       {transform:"translateX(0%) rotate(0deg)",opacity:1}
+     ],{duration:850,delay:255,easing:ease,fill:"backwards"});
+   }else sweep(face,110);
  });
  if(motion()){pop(head.querySelector("time"),65);sweep(head.querySelector("h2"),180);sweep(head.lastChild,315)}
  return section;
