@@ -305,7 +305,13 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
  .folio .story-kicker,.duo-album .story-kicker{font-size:12px}
  .nengajo .greeting{grid-area:auto;width:min(70%,29dvh);margin:auto}
  .nengajo .folio-play{width:min(85%,36dvh);margin:-5% auto 0}
- .firsts article{width:min(100%,41dvh);margin:auto}
+ .firsts article{width:min(100%,40dvh);margin:auto}
+ @media(max-height:760px){
+  .firsts{gap:6px}
+  .firsts article{width:min(100%,38dvh)}
+  .firsts h2{margin:0}
+  .firsts article p{margin:0}
+ }
  .firsts h3{margin:.35em 0}.firsts p{font-size:13px;line-height:1.4}
  .debut figure:first-of-type{width:79%;transform:rotate(-5deg)}
  .debut figure:last-child{width:94%;margin:-6% 0 0 auto}
