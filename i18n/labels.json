@@ -1,0 +1,1512 @@
+{
+  "site.title": {
+    "zh": "lilia · 2026 Recap",
+    "ja": "",
+    "en": ""
+  },
+  "site.placeholder": {
+    "zh": "图片暂缺 · {ratio}",
+    "ja": "",
+    "en": ""
+  },
+  "home.play": {
+    "zh": "播放 Anyway I Want",
+    "ja": "",
+    "en": ""
+  },
+  "home.recap": {
+    "zh": "RECAP",
+    "ja": "",
+    "en": ""
+  },
+  "home.scope": {
+    "zh": "2026.01.01 — 11.30　/　JST",
+    "ja": "",
+    "en": ""
+  },
+  "home.numbers": {
+    "zh": "58 场直播　·　629 曲次　·　388 首歌",
+    "ja": "",
+    "en": ""
+  },
+  "home.timeline": {
+    "zh": "时间线 →",
+    "ja": "",
+    "en": ""
+  },
+  "home.quiz": {
+    "zh": "歌回 Quiz",
+    "ja": "",
+    "en": ""
+  },
+  "home.cinema": {
+    "zh": "▷　自动放映时间线",
+    "ja": "",
+    "en": ""
+  },
+  "nav.overview": {
+    "zh": "数据全览",
+    "ja": "",
+    "en": ""
+  },
+  "nav.prev": {
+    "zh": "上一张",
+    "ja": "",
+    "en": ""
+  },
+  "nav.next": {
+    "zh": "下一页",
+    "ja": "",
+    "en": ""
+  },
+  "nav.step": {
+    "zh": "左退 / 右进",
+    "ja": "",
+    "en": ""
+  },
+  "nav.quiz": {
+    "zh": "去玩歌回 Quiz",
+    "ja": "",
+    "en": ""
+  },
+  "nav.home": {
+    "zh": "返回首页",
+    "ja": "",
+    "en": ""
+  },
+  "nav.story": {
+    "zh": "去逛时间线",
+    "ja": "",
+    "en": ""
+  },
+  "nav.retry": {
+    "zh": "重新挑战 Quiz",
+    "ja": "",
+    "en": ""
+  },
+  "nav.back": {
+    "zh": "返回故事",
+    "ja": "",
+    "en": ""
+  },
+  "nav.slide": {
+    "zh": "第 {number} 张",
+    "ja": "",
+    "en": ""
+  },
+  "p1.date": {
+    "zh": "2026.01.02　/　正月歌枠",
+    "ja": "",
+    "en": ""
+  },
+  "p1.title": {
+    "zh": "新年的第一首歌",
+    "ja": "",
+    "en": ""
+  },
+  "p1.body": {
+    "zh": "从 Vaundy 的《Tokimeki》开始。",
+    "ja": "",
+    "en": ""
+  },
+  "p1.photo": {
+    "zh": "lilia 新年贺图",
+    "ja": "",
+    "en": ""
+  },
+  "p2.game": {
+    "zh": "第一次游戏直播",
+    "ja": "",
+    "en": ""
+  },
+  "p2.gameCopy": {
+    "zh": "这场歌单只有一首，K/DA 的《POP/STARS》。",
+    "ja": "",
+    "en": ""
+  },
+  "p2.title": {
+    "zh": "两个第一次",
+    "ja": "",
+    "en": ""
+  },
+  "p2.duet": {
+    "zh": "第一次 3D 合作",
+    "ja": "",
+    "en": ""
+  },
+  "p2.duetCopy": {
+    "zh": "六首歌，从《優しい彗星》唱到《創聖のアクエリオン》。",
+    "ja": "",
+    "en": ""
+  },
+  "p3.date": {
+    "zh": "2026.01.31　/　3D DEBUT LIVE",
+    "ja": "",
+    "en": ""
+  },
+  "p3.title": {
+    "zh": "第一次，以 3D 登台",
+    "ja": "",
+    "en": ""
+  },
+  "p3.body": {
+    "zh": "从《INSANE》到《One Last Kiss》，第一次 3D 舞台唱了五首。",
+    "ja": "",
+    "en": ""
+  },
+  "p3.poster": {
+    "zh": "3D 初披露海报",
+    "ja": "",
+    "en": ""
+  },
+  "p3.shot": {
+    "zh": "初披露现场特写",
+    "ja": "",
+    "en": ""
+  },
+  "p4.title": {
+    "zh": "黄金周，加大班！",
+    "ja": "",
+    "en": ""
+  },
+  "p4.duration": {
+    "zh": "直播时长",
+    "ja": "",
+    "en": ""
+  },
+  "p4.songs": {
+    "zh": "歌曲数量",
+    "ja": "",
+    "en": ""
+  },
+  "p4.caption": {
+    "zh": "5 月前 5 天开了 4 场，最后 3 天连续上班。",
+    "ja": "",
+    "en": ""
+  },
+  "p4.summary": {
+    "zh": "8 天 5 场　·　3 场歌回、1 场杂谈、1 场游戏",
+    "ja": "",
+    "en": ""
+  },
+  "p4.step": {
+    "zh": "直播",
+    "ja": "",
+    "en": ""
+  },
+  "p4.done": {
+    "zh": "5 / 5　加班成就达成",
+    "ja": "",
+    "en": ""
+  },
+  "p4.play": {
+    "zh": "播放 {date} {title}",
+    "ja": "",
+    "en": ""
+  },
+  "p4.count": {
+    "zh": "{count} 曲次",
+    "ja": "",
+    "en": ""
+  },
+  "p4.result": {
+    "zh": "8 天开播 5 场，唱了 {count} 曲次。这假放得比上班还忙。",
+    "ja": "",
+    "en": ""
+  },
+  "p4.stream1": {
+    "zh": "お話タイム",
+    "ja": "",
+    "en": ""
+  },
+  "p4.stream2": {
+    "zh": "平成アニソン歌枠",
+    "ja": "",
+    "en": ""
+  },
+  "p4.stream3": {
+    "zh": "令和アニソン歌枠",
+    "ja": "",
+    "en": ""
+  },
+  "p4.stream4": {
+    "zh": "League of Legends",
+    "ja": "",
+    "en": ""
+  },
+  "p4.stream5": {
+    "zh": "洋楽歌枠",
+    "ja": "",
+    "en": ""
+  },
+  "p5.title": {
+    "zh": "五月总结",
+    "ja": "",
+    "en": ""
+  },
+  "p5.body": {
+    "zh": "六场歌回唱了 91 曲次，与九月并列全年最高。其中 51 首是这一年首次唱到的歌。",
+    "ja": "",
+    "en": ""
+  },
+  "p5.plays": {
+    "zh": "五月总曲次",
+    "ja": "",
+    "en": ""
+  },
+  "p5.photo": {
+    "zh": "五月歌回合影",
+    "ja": "",
+    "en": ""
+  },
+  "p5.unique": {
+    "zh": "年内首次演唱的歌曲",
+    "ja": "",
+    "en": ""
+  },
+  "p5.list": {
+    "zh": "五月歌单",
+    "ja": "",
+    "en": ""
+  },
+  "p6.body": {
+    "zh": "一周年直播唱了《怪獣の花唄》。同一天，lilia 发布了自己的原创曲。",
+    "ja": "",
+    "en": ""
+  },
+  "p6.live": {
+    "zh": "一周年纪念配信",
+    "ja": "",
+    "en": ""
+  },
+  "p6.mv": {
+    "zh": "首支原创曲 · Anyway I Want",
+    "ja": "",
+    "en": ""
+  },
+  "p6.mvLabel": {
+    "zh": "首支原创曲 · MV",
+    "ja": "",
+    "en": ""
+  },
+  "p6.title": {
+    "zh": "Anyway I Want",
+    "ja": "",
+    "en": ""
+  },
+  "p7.covers": {
+    "zh": "翻唱 MV 封面",
+    "ja": "",
+    "en": ""
+  },
+  "p7.summary": {
+    "zh": "年度翻唱 · 八首",
+    "ja": "",
+    "en": ""
+  },
+  "p7.title": {
+    "zh": "年度翻唱",
+    "ja": "",
+    "en": ""
+  },
+  "p7.listen": {
+    "zh": "▶ 试听这首",
+    "ja": "",
+    "en": ""
+  },
+  "p7.step": {
+    "zh": "翻唱封面",
+    "ja": "",
+    "en": ""
+  },
+  "p7.all": {
+    "zh": "年度一览",
+    "ja": "",
+    "en": ""
+  },
+  "p7.order": {
+    "zh": "{number} of 8",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track1": {
+    "zh": "星座になれたら",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track2": {
+    "zh": "プロポーズ",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track3": {
+    "zh": "One Last Kiss",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track4": {
+    "zh": "法螺話",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track5": {
+    "zh": "春を告げる",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track6": {
+    "zh": "私は、私達は",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track7": {
+    "zh": "オノマトペ",
+    "ja": "",
+    "en": ""
+  },
+  "p7.track8": {
+    "zh": "夏灯篭",
+    "ja": "",
+    "en": ""
+  },
+  "p8.title": {
+    "zh": "年度合作舞台",
+    "ja": "",
+    "en": ""
+  },
+  "p8.step": {
+    "zh": "合作舞台",
+    "ja": "",
+    "en": ""
+  },
+  "p8.done": {
+    "zh": "合作舞台　5 / 5",
+    "ja": "",
+    "en": ""
+  },
+  "p8.photo": {
+    "zh": "lilia × {guest} 舞台截图",
+    "ja": "",
+    "en": ""
+  },
+  "p8.guest1": {
+    "zh": "エルセ",
+    "ja": "",
+    "en": ""
+  },
+  "p8.guest2": {
+    "zh": "あまねもも",
+    "ja": "",
+    "en": ""
+  },
+  "p8.guest3": {
+    "zh": "皇 美緒奈",
+    "ja": "",
+    "en": ""
+  },
+  "p8.guest4": {
+    "zh": "浠 Mizuki",
+    "ja": "",
+    "en": ""
+  },
+  "p8.guest5": {
+    "zh": "Figaro",
+    "ja": "",
+    "en": ""
+  },
+  "p9.from": {
+    "zh": "从 Tokimeki",
+    "ja": "",
+    "en": ""
+  },
+  "p9.to": {
+    "zh": "到 Espresso",
+    "ja": "",
+    "en": ""
+  },
+  "p9.numbers": {
+    "zh": "629 次演唱，388 首不同的歌。",
+    "ja": "",
+    "en": ""
+  },
+  "p9.thanks": {
+    "zh": "谢谢你，今年也在这里唱歌。",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.correct": {
+    "zh": "✓ 正解",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.wrong": {
+    "zh": "✕ 误选",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.picked": {
+    "zh": "已选　",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.yes": {
+    "zh": "✓ 答对了！",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.no": {
+    "zh": "✕ 答错了",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.progress": {
+    "zh": "QUIZ {number} / 08",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.pickTwo": {
+    "zh": "选两首，点第二首后揭晓。",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.pickOne": {
+    "zh": "已选一首，再选一首。",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.answer": {
+    "zh": "正确答案 · {answer}",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.review": {
+    "zh": "查看原题",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.listen": {
+    "zh": "▶ 从 {time} 播放 · {title}",
+    "ja": "",
+    "en": ""
+  },
+  "quiz.join": {
+    "zh": " ＋ ",
+    "ja": "",
+    "en": ""
+  },
+  "q1.question": {
+    "zh": "2026 年唱得最多的一首歌是？",
+    "ja": "",
+    "en": ""
+  },
+  "q1.option1": {
+    "zh": "春泥棒",
+    "ja": "",
+    "en": ""
+  },
+  "q1.option2": {
+    "zh": "ダンスホール",
+    "ja": "",
+    "en": ""
+  },
+  "q1.option3": {
+    "zh": "Espresso",
+    "ja": "",
+    "en": ""
+  },
+  "q1.option4": {
+    "zh": "怪獣の花唄",
+    "ja": "",
+    "en": ""
+  },
+  "q1.fact": {
+    "zh": "《Espresso》今年唱了 7 次，频道累计 8 次。第八杯下肚，咖啡因超标。别人听完歌回就睡了，我把天听亮了。",
+    "ja": "",
+    "en": ""
+  },
+  "q2.question": {
+    "zh": "哪位原唱被 lilia 唱了整整 40 次？",
+    "ja": "",
+    "en": ""
+  },
+  "q2.option1": {
+    "zh": "ヨルシカ",
+    "ja": "",
+    "en": ""
+  },
+  "q2.option2": {
+    "zh": "Vaundy",
+    "ja": "",
+    "en": ""
+  },
+  "q2.option3": {
+    "zh": "Aimer",
+    "ja": "",
+    "en": ""
+  },
+  "q2.option4": {
+    "zh": "Sabrina Carpenter",
+    "ja": "",
+    "en": ""
+  },
+  "q2.fact": {
+    "zh": "Vaundy 以 40 曲次、13 首不重复曲目登顶。",
+    "ja": "",
+    "en": ""
+  },
+  "q2.plays": {
+    "zh": "演唱曲次",
+    "ja": "",
+    "en": ""
+  },
+  "q2.jp": {
+    "zh": "日系",
+    "ja": "",
+    "en": ""
+  },
+  "q2.west": {
+    "zh": "欧美",
+    "ja": "",
+    "en": ""
+  },
+  "q3.question": {
+    "zh": "629 曲次里，英文歌大约占多少？",
+    "ja": "",
+    "en": ""
+  },
+  "q3.option1": {
+    "zh": "约 15%",
+    "ja": "",
+    "en": ""
+  },
+  "q3.option2": {
+    "zh": "约 25%",
+    "ja": "",
+    "en": ""
+  },
+  "q3.option3": {
+    "zh": "约 39%",
+    "ja": "",
+    "en": ""
+  },
+  "q3.option4": {
+    "zh": "约 55%",
+    "ja": "",
+    "en": ""
+  },
+  "q3.fact": {
+    "zh": "英语 243 次，占 38.6%。日语和英语的曲次约为 6∶4。",
+    "ja": "",
+    "en": ""
+  },
+  "q3.ja": {
+    "zh": "日本語",
+    "ja": "",
+    "en": ""
+  },
+  "q3.en": {
+    "zh": "英語",
+    "ja": "",
+    "en": ""
+  },
+  "q3.zh": {
+    "zh": "中国語",
+    "ja": "",
+    "en": ""
+  },
+  "q3.ko": {
+    "zh": "韓国語",
+    "ja": "",
+    "en": ""
+  },
+  "q3.plays": {
+    "zh": "曲次",
+    "ja": "",
+    "en": ""
+  },
+  "q3.jaLegend": {
+    "zh": "日语 374（59.5%）",
+    "ja": "",
+    "en": ""
+  },
+  "q3.enLegend": {
+    "zh": "英语 243（38.6%）",
+    "ja": "",
+    "en": ""
+  },
+  "q3.zhLegend": {
+    "zh": "中文 7（1.1%）",
+    "ja": "",
+    "en": ""
+  },
+  "q3.koLegend": {
+    "zh": "韩语 5（0.8%）",
+    "ja": "",
+    "en": ""
+  },
+  "q4.question": {
+    "zh": "388 首不重复曲目里，多少只唱过一次？",
+    "ja": "",
+    "en": ""
+  },
+  "q4.option1": {
+    "zh": "约 25%",
+    "ja": "",
+    "en": ""
+  },
+  "q4.option2": {
+    "zh": "约 45%",
+    "ja": "",
+    "en": ""
+  },
+  "q4.option3": {
+    "zh": "约 65%",
+    "ja": "",
+    "en": ""
+  },
+  "q4.option4": {
+    "zh": "约 85%",
+    "ja": "",
+    "en": ""
+  },
+  "q4.fact": {
+    "zh": "251 首只唱过一次，占 64.7%。年度曲库横跨 254 位原唱。",
+    "ja": "",
+    "en": ""
+  },
+  "q4.frequency": {
+    "zh": "{count}次",
+    "ja": "",
+    "en": ""
+  },
+  "q4.new": {
+    "zh": "新曲 325 首",
+    "ja": "",
+    "en": ""
+  },
+  "q4.old": {
+    "zh": "返场 63 首",
+    "ja": "",
+    "en": ""
+  },
+  "q5.question": {
+    "zh": "累计纯唱 41 小时 15 分，单场最多唱了多少首？",
+    "ja": "",
+    "en": ""
+  },
+  "q5.option1": {
+    "zh": "15 首",
+    "ja": "",
+    "en": ""
+  },
+  "q5.option2": {
+    "zh": "18 首",
+    "ja": "",
+    "en": ""
+  },
+  "q5.option3": {
+    "zh": "22 首",
+    "ja": "",
+    "en": ""
+  },
+  "q5.option4": {
+    "zh": "26 首",
+    "ja": "",
+    "en": ""
+  },
+  "q5.fact": {
+    "zh": "5/1《平成アニソン歌枠》一口气唱了 22 首，纯唱 97 分钟。5 月和 9 月均达到 91 曲次。",
+    "ja": "",
+    "en": ""
+  },
+  "q5.month": {
+    "zh": "{month}月",
+    "ja": "",
+    "en": ""
+  },
+  "q5.fresh": {
+    "zh": "首次解锁",
+    "ja": "",
+    "en": ""
+  },
+  "q5.plays": {
+    "zh": "总曲次",
+    "ja": "",
+    "en": ""
+  },
+  "q6.question": {
+    "zh": "58 场有演唱的直播里，最常在星期几开唱？",
+    "ja": "",
+    "en": ""
+  },
+  "q6.fact": {
+    "zh": "周六 13 场，周日 21 场。58 场里有 34 场在周末（58.6%）。周一到周五上班，周末去 lilia 那儿打卡。全勤奖能发两天假吗？",
+    "ja": "",
+    "en": ""
+  },
+  "q6.shows": {
+    "zh": "歌回场次",
+    "ja": "",
+    "en": ""
+  },
+  "q6.weekdays": {
+    "zh": "工作日",
+    "ja": "",
+    "en": ""
+  },
+  "weekday.mon": {
+    "zh": "周一",
+    "ja": "",
+    "en": ""
+  },
+  "weekday.tue": {
+    "zh": "周二",
+    "ja": "",
+    "en": ""
+  },
+  "weekday.wed": {
+    "zh": "周三",
+    "ja": "",
+    "en": ""
+  },
+  "weekday.thu": {
+    "zh": "周四",
+    "ja": "",
+    "en": ""
+  },
+  "weekday.fri": {
+    "zh": "周五",
+    "ja": "",
+    "en": ""
+  },
+  "weekday.sat": {
+    "zh": "周六",
+    "ja": "",
+    "en": ""
+  },
+  "weekday.sun": {
+    "zh": "周日",
+    "ja": "",
+    "en": ""
+  },
+  "q7.question": {
+    "zh": "9 场唱过至少三种语言的直播里，哪场集齐了日、英、中、韩四语？",
+    "ja": "",
+    "en": ""
+  },
+  "q7.option1": {
+    "zh": "冬歌回",
+    "ja": "",
+    "en": ""
+  },
+  "q7.option2": {
+    "zh": "白色情人节歌回",
+    "ja": "",
+    "en": ""
+  },
+  "q7.option3": {
+    "zh": "浠Mizuki 3D 联动",
+    "ja": "",
+    "en": ""
+  },
+  "q7.option4": {
+    "zh": "lilia 咖啡店歌回",
+    "ja": "",
+    "en": ""
+  },
+  "q7.fact": {
+    "zh": "3 月 14 日，14 首歌集齐四语。第 8 首是中文《爱爱爱》，紧接着第 9 首就换成了韩语《Love wins all》。",
+    "ja": "",
+    "en": ""
+  },
+  "q7.korean": {
+    "zh": "5 次韩语演唱，3 次是《Ditto》",
+    "ja": "",
+    "en": ""
+  },
+  "q7.period": {
+    "zh": "2026 年 1–11 月 · 3 首歌，5 场直播",
+    "ja": "",
+    "en": ""
+  },
+  "q8.question": {
+    "zh": "唱满 5 首的场次里，哪两首最常开场？",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option1": {
+    "zh": "Espresso",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option2": {
+    "zh": "Tokimeki",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option3": {
+    "zh": "Mela!",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option4": {
+    "zh": "残酷な天使のテーゼ",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option5": {
+    "zh": "春泥棒",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option6": {
+    "zh": "晴る",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option7": {
+    "zh": "ダンスホール",
+    "ja": "",
+    "en": ""
+  },
+  "q8.option8": {
+    "zh": "踊り子",
+    "ja": "",
+    "en": ""
+  },
+  "q8.fact": {
+    "zh": "两首开场王各领唱 3 次。《Espresso》开场和压轴各 2 次，11 月 30 日还唱到了最后。",
+    "ja": "",
+    "en": ""
+  },
+  "q8.open": {
+    "zh": "开场 · 代表曲",
+    "ja": "",
+    "en": ""
+  },
+  "q8.close": {
+    "zh": "压轴 · 代表曲",
+    "ja": "",
+    "en": ""
+  },
+  "score.title": {
+    "zh": "💠 LILIANS 浓度结算卡 👾",
+    "ja": "",
+    "en": ""
+  },
+  "score.bonus": {
+    "zh": "骨灰级 LILIANS👾",
+    "ja": "",
+    "en": ""
+  },
+  "score.tier1": {
+    "zh": "刚推开咖啡厅门的新朋友",
+    "ja": "",
+    "en": ""
+  },
+  "score.tier2": {
+    "zh": "周末常驻 LILIANS",
+    "ja": "",
+    "en": ""
+  },
+  "score.tier3": {
+    "zh": "lilia 2026 歌单活字典",
+    "ja": "",
+    "en": ""
+  },
+  "score.plays": {
+    "zh": "曲次",
+    "ja": "",
+    "en": ""
+  },
+  "score.songs": {
+    "zh": "不重复曲目",
+    "ja": "",
+    "en": ""
+  },
+  "score.time": {
+    "zh": "纯唱",
+    "ja": "",
+    "en": ""
+  },
+  "score.streams": {
+    "zh": "场歌回",
+    "ja": "",
+    "en": ""
+  },
+  "score.bestSong": {
+    "zh": "单曲王 · 7 次",
+    "ja": "",
+    "en": ""
+  },
+  "score.bestArtist": {
+    "zh": "真爱歌手 · 40 次",
+    "ja": "",
+    "en": ""
+  },
+  "score.clock": {
+    "zh": "{hours}h {minutes}m",
+    "ja": "",
+    "en": ""
+  },
+  "score.label": {
+    "zh": "LILIANS / 2026",
+    "ja": "",
+    "en": ""
+  },
+  "stats.yearLabel": {
+    "zh": "01  /  THE YEAR IN NUMBERS",
+    "ja": "",
+    "en": ""
+  },
+  "stats.yearTitle": {
+    "zh": "这一年，唱了这么多",
+    "ja": "",
+    "en": ""
+  },
+  "stats.scope": {
+    "zh": "2026.01.01 — 11.30 · 含有演唱的游戏与杂谈直播。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.shows": {
+    "zh": "有演唱记录的场次",
+    "ja": "",
+    "en": ""
+  },
+  "stats.plays": {
+    "zh": "次演唱",
+    "ja": "",
+    "en": ""
+  },
+  "stats.songs": {
+    "zh": "首不同歌曲",
+    "ja": "",
+    "en": ""
+  },
+  "stats.notesLabel": {
+    "zh": "02  /  SETLIST NOTES",
+    "ja": "",
+    "en": ""
+  },
+  "stats.notesTitle": {
+    "zh": "换个角度听这一年",
+    "ja": "",
+    "en": ""
+  },
+  "stats.intro": {
+    "zh": "选一个角度，看看相同的演唱记录能讲出什么。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.lengthTab": {
+    "zh": "听多久",
+    "ja": "",
+    "en": ""
+  },
+  "stats.lengthTitle": {
+    "zh": "周六早上八点按下播放",
+    "ja": "",
+    "en": ""
+  },
+  "stats.duration": {
+    "zh": "41h 15m",
+    "ja": "",
+    "en": ""
+  },
+  "stats.length": {
+    "zh": "把所有演唱连起来",
+    "ja": "",
+    "en": ""
+  },
+  "stats.body": {
+    "zh": "按歌单起止时间相加，略去中间的空档。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.monday": {
+    "zh": "周一 01:15",
+    "ja": "",
+    "en": ""
+  },
+  "stats.end": {
+    "zh": "听到最后一首",
+    "ja": "",
+    "en": ""
+  },
+  "stats.endNote": {
+    "zh": "从周六早上八点开始，连续听完要跨过两个午夜。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.average": {
+    "zh": "平均每曲",
+    "ja": "",
+    "en": ""
+  },
+  "stats.averageNote": {
+    "zh": "每场平均约 10.8 曲次，纯唱约 42 分 41 秒。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.newTab": {
+    "zh": "新歌与返场",
+    "ja": "",
+    "en": ""
+  },
+  "stats.newTitle": {
+    "zh": "每一首歌都有第一次",
+    "ja": "",
+    "en": ""
+  },
+  "stats.fresh": {
+    "zh": "首首次解锁",
+    "ja": "",
+    "en": ""
+  },
+  "stats.freshNote": {
+    "zh": "统计期内首次唱到、此前曲库中未收录的歌。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.return": {
+    "zh": "首旧歌回归",
+    "ja": "",
+    "en": ""
+  },
+  "stats.returnNote": {
+    "zh": "此前已唱过，今年又回到歌单。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.repeat": {
+    "zh": "次年内复唱",
+    "ja": "",
+    "en": ""
+  },
+  "stats.repeatNote": {
+    "zh": "同一首歌在今年第一次唱过后，再唱就计作复唱。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.singleTab": {
+    "zh": "只唱一次",
+    "ja": "",
+    "en": ""
+  },
+  "stats.singleTitle": {
+    "zh": "只出现一次的歌，占了多少？",
+    "ja": "",
+    "en": ""
+  },
+  "stats.monthLabel": {
+    "zh": "03  /  MONTHLY PULSE",
+    "ja": "",
+    "en": ""
+  },
+  "stats.monthTitle": {
+    "zh": "哪几个月唱得最多？",
+    "ja": "",
+    "en": ""
+  },
+  "stats.monthIntro": {
+    "zh": "柱子是演唱次数。点任意一个月，也能看到那个月开了几场。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.source": {
+    "zh": "来源 · lilia_oxo_歌った曲（公開バージョン）　按歌名和原唱合并曲目，统计至 2026.11.30。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.peaksTab": {
+    "zh": "五月 vs 九月",
+    "ja": "",
+    "en": ""
+  },
+  "stats.peaksTitle": {
+    "zh": "同样的曲次，不同的节奏",
+    "ja": "",
+    "en": ""
+  },
+  "stats.bySongs": {
+    "zh": "按不重复曲目算",
+    "ja": "",
+    "en": ""
+  },
+  "stats.byPlays": {
+    "zh": "按全部演唱曲次算",
+    "ja": "",
+    "en": ""
+  },
+  "stats.frequency": {
+    "zh": "{total} 首里，{solo} 首只唱过一次（约 {percent}%）。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.month": {
+    "zh": "{month} 月",
+    "ja": "",
+    "en": ""
+  },
+  "stats.monthlyCounts": {
+    "zh": "{shows} 场 · {total} 曲次",
+    "ja": "",
+    "en": ""
+  },
+  "stats.monthlyDetail": {
+    "zh": "每场平均 {average} 曲次，其中当月首次解锁 {fresh} 首，年内复唱 {repeat} 次。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.singleRatio": {
+    "zh": "{solo} 首只唱一次 ÷ {total} 首不同歌曲。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.allRatio": {
+    "zh": "{solo} 次演唱 ÷ {total} 总曲次。曲库里的多数，换成演唱曲次就不到一半。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.shareNew": {
+    "zh": "{percent}% 新曲",
+    "ja": "",
+    "en": ""
+  },
+  "stats.shareOld": {
+    "zh": "{percent}% 返场",
+    "ja": "",
+    "en": ""
+  },
+  "stats.tie": {
+    "zh": "{months}并列第一，各 {count} 次。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.separator": {
+    "zh": "、",
+    "ja": "",
+    "en": ""
+  },
+  "stats.detail": {
+    "zh": "{month} 月：{shows} 场，{total} 次演唱，场均 {average} 次。",
+    "ja": "",
+    "en": ""
+  },
+  "stats.monthAlt": {
+    "zh": "{month} 月 {count} 次演唱",
+    "ja": "",
+    "en": ""
+  },
+  "stats.counter": {
+    "zh": "{value} {label}",
+    "ja": "",
+    "en": ""
+  },
+  "cinema.pause": {
+    "zh": "暂停",
+    "ja": "",
+    "en": ""
+  },
+  "cinema.resume": {
+    "zh": "继续",
+    "ja": "",
+    "en": ""
+  },
+  "cinema.exit": {
+    "zh": "退出放映",
+    "ja": "",
+    "en": ""
+  },
+  "sound.mute": {
+    "zh": "静音",
+    "ja": "",
+    "en": ""
+  },
+  "sound.title": {
+    "zh": "声音设置",
+    "ja": "",
+    "en": ""
+  },
+  "sound.done": {
+    "zh": "完成",
+    "ja": "",
+    "en": ""
+  },
+  "sound.on": {
+    "zh": "音效开",
+    "ja": "",
+    "en": ""
+  },
+  "sound.demo": {
+    "zh": "试听 💠👾",
+    "ja": "",
+    "en": ""
+  },
+  "sound.all": {
+    "zh": "全部静音",
+    "ja": "",
+    "en": ""
+  },
+  "sound.keys": {
+    "zh": "S 切换音效　·　M 全部静音（含播放器）",
+    "ja": "",
+    "en": ""
+  },
+  "sound.effects": {
+    "zh": "交互音效",
+    "ja": "",
+    "en": ""
+  },
+  "sound.restore": {
+    "zh": "恢复声音",
+    "ja": "",
+    "en": ""
+  },
+  "sound.off": {
+    "zh": "音效关",
+    "ja": "",
+    "en": ""
+  },
+  "sound.disabled": {
+    "zh": "声音设置，音效关",
+    "ja": "",
+    "en": ""
+  },
+  "sound.enabled": {
+    "zh": "声音设置，音效{volume}%",
+    "ja": "",
+    "en": ""
+  },
+  "media.close": {
+    "zh": "收起",
+    "ja": "",
+    "en": ""
+  },
+  "media.replay": {
+    "zh": "直播回放",
+    "ja": "",
+    "en": ""
+  },
+  "media.mv": {
+    "zh": "原创曲 MV",
+    "ja": "",
+    "en": ""
+  },
+  "media.stage": {
+    "zh": "3D LIVE",
+    "ja": "",
+    "en": ""
+  },
+  "media.play": {
+    "zh": "▶ 播放",
+    "ja": "",
+    "en": ""
+  },
+  "media.rewatch": {
+    "zh": "▶ 回放",
+    "ja": "",
+    "en": ""
+  },
+  "media.cover": {
+    "zh": "翻唱 MV",
+    "ja": "",
+    "en": ""
+  },
+  "media.newYear": {
+    "zh": "正月歌枠",
+    "ja": "",
+    "en": ""
+  },
+  "media.playTitle": {
+    "zh": "播放 {title}",
+    "ja": "",
+    "en": ""
+  },
+  "media.referrerError": {
+    "zh": "播放器未收到页面来源。请通过本站 HTTPS 地址或本地预览服务重试。",
+    "ja": "",
+    "en": ""
+  },
+  "media.error": {
+    "zh": "这段视频当前无法在站内播放。可以收起面板继续浏览。",
+    "ja": "",
+    "en": ""
+  },
+  "media.clip": {
+    "zh": "歌回原声",
+    "ja": "",
+    "en": ""
+  },
+  "media.local": {
+    "zh": "双击工程里的 preview.cmd，可在此试听。",
+    "ja": "",
+    "en": ""
+  },
+  "media.original": {
+    "zh": "lilia 首支原创曲",
+    "ja": "",
+    "en": ""
+  },
+  "song.name1": {
+    "zh": "Espresso",
+    "ja": "",
+    "en": ""
+  },
+  "song.name2": {
+    "zh": "ダンスホール",
+    "ja": "",
+    "en": ""
+  },
+  "song.name3": {
+    "zh": "春泥棒",
+    "ja": "",
+    "en": ""
+  },
+  "song.name4": {
+    "zh": "Tokimeki",
+    "ja": "",
+    "en": ""
+  },
+  "song.name5": {
+    "zh": "Mela!",
+    "ja": "",
+    "en": ""
+  },
+  "song.name6": {
+    "zh": "怪獣",
+    "ja": "",
+    "en": ""
+  },
+  "song.name7": {
+    "zh": "怪獣の花唄",
+    "ja": "",
+    "en": ""
+  },
+  "song.name8": {
+    "zh": "Dive",
+    "ja": "",
+    "en": ""
+  },
+  "song.name9": {
+    "zh": "残酷な天使のテーゼ",
+    "ja": "",
+    "en": ""
+  },
+  "song.name10": {
+    "zh": "From The Start",
+    "ja": "",
+    "en": ""
+  },
+  "song.name11": {
+    "zh": "踊り子",
+    "ja": "",
+    "en": ""
+  },
+  "song.name12": {
+    "zh": "春よ、来い",
+    "ja": "",
+    "en": ""
+  },
+  "song.name13": {
+    "zh": "from Y to Y",
+    "ja": "",
+    "en": ""
+  },
+  "song.name14": {
+    "zh": "ブルーバード",
+    "ja": "",
+    "en": ""
+  },
+  "song.name15": {
+    "zh": "BIRDS OF A FEATHER",
+    "ja": "",
+    "en": ""
+  },
+  "song.name16": {
+    "zh": "Ditto",
+    "ja": "",
+    "en": ""
+  },
+  "song.name17": {
+    "zh": "Fate",
+    "ja": "",
+    "en": ""
+  },
+  "song.name18": {
+    "zh": "Love wins all",
+    "ja": "",
+    "en": ""
+  },
+  "song.name19": {
+    "zh": "爱爱爱",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name1": {
+    "zh": "Vaundy",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name2": {
+    "zh": "ヨルシカ",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name3": {
+    "zh": "Aimer",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name4": {
+    "zh": "Sabrina Carpenter",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name5": {
+    "zh": "Billie Eilish",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name6": {
+    "zh": "Olivia Rodrigo",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name7": {
+    "zh": "Mrs. GREEN APPLE",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name8": {
+    "zh": "YOASOBI",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name9": {
+    "zh": "緑黄色社会",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name10": {
+    "zh": "Gracie Abrams",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name11": {
+    "zh": "IU",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name12": {
+    "zh": "i-dle",
+    "ja": "",
+    "en": ""
+  },
+  "artist.name13": {
+    "zh": "NewJeans",
+    "ja": "",
+    "en": ""
+  }
+}
