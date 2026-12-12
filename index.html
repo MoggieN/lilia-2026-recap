@@ -2667,7 +2667,13 @@ const q=id=>document.getElementById(id);
     ];
     const nav=e('div','stat-switch'),detail=e('section','stat-detail');detail.setAttribute('aria-live','polite');
     function show(idx){detail.dataset.lens=idx;const [,title,rows]=sections[idx];Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===idx)));
-      const list=e('dl','stat-list');for(const [value,label,copy] of rows){const row=e('div'),term=e('dt','',label),def=e('dd');def.append(e('strong','',String(value)),e('span','',copy));row.append(term,def);list.append(row)}
+      const list=e('dl','stat-list');
+      for(const [value,label,copy] of rows){
+        const row=e('div'),term=e('dt','',label),def=e('dd'),number=e('strong','',String(value));
+        if(idx===1)term.prepend(number);
+        else def.append(number);
+        def.append(e('span','',copy));row.append(term,def);list.append(row)
+      }
       detail.replaceChildren(e('h2','',title),list);
       if(idx===0){
         const dial=e("div","time-dial");
