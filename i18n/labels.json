@@ -1508,5 +1508,70 @@
     "zh": "NewJeans",
     "ja": "",
     "en": ""
+  },
+  "events.title": {
+    "zh": "线上线下活动一览",
+    "ja": "",
+    "en": ""
+  },
+  "events.0315.name": {
+    "zh": "CONNECT V Fes2026",
+    "ja": "",
+    "en": ""
+  },
+  "events.0315.venue": {
+    "zh": "秋叶原エンタス（第2部）",
+    "ja": "",
+    "en": ""
+  },
+  "events.0321.name": {
+    "zh": "VTuber文化祭「ぶいかる」",
+    "ja": "",
+    "en": ""
+  },
+  "events.0321.venue": {
+    "zh": "秋叶原UDXギャラリー",
+    "ja": "",
+    "en": ""
+  },
+  "events.0329.name": {
+    "zh": "パノライブ！vol.5",
+    "ja": "",
+    "en": ""
+  },
+  "events.0329.venue": {
+    "zh": "秋叶原エンタス",
+    "ja": "",
+    "en": ""
+  },
+  "events.0731.name": {
+    "zh": "lilia’s Birthday Concert 2026",
+    "ja": "",
+    "en": ""
+  },
+  "events.0731.venue": {
+    "zh": "线上演唱会（购票）",
+    "ja": "",
+    "en": ""
+  },
+  "events.1107.name": {
+    "zh": "CONNECT V Fes 2026 秋",
+    "ja": "",
+    "en": ""
+  },
+  "events.1107.venue": {
+    "zh": "秋叶原エンタス（1部）",
+    "ja": "",
+    "en": ""
+  },
+  "events.1129.name": {
+    "zh": "ぶいかるライブ！",
+    "ja": "",
+    "en": ""
+  },
+  "events.1129.venue": {
+    "zh": "秋叶原UDX前 サボニウス広場（户外特设舞台）",
+    "ja": "",
+    "en": ""
   }
 }
