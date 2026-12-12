@@ -396,6 +396,93 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
 .cinema .premiere{grid-template-columns:minmax(0,34fr) minmax(0,66fr);grid-template-areas:"intro mv" "live mv";gap:3cqh 4%;min-height:82cqh;padding:4cqh}
 .cinema .premiere h2{font-size:8cqh}.cinema .premiere p,.cinema .screening .slate{font-size:2.5cqh}
 .cinema .premiere time{font-size:2cqh}
+
+/* Size text to the slide, even when the desktop window is much wider. */
+.story-window{container-type:inline-size}
+.story-card{grid-template-columns:minmax(0,1fr);line-break:strict}
+.story-card :is(h1,h2,h3,p,.story-kicker,.review-list span,.story-choices button,.slate,.stats small,.stat-list span,.wing-cell span,.verdict span){
+ overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance
+}
+.story-card :is(p,.stat-list span,.reveal h3){text-wrap:pretty}
+.story-card :is(.folio p,.premiere p,.q2-copy,.finale p,.gw-status,.overtime,.home-title p,.original-question p){text-wrap:balance}
+.story-card :is(header,article,.slate,.home-title,.sleeve-note,.stats>div,.duo-menu,.q2-heading,.wing-cell,.reveal,.original-question){min-width:0}
+.story-card :is(.story-data,.story-cta,.cinema-start,.bookends button),.story-navbtn,.cinema-bar button{max-width:100%;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+.story-top .story-data,.story-navbtn{font-size:clamp(13px,1.55vw,16px);line-height:1.3}
+.story-navbtn{max-width:39%}
+.story-card :is(.story-title,.ticket h2,.folio h2,.sleeve-note h2,.finale h1){line-height:1.16}
+.story-card .story-choices button{line-height:1.35;font-size:clamp(14px,2.1cqw,18px);min-width:0;min-height:46px}
+.story-choices.style-6 button{padding:8px;min-height:100px}
+.style-6 button img{display:block;height:auto;margin-bottom:6px;border-radius:6px}
+.story-choices.single,.review-list.single{grid-template-columns:minmax(0,1fr)}
+.story-choices.single.style-6 button{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:0 10px;min-height:68px}
+.single.style-6 img{grid-row:1/3;margin:0}
+.single.style-6 time{font-size:1.2em}
+.story-card .review-list span{line-height:1.35}
+.story-card .ticket .story-title{font-size:clamp(23px,5.8cqw,52px)}
+#view .story-card-inner>.eyebrow+h2.story-title{font-size:clamp(26px,6.45cqw,60px);line-height:1.24;letter-spacing:-.035em}
+.story-card .reveal h3{line-height:1.5;font-size:clamp(16px,2.1cqw,21px)}
+.story-card .stats b{font-size:clamp(15px,4.6cqw,19px);font-variant-numeric:tabular-nums}
+:lang(en) :is(.story-card h1,.story-card h2,.story-card h3){letter-spacing:-.025em;line-height:1.14}
+:lang(ja) .story-card :is(h2,h3){line-height:1.32;letter-spacing:0}
+.story-app:not(.cinema) .folio h2{font-size:clamp(25px,5cqw,51px)}
+.story-app:not(.cinema) .premiere h2{font-size:clamp(26px,4.6cqw,50px)}
+.story-app:not(.cinema) .finale h1{font-size:clamp(32px,8cqw,78px)}
+.story-app:not(.cinema) .sleeve-note h2{font-size:clamp(22px,4.6cqw,48px)}
+.story-app:not(.cinema) .duo-album{width:min(100%,95dvh,960px)}
+.story-app:not(.cinema) .home-title h1{font-size:clamp(55px,11cqw,118px)}
+@container (max-width:650px){
+ .story-card .story-choices button{padding-inline:8px}
+ .story-card .story-kicker{letter-spacing:.075em}
+ .story-card .review-list li{padding:7px;font-size:14px}
+ .story-card .verdict{padding:10px 12px}
+ .story-card .home-title h1{font-size:clamp(46px,min(19cqw,9svh),90px)}
+ .story-card .home-title p:not(.story-kicker){font-size:clamp(13px,3.9cqw,17px)}
+ .story-card .gw-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .story-card .gw-meter strong{font-size:clamp(12px,3.45cqw,16px);white-space:normal;text-align:center}
+ .story-card .gw-meter span{text-align:center;text-wrap:balance}
+ .story-card .gw-status{font-size:clamp(13px,3.8cqw,15px)}
+ .story-card .stats{gap:10px}
+}
+@container (max-width:330px){
+ .story-card .ticket{padding:12px}
+ .story-card .wing-cell span{font-size:11px}
+}
+
+.jacket span{font-size:clamp(13px,3.65cqw,16px);width:max-content;max-width:110%;text-wrap:balance}
+.phrase{display:inline-block;max-width:100%;vertical-align:baseline;text-wrap:balance;overflow-wrap:anywhere}
+.story-card .style-6 button{overflow:clip}
+.story-card .style-6 button:after{right:0;top:0;transform:translate(45%,-55%)}
+.story-card .story-choices button img{max-width:100%}
+.story-card :is(.story-kicker,.slate,.step-hint,.gw-status,.stat-switch button,.bookends button,.story-data,.story-cta){white-space:pre-line;text-wrap:balance;overflow-wrap:anywhere}
+.story-card .firsts p,.story-card .debut p{line-height:1.5}
+@media(min-width:701px) and (max-aspect-ratio:6/5){
+ .story-app:not(.cinema) .duo-album{width:min(100%,max(440px,calc(119dvh - 323px)))}
+}
+@media(min-width:701px) and (min-aspect-ratio:6/5){
+ .story-app:not(.cinema) .duo-album{width:min(100%,128dvh);grid-template-columns:minmax(0,1fr) 29%;gap:1.6dvh}
+ .duo-album header,.duo-album .step-hint{grid-column:1/-1}
+ .duo-menu{grid-template-columns:1fr;gap:1dvh}
+ .duo-tab{padding:0;display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;font-size:clamp(12px,1.7dvh,16px)}
+ .duo-tab img{grid-row:1/3;margin:0}
+ .duo-tab time{align-self:end}.duo-tab b{align-self:start}
+}
+@media(max-width:360px){
+ .story-app:not(.cinema) .story-card{padding-block:10px}
+ .story-card .firsts{gap:5px}
+ .story-card .firsts article{width:min(100%,35dvh)}
+ .story-card .sleeve-stack{width:min(91%,29dvh)}
+}
+
+@media(min-width:701px){
+ .story-app:not(.cinema) .story-card{padding-block:clamp(14px,3dvh,36px)}
+ .story-app:not(.cinema) .gw-stack{width:min(100%,51dvh);justify-self:center}
+ .story-app:not(.cinema) .gw-show{padding-block:clamp(14px,2.4dvh,30px)}
+ .story-app:not(.cinema) .firsts{max-width:112dvh}
+ .story-app:not(.cinema) .firsts p{font-size:clamp(14px,min(1.55cqw,2.2dvh),19px)}
+}
+@media(min-width:601px) and (max-width:760px){
+ .story-app:not(.cinema) .premiere{width:min(100%,65dvh);margin:auto}
+}
 </style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><div class="sound-tools"><button id="eq" data-t-aria="sound.title" aria-haspopup="dialog" aria-controls="sound-panel"><i></i><i></i><i></i></button><button id="overview" class="story-data" data-t="nav.overview"></button></div></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn" data-t="nav.prev"></button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next" data-t="nav.next"></button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus data-t="media.close"></button></div>
   <div id="film"></div>
@@ -2508,6 +2595,80 @@ function pauseShow(){
  planSlide()
 }
 document.addEventListener("visibilitychange",planSlide);
+
+// Fit the actual language and font. Keep a lower bound, then allow balanced lines.
+const typeMeasure=document.createElement("canvas").getContext("2d");
+function typeMetrics(el){
+ const style=getComputedStyle(el),size=parseFloat(style.fontSize);
+ typeMeasure.font=style.fontStyle+" "+style.fontWeight+" "+size+"px "+style.fontFamily;
+ typeMeasure.letterSpacing=style.letterSpacing==="normal"?"0px":style.letterSpacing;
+ const width=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+ return {size,width,measure:text=>typeMeasure.measureText(text).width};
+}
+// Keep short clauses, quoted song names and values with units together.
+// Each fragment can still wrap if a translation exceeds the available line.
+function groupPhrases(root){
+ for(const el of root.querySelectorAll(".folio header p:not(.story-kicker),.firsts article p,.premiere p,.q2-copy,.original-question p,.reveal h3,.overtime")){
+   if(el.childElementCount||!/[《，。！？；]/.test(el.textContent))continue;
+   const clauses=el.textContent.split(/(?<=[，。！？；])|(?=从《)|(?=到《)/u);
+   const nodes=clauses.map(line=>{
+     const part=e("span","phrase");
+     for(const piece of line.split(/(《[^》\n]+》|[\d.]+ ?(?:曲次|小时|场|首|次|年|月|日|分|%))/u)){
+       part.append(/^(《|\d)/u.test(piece)?e("span","phrase",piece):piece)
+     }
+     return part
+   });
+   el.replaceChildren(...nodes)
+ }
+}
+function fitSlideText(){
+ const headings=[...card.querySelectorAll(".folio h2,.firsts h3,.duo-album h2,.premiere h2,.gw-heading h2,.q2-heading h2,.sleeve-note h2,.ticket h2,.finale h1,.story-card-inner>.eyebrow+h2")];
+ const list=card.querySelector(".story-choices,.review-list");
+ list?.classList.remove("single");
+ for(const el of headings)el.style.removeProperty("font-size");
+ const changes=[];
+ if(list){
+   const stack=[...list.children].some(item=>{
+     const label=item.querySelector("span")||item;
+     const {width,measure}=typeMetrics(label);
+     const name=[...label.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join("");
+     return width>0 && measure(name)>width*1.02 && (width<200 || measure(name)>width*1.65)
+   });
+   if(stack)changes.push(()=>list.classList.add("single"))
+ }
+ for(const el of headings){
+   const {width,size,measure}=typeMetrics(el);
+   if(width<=0)continue;
+   const question=el.matches(".story-card-inner>.eyebrow+h2");
+   const text=question?quiz[page][1]:el.textContent;
+   let lines=el.matches(".finale h1")?[tr("p9.from"),tr("p9.to")]:text.split("\n");
+   const full=measure(text);
+   if(question&&lines.length===1&&full>width*1.16){
+     const parts=text.split(/(?<=[，,：:？?])\s*|(?<=年唱得)|(?<=被 lilia)/u);
+     const split=parts[0].length;
+     if(parts.length>1&&measure(parts[0])>full*.24&&measure(parts[0])<full*.72){
+       lines=[parts[0],text.slice(split).trimStart()];
+       if(page===6&&Math.max(...lines.map(measure))*22/size>width-2)
+         lines=lines.flatMap(line=>line.split(/(?<=三种语言)|(?<=集齐了)/u));
+
+     }
+   }
+   if(question&&el.textContent!==lines.join("\n"))changes.push(()=>el.textContent=lines.join("\n"));
+   const longest=Math.max(...lines.map(measure));
+   const floor=Math.max(Math.min(size,question?22:18),size*(question ? .76 : .72));
+   const target=size*(width-2)/longest;
+   if(target<size && target>=floor)changes.push(()=>el.style.fontSize=Math.floor(target*4)/4+"px");
+   else if(target<floor && (question||longest<width*2.4))changes.push(()=>el.style.fontSize=Math.ceil(floor)+"px")
+ }
+ for(const change of changes)change()
+}
+let typeFrame;
+function scheduleType(){
+ cancelAnimationFrame(typeFrame);
+ typeFrame=requestAnimationFrame(fitSlideText)
+}
+new ResizeObserver(scheduleType).observe(document.getElementById("story-window"));
+document.fonts?.addEventListener("loadingdone",scheduleType);
 function render(){
  if(cinema&&route!=="story")setCinema(false);
  stage.classList.toggle("finished",atEnding());
@@ -2566,13 +2727,14 @@ function render(){
     }
     inner.append(actions)
   }
-  const backdrop=e('div','recap-backdrop');backdrop.setAttribute('aria-hidden','true');backdrop.append(orbitPlanets(),stars(page+1,home?24:14));backdrop.classList.add(...Array.from(card.classList).filter(c=>c.startsWith('tone-')));win.querySelector(':scope > .recap-backdrop')?.remove();win.prepend(backdrop);card.replaceChildren(inner);applyAssets();plot();pourCoffee();
+  const backdrop=e('div','recap-backdrop');backdrop.setAttribute('aria-hidden','true');backdrop.append(orbitPlanets(),stars(page+1,home?24:14));backdrop.classList.add(...Array.from(card.classList).filter(c=>c.startsWith('tone-')));win.querySelector(':scope > .recap-backdrop')?.remove();win.prepend(backdrop);groupPhrases(inner);card.replaceChildren(inner);applyAssets();plot();pourCoffee();
   if(changed){card.scrollTop=0;if(last&&motion()){lightPass(dir);card.animate([{opacity:0,transform:'translateX('+(dir*14)+'%) scale(.96) rotate('+(dir*4)+'deg)'},{opacity:1,transform:'none'}],{duration:510,easing:ease,fill:'backwards'})}inner.querySelectorAll('.row,.options button').forEach((n,j)=>sweep(n,100+j*45))}
   if(changed&&last)pageSound(last,dir);
   requestAnimationFrame(planSlide);restoreBeat=0;last=key;$("#overview").textContent=over?tr("nav.back"):tr("nav.overview");$("#nav").hidden=home||over;$("#progress").replaceChildren();
   $("#progress").hidden=!s;
   if(s)for(let j=0;j<total;j++){const b=button('','',()=>{page=j;render();card.focus({preventScroll:true})});b.setAttribute('aria-label',tr("nav.slide",{number:j+1}));b.setAttribute('aria-current',String(j===page));b.classList.toggle('past',j<page);b.disabled=!s&&answers.slice(0,j).includes(null);$("#progress").append(b)}
   $("#next").hidden=atEnding();$("#next").disabled=atEnding()||choicePending();$("#pos").textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+fitSlideText();
 view.querySelectorAll("[data-num]").forEach(el=>{const v=+el.dataset.num,t=performance.now();function tick(now){if(!el.isConnected)return;const p=reduced?1:Math.min(1,(now-t)/760),n=Math.round(v*(1-(1-p)**3));el.textContent=v===2475?tr("score.clock",{hours:Math.floor(n/60),minutes:n%60}):n;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
 const ticket=view.querySelector(".ticket");if(ticket&&!reduced){ticket.onpointermove=e=>{const r=ticket.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ticket.style.transform='perspective(800px) rotateX('+((.5-y)*10)+'deg) rotateY('+((x-.5)*12)+'deg)';ticket.style.setProperty("--x",x*100+"%");ticket.style.setProperty("--y",y*100+"%")};ticket.onpointerleave=ticket.onpointerup=()=>ticket.style.transform=""}}
 
