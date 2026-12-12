@@ -33,14 +33,20 @@ def apply_rows(data,rows):
         if key not in data or key in seen:raise ValueError(f"{label} / unknown or duplicate ID")
         seen.add(key)
         row=data[key]
+        # The first review workbook has no original text for the new perfect score.
+        if key=="score.tier4" and row["zh"]=="满分 LILIANS":
+            edited=edited or previous
+            previous=row["zh"]
         if previous!=row["zh"]:raise ValueError(f"{label} / original changed")
         for lang,value in [("zh",edited),("ja",ja),("en",en)]:
             if value is None or value=="":continue
             if not isinstance(value,str) or value.startswith("="):raise ValueError(f"{label} / enter plain text")
             row[lang]=value
         validate(label,row,previous)
-    # The 302-row Chinese workbook predates the events slide.
-    if len(seen)==302 and seen=={k for k in data if not k.startswith("events.")}:return
+    # Earlier workbooks may lack the event slide and/or the new perfect score.
+    missing=set(data)-seen
+    events={k for k in data if k.startswith("events.")}
+    if missing-{"score.tier4"} in (set(),events):return
     if seen!=set(data):raise ValueError("Missing IDs: "+", ".join(sorted(set(data)-seen)))
 
 def main():
