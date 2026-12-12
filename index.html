@@ -334,10 +334,39 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
 .cinema .duo-tab img{grid-row:1/3;margin:0}
 .cinema .duo-tab time{align-self:end}.cinema .duo-tab b{align-self:start}
 .cinema .duo-album h2{font-size:5cqh}
-</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><button id="overview" class="story-data">数据全览</button></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
+
+.sound-tools{display:flex;align-items:center;gap:7px;margin-left:auto}
+.story-top:has(.story-progress:not([hidden])) .sound-tools{margin-left:0}
+#eq{display:flex;align-items:center;justify-content:center;gap:3px;width:36px;height:36px;border-radius:50%;padding:0;border:1px solid #d8baff60;background:#34234b;color:#e6cdff;cursor:pointer}
+#eq i{width:3px;height:11px;border-radius:4px;background:currentColor}
+#eq i:nth-child(2){height:18px;color:#92e6df}#eq i:last-child{height:7px}
+#eq.silent i{height:3px;color:#cbbcd8}
+@media(prefers-reduced-motion:no-preference){#eq:not(.silent):hover i{animation:equalize .45s ease-in-out infinite alternate}#eq i:nth-child(2){animation-delay:-.25s}}
+@keyframes equalize{to{transform:scaleY(.35)}}
+#sound-panel{width:min(350px,92vw);padding:0;border-radius:22px;background:linear-gradient(145deg,#392558,#211739);border:1px solid #c49af766;box-shadow:0 18px 65px #13052680}
+#sound-panel section{padding:20px}
+#sound-panel header,#sound-panel label,.sound-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sound-panel label{margin:20px 0 8px;color:#e7dbff;font-weight:650}
+#sound-panel button{cursor:pointer;border:1px solid #eddfff55;border-radius:18px;color:inherit;background:#ffffff0b;font-size:14px;padding:7px 12px}
+#sound-panel button:is(:hover,[aria-pressed=true]){color:#261339;background:#e5ccff}
+#sound-panel button:disabled{opacity:.45;cursor:default}
+#sound-panel output{color:#a1ede2;font-variant-numeric:tabular-nums}
+#fx-level{width:100%;accent-color:#ba9bff;height:26px;margin:0 0 14px}
+#sound-panel small{display:block;font-size:12px;color:#c4b6dc;margin-top:16px}
+@media(max-width:360px){#sound-panel button{font-size:13px;padding:7px 9px}}
+</style><body><section class="story-app" id="stage"><header class="story-top"><button id="home" class="story-brand story-brand-button"><span>✦</span> lilia_oxo</button><div id="progress" class="story-progress"></div><div class="sound-tools"><button id="eq" aria-label="声音设置" aria-haspopup="dialog" aria-controls="sound-panel"><i></i><i></i><i></i></button><button id="overview" class="story-data">数据全览</button></div></header><div id="story-window" class="story-window"><div id="view" class="story-card" tabindex="-1"></div></div><footer id="nav" class="story-bottom"><button id="prev" class="story-navbtn">上一张</button><span id="pos"></span><button id="next" class="story-navbtn story-nav-next">下一页</button></footer></section><dialog id="clip" aria-labelledby="clipName">
   <div id="dialogHead"><div><small id="clipType"></small><strong id="clipName"></strong></div><button id="closeClip" autofocus>收起</button></div>
   <div id="film"></div>
   <div class="audio-actions"><button id="mute" aria-pressed="false">静音</button></div>
+</dialog>
+<dialog id="sound-panel" class="story-dialog" aria-labelledby="fx-heading">
+ <section>
+  <header><h2 id="fx-heading">声音设置</h2><button id="fx-close" autofocus>完成</button></header>
+  <label for="fx-level">交互音效 <output id="fx-value" for="fx-level"></output></label>
+  <input type="range" id="fx-level" min="0" max="100" step="1">
+  <div class="sound-row"><button id="fx-toggle">音效开</button><button id="fx-demo">试听 💠👾</button><button id="all-toggle">全部静音</button></div>
+  <small>S 切换音效　·　M 全部静音（含播放器）</small>
+ </section>
 </dialog>
 <script>
 window.RECAP={"months": [{"m": 1, "shows": 7, "total": 71, "new": 65, "return": 6, "repeat": 0}, {"m": 2, "shows": 3, "total": 23, "new": 14, "return": 8, "repeat": 1}, {"m": 3, "shows": 4, "total": 54, "new": 41, "return": 8, "repeat": 5}, {"m": 4, "shows": 4, "total": 47, "new": 29, "return": 9, "repeat": 9}, {"m": 5, "shows": 6, "total": 91, "new": 51, "return": 18, "repeat": 22}, {"m": 6, "shows": 4, "total": 51, "new": 23, "return": 2, "repeat": 26}, {"m": 7, "shows": 4, "total": 34, "new": 9, "return": 3, "repeat": 22}, {"m": 8, "shows": 6, "total": 63, "new": 23, "return": 1, "repeat": 39}, {"m": 9, "shows": 9, "total": 91, "new": 42, "return": 6, "repeat": 43}, {"m": 10, "shows": 10, "total": 89, "new": 23, "return": 2, "repeat": 64}, {"m": 11, "shows": 1, "total": 15, "new": 5, "return": 0, "repeat": 10}], "distinct": 388, "shows": 58, "songs": 629, "insights": {"solo": 251}};
@@ -403,23 +432,16 @@ const q2Scenes=[
 function gwClock(seconds){
  return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map((n,i)=>i?String(n).padStart(2,"0"):n).join(":");
 }
-function gwPing(i){
- if(muted||!ctx||ctx.state!=="running")return;
- const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
- osc.frequency.value=[392,494,587,698,880][i];
- gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.075,t+.012);
- gain.gain.exponentialRampToValueAtTime(.001,t+.32);osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.34);
-}
 let beatTotal=0,advanceBeat=null,reverseBeat=null,beatPosition=0,restoreBeat=0,quizFromStory=false;
 function bindBeats(count,draw,hint,instruction,finished,offset=0,total=count+offset){
  beatTotal=count;
  let shown=Math.min(restoreBeat,count);
  hint.setAttribute("aria-live","polite");
  function paint(direction){
-   beatPosition=shown;draw(shown-1,direction);if(direction)requestAnimationFrame(planSlide);
+   beatPosition=shown;draw(shown-1,direction);if(direction){beatSound(direction,shown);requestAnimationFrame(planSlide)}
    hint.textContent=(shown===count?finished:instruction+"　"+(shown+offset)+" / "+total)+"　·　左退 / 右进";
  }
- advanceBeat=()=>{if(shown===count)return false;activate();shown++;paint(1);return true};
+ advanceBeat=()=>{if(shown===count)return false;shown++;paint(1);return true};
  reverseBeat=()=>{if(!shown)return false;shown--;paint(-1);return true};
  paint(0);
  return target=>{if(target!==shown){const dir=Math.sign(target-shown);shown=target;paint(dir)}};
@@ -464,7 +486,6 @@ function goldenWeek(){
    meters[0].fill.style.transform="scaleY("+seconds/totals[0]+")";meters[1].fill.style.transform="scaleY("+songs/totals[1]+")";
    meters[0].value.textContent=gwClock(seconds);meters[1].value.textContent=songs+" 曲次";
    status.textContent=v?caption(v):"8 天 5 场　·　3 场歌回、1 场杂谈、1 场游戏";
-   if(direction===1)gwPing(i);
    if(i===sleeves.length-1){status.textContent=complete;if(direction===1)fireworks()}
  },hint,"直播","5 / 5　加班成就达成");
  return section;
@@ -690,14 +711,19 @@ function chooseAnswer(button){
  if(sel.length<right.length){
    button.setAttribute("aria-pressed",String(sel.includes(name)));
    view.querySelector(".pick-note").textContent=sel.length?"已选一首，再选一首。":"选两首，点第二首后揭晓。";
-   tone("tap");
+   effect("tap");
    return
  }
  const ok=sel.every(title=>right.includes(title));
  answers[page]=ok?quiz[page][3]:-1;
  render();
  view.scrollTop=0;
- tone(ok?"yes":"no");
+ quiet();
+ effect("tap");
+ let streak=0;
+ for(let j=page-1;j>=0&&answers[j]===quiz[j][3];j--)streak++;
+ effect(ok?"yes":"no",streak);
+ effect("reveal",page);
  const verdict=view.querySelector(".verdict");
  if(ok)burst(verdict);
  else if(motion())verdict.animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],230)
@@ -887,7 +913,7 @@ function setCinema(on){
  if(on){go("story")}
 }
 function pauseShow(){
- paused=!paused;pauseButton.textContent=paused?"继续":"暂停";
+ paused=!paused;if(paused)quiet();pauseButton.textContent=paused?"继续":"暂停";
  stage.classList.toggle("paused",paused);
  planSlide()
 }
@@ -952,6 +978,7 @@ function render(){
   }
   const backdrop=e('div','recap-backdrop');backdrop.setAttribute('aria-hidden','true');backdrop.append(orbitPlanets(),stars(page+1,home?24:14));backdrop.classList.add(...Array.from(card.classList).filter(c=>c.startsWith('tone-')));win.querySelector(':scope > .recap-backdrop')?.remove();win.prepend(backdrop);card.replaceChildren(inner);applyAssets();plot();pourCoffee();
   if(changed){card.scrollTop=0;if(last&&motion()){lightPass(dir);card.animate([{opacity:0,transform:'translateX('+(dir*14)+'%) scale(.96) rotate('+(dir*4)+'deg)'},{opacity:1,transform:'none'}],{duration:510,easing:ease,fill:'backwards'})}inner.querySelectorAll('.row,.options button').forEach((n,j)=>sweep(n,100+j*45))}
+  if(changed&&last)pageSound(last,dir);
   requestAnimationFrame(planSlide);restoreBeat=0;last=key;$("#overview").textContent=over?'返回故事':'数据全览';$("#nav").hidden=home||over;$("#progress").replaceChildren();
   $("#progress").hidden=!s;
   if(s)for(let j=0;j<total;j++){const b=button('','',()=>{page=j;render();card.focus({preventScroll:true})});b.setAttribute('aria-label','第 '+(j+1)+' 张');b.setAttribute('aria-current',String(j===page));b.classList.toggle('past',j<page);b.disabled=!s&&answers.slice(0,j).includes(null);$("#progress").append(b)}
@@ -960,17 +987,197 @@ view.querySelectorAll("[data-num]").forEach(el=>{const v=+el.dataset.num,t=perfo
 const ticket=view.querySelector(".ticket");if(ticket&&!reduced){ticket.onpointermove=e=>{const r=ticket.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ticket.style.transform='perspective(800px) rotateX('+((.5-y)*10)+'deg) rotateY('+((x-.5)*12)+'deg)';ticket.style.setProperty("--x",x*100+"%");ticket.style.setProperty("--y",y*100+"%")};ticket.onpointerleave=ticket.onpointerup=()=>ticket.style.transform=""}}
 
 $("#overview").onclick=()=>{if(route==='overview'){[route,page]=previous;restoreBeat=previous[2]||0;render()}else{previous=[route,page,beatPosition];go('overview')}};
-function go(r){if(r==="quiz"||r==="reset")quizFromStory=route==="story";if(r==="reset"){answers.fill(null);picks.forEach(pick=>pick.length=0);r="quiz"}route=r;page=0;render();view.focus({preventScroll:true});tone("turn")}
-function move(d){if(!canNavigateSlides())return;if(d<0&&page===0){if(route==="quiz"&&quizFromStory){route="story";page=storyCount-1;render();return}return go("home")}if(d>0&&$("#next").disabled)return;if(d>0&&atEnding())return;page+=d;if(d<0)restoreBeat=Infinity;render();view.focus({preventScroll:true});tone(route==="quiz"&&page===8?"end":"turn")}
-function tone(kind){if(muted||!ctx)return;const freqs={turn:[390,590],tap:[640],yes:[523,659,784],no:[196,165],end:[392,494,587,784]}[kind];freqs.forEach((f,j)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*(kind==="yes"?.014:.055);o.type=kind==="turn"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.043,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.21)})}
-try{muted=localStorage.getItem("recap-audio-muted")==="1"}catch{}
-function audioLabels(){
- $("#mute").textContent=muted?"恢复声音":"静音";$("#mute").setAttribute("aria-pressed",String(muted))
+function go(r){if(r==="quiz"||r==="reset")quizFromStory=route==="story";if(r==="reset"){answers.fill(null);picks.forEach(pick=>pick.length=0);r="quiz"}route=r;page=0;render();view.focus({preventScroll:true})}
+function move(d){if(!canNavigateSlides())return;if(d<0&&page===0){if(route==="quiz"&&quizFromStory){route="story";page=storyCount-1;render();return}return go("home")}if(d>0&&$("#next").disabled)return;if(d>0&&atEnding())return;page+=d;if(d<0)restoreBeat=Infinity;render();view.focus({preventScroll:true})}
+// Short, gesture-unlocked effects. No music loop or downloaded samples.
+const soundPanel=$("#sound-panel"),level=$("#fx-level"),eq=$("#eq");
+let fxOn=true,volume=45,master,noiseBuffer,lastHover=-1;
+const voices=new Set();
+try{
+ muted=localStorage.getItem("recap-audio-muted")==="1";
+ fxOn=localStorage.getItem("recap-fx-off")!=="1";
+ const saved=localStorage.getItem("recap-fx-level");
+ if(saved!==null&&Number.isFinite(+saved))volume=Math.min(100,Math.max(0,+saved));
+}catch{}
+function saveFx(){
+ try{
+  localStorage.setItem("recap-fx-off",fxOn?"0":"1");
+  localStorage.setItem("recap-fx-level",String(volume));
+ }catch{}
 }
 function activate(){
-  if(!ctx && window.AudioContext){ctx=new AudioContext();}
-  ctx?.resume().catch(()=>{});
+ if(document.hidden||muted||!fxOn||!volume)return;
+ try{
+  if(!ctx){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return;
+   ctx=new AC();
+   master=ctx.createGain();master.gain.value=volume/100;master.connect(ctx.destination);
+   noiseBuffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.8),ctx.sampleRate);
+   const data=noiseBuffer.getChannelData(0);
+   for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1;
+  }
+  if(ctx.state==="suspended"||ctx.state==="interrupted")ctx.resume().catch(()=>{});
+ }catch{}
 }
+function quiet(){
+ if(!ctx)return;
+ const now=ctx.currentTime;
+ for(const voice of voices){
+  const {node,env,start}=voice;
+  if(start>now)node.stop(now);
+  else{
+   if(env.gain.cancelAndHoldAtTime)env.gain.cancelAndHoldAtTime(now);
+   else env.gain.cancelScheduledValues(now);
+   env.gain.setTargetAtTime(.0001,now,.006);
+   node.stop(now+.035);
+  }
+ }
+ voices.clear();
+}
+function audioLabels(){
+ $("#mute").textContent=muted?"恢复声音":"静音";$("#mute").setAttribute("aria-pressed",String(muted));
+ const off=muted||!fxOn||!volume;
+ $("#fx-demo").disabled=off;
+ eq.classList.toggle("silent",off);
+ eq.setAttribute("aria-label","声音设置，音效"+(off?"已关闭":"音量 "+volume+"%"));
+ $("#fx-toggle").textContent=fxOn?"音效开":"音效关";
+ $("#fx-toggle").setAttribute("aria-pressed",String(fxOn));
+ $("#all-toggle").textContent=muted?"恢复声音":"全部静音";
+ $("#all-toggle").setAttribute("aria-pressed",String(muted));
+ level.value=volume;$("#fx-value").textContent=volume+"%";
+ if(off)quiet();
+ if(master)master.gain.setTargetAtTime(off?0:volume/100,ctx.currentTime,.012);
+}
+function effect(kind,index=0){
+ if(!master||muted||!fxOn||!volume||sheet.open||document.hidden)return;
+ const now=ctx.currentTime+.008;
+ function sound(type,hz,delay,duration,amp,end=hz,pan=0,attack=.006){
+  const start=now+delay,stop=start+duration,env=ctx.createGain();
+  const noise=type==="noise",node=noise?ctx.createBufferSource():ctx.createOscillator();
+  let pitch;
+  if(noise){
+   node.buffer=noiseBuffer;
+   const filter=ctx.createBiquadFilter();filter.type="bandpass";filter.Q.value=.85;
+   pitch=filter.frequency;node.connect(filter);filter.connect(env);
+  }else{node.type=type;pitch=node.frequency;node.connect(env)}
+  pitch.setValueAtTime(hz,start);pitch.exponentialRampToValueAtTime(end,stop);
+  env.gain.setValueAtTime(.0001,start);env.gain.linearRampToValueAtTime(amp,start+attack);
+  env.gain.exponentialRampToValueAtTime(.0001,stop);
+  if(pan&&ctx.createStereoPanner){
+   const p=ctx.createStereoPanner();p.pan.value=pan;env.connect(p);p.connect(master);
+  }else env.connect(master);
+  const voice={node,env,start};voices.add(voice);
+  node.onended=()=>{voices.delete(voice);node.disconnect();env.disconnect()};
+  node.start(start);node.stop(stop+.005);
+ }
+ const bell=(f,d=0,v=.15,len=.62,pan=0)=>{
+  sound("sine",f,d,len,v,f,pan);
+  sound("sine",f*2.01,d,len*.45,v*.22,f*2,pan);
+ };
+ const pixel=(f,d=0)=>sound("square",f,d,.13,.037);
+ const air=(d=0)=>sound("noise",950,d,.35,.105,3500,0,.067);
+ const snap=(d=0)=>{
+  sound("noise",2200,d,.09,.24,800);sound("noise",3800,d+.074,.1,.14,1700);
+  sound("triangle",420,d+.065,.095,.1,155);
+ };
+ const paper=(d=0)=>{
+  sound("noise",4100,d,.16,.15,1200);
+  sound("sine",210,d+.036,.14,.16,82);
+ };
+ const logo=(d=0)=>{bell(880,d,.16,.95);pixel(659.25,d+.19);pixel(987.77,d+.29);bell(1318.51,d+.36,.08,.62)};
+ const tune=(notes,d=0,step=.1)=>notes.forEach((f,j)=>bell(f,d+j*step,.13,.65));
+ switch(kind){
+  case "logo":logo();break;
+  case "turn":air();break;
+  case "tap":sound("triangle",740,0,.105,.13,490);break;
+  case "hover":if(now-lastHover>.085){lastHover=now;sound("sine",980,0,.055,.045,1120)}break;
+  case "newYear":paper(.12);logo(.23);break;
+  case "firsts":[330,494,659].forEach((f,j)=>pixel(f,.12+j*.07));tune([659,988,1319],.49,.065);break;
+  case "debut":sound("sine",68,0,.67,.24,138,0,.18);air(.06);snap(.43);break;
+  case "gw":paper(.09);bell([392,494,587,698,880][index],.1,.18);
+   if(index===4){air(.21);tune([988,1175,1568],.26,.072);pixel(1568,.51)}break;
+  case "month":
+   if(!reduced)[0,.045,.1,.17,.25,.35,.48,.62].forEach((d,j)=>sound("triangle",390+j*53,d,.055,.085));
+   bell(988,reduced?0:.76);break;
+  case "record":sound("noise",580,.255,.68,.18,2700,0,.11);sound("triangle",215,.27,.48,.07,330);paper(.86);break;
+  case "cover":paper(.09);bell([440,554.37,659.25,830.61,739.99,659.25,493.88,440][index],.16,.17,.64);break;
+  case "album":tune([220,330,440,554.37,659.25],0,.047);break;
+  case "photo":snap();sound("sine",600,.09,.3,.046,1440);break;
+  case "final":bell(330,0,.14,1.4);logo(.74);break;
+  case "quiz":[330,440,659,880].forEach((f,j)=>pixel(f,j*.076));break;
+  case "yes":{
+   const ratio=2**(Math.min(7,index)/12);
+   tune([440,554.37,659.25,880].map(f=>f*ratio),.06,.061);
+   sound("noise",3200,.12,.24,.09,7500);break
+  }
+  case "no":sound("triangle",330,.06,.22,.13,260);sound("sine",247,.19,.36,.16,185);break;
+  case "reveal":air(.16);
+   if(index===0&&!reduced){
+    [980,1160,1020,1340,890,1120,1240,1050].forEach((f,j)=>bell(f,.675+j*.14,.061,.16));
+    pixel(880,1.79);pixel(1175,1.89)
+   }
+   if(index===3)for(let j=0;j<5;j++)sound("noise",1600+j*450,.33+j*.068,.1,.1,950);
+   if(index===5){snap(.38);pixel(990,.5)}
+   if(index===7){bell(523,.35,.14,.5,-.78);bell(784,.53,.14,.5,.78)}
+   break;
+  case "score":
+   tune(index<3?[330,440,554]:index<6?[330,494,659,880]:[330,440,554,659,880,1109]);
+   if(index===8){air(.55);[1319,1480,1760].forEach((f,j)=>pixel(f,.64+j*.075))}
+   logo(index===8?1:.72);break;
+ }
+}
+function pageSound(previousKey,dir){
+ quiet();
+ if(previousKey==="overview"||dir<0)return effect("turn");
+ if(route==="story"){
+  if(page===0)return effect("newYear");
+  if(page===1)return effect("firsts");
+  if(page===2)return effect("debut");
+  if(page===q2Start+1)return effect("month");
+  if(page===anniversaryPage)return effect("record");
+  if(page===collabPage)return effect("photo");
+  if(page===endingPage)return effect("final");
+ }
+ if(route==="quiz"){
+  if(page===0)return effect("quiz");
+  if(page===8)return effect("score",answers.filter((a,j)=>a===quiz[j][3]).length);
+ }
+ effect("turn")
+}
+function beatSound(direction,shown){
+ quiet();
+ if(page===collabPage)return effect("photo");
+ if(direction<0)return effect("turn");
+ if(page===q2Start)effect("gw",shown-1);
+ if(page===coverPage)effect(shown>annualCovers.length?"album":"cover",shown-1)
+}
+function toggleFx(){
+ fxOn=!fxOn;
+ if(fxOn&&!volume)volume=45;
+ saveFx();audioLabels();activate();effect("tap")
+}
+eq.onclick=()=>{quiet();soundPanel.showModal()};
+$("#fx-close").onclick=()=>soundPanel.close();
+soundPanel.addEventListener("click",ev=>{if(ev.target===soundPanel)soundPanel.close()});
+level.oninput=()=>{volume=+level.value;if(volume)fxOn=true;saveFx();audioLabels();activate()};
+level.onchange=()=>{quiet();effect("tap")};
+$("#fx-demo").onclick=()=>{quiet();effect("logo")};
+$("#fx-toggle").onclick=toggleFx;
+$("#all-toggle").onclick=()=>$("#mute").click();
+document.addEventListener("click",activate,true);
+document.addEventListener("touchend",activate,{capture:true,passive:true});
+document.addEventListener("keydown",ev=>{
+ if(ev.altKey||ev.metaKey||ev.ctrlKey||ev.repeat||ev.isComposing)return;
+ activate();
+ if(ev.key.toLowerCase()==="m")$("#mute").click();
+ if(ev.key.toLowerCase()==="s")toggleFx();
+},true);
+view.addEventListener("pointerover",ev=>{
+ const opt=ev.target.closest("[data-answer]");
+ if(ev.pointerType==="mouse"&&opt&&!opt.contains(ev.relatedTarget))effect("hover")
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)quiet();else if(ctx)activate()});
 const sheet=$("#clip"), film=$("#film");
 const webOrigin=["http:","https:"].includes(location.protocol);
 let activeFrame=null, musicPosition=0, isSong=false;
@@ -1006,7 +1213,7 @@ function bindPlayer(){
 window.onYouTubeIframeAPIReady=bindPlayer;
 function openAudio(name,id,start,kind="歌回原声"){
   if(sheet.open)return;
-  activate();
+  quiet();
   isSong=kind==="lilia 首支原创曲";
   $("#clipType").textContent=kind;
   $("#clipName").textContent=name;
@@ -1032,7 +1239,8 @@ function openClip(j){
 $("#mute").onclick=()=>{
   muted=!muted;
   try{localStorage.setItem("recap-audio-muted",muted?"1":"0")}catch{}
-  if(!muted)activate();audioLabels();
+  if(!muted)activate();
+  audioLabels();
   if(ready){if(muted)player.mute();else player.unMute()}
   else activeFrame?.contentWindow.postMessage(JSON.stringify({event:"command",func:muted?"mute":"unMute",args:[]}),"https://www.youtube.com");
 };
@@ -1053,7 +1261,7 @@ function clearMedia(){
 function atEnding(){return (route==="story"&&page===storyCount-1)||(route==="quiz"&&page===8)}
 function choicePending(){return route==='home'||(route==='quiz'&&(page===8||answers[page]===null))}
 function canNavigateSlides(){
- return !sheet.open && (route==="story" || route==="quiz");
+ return !sheet.open && !soundPanel.open && (route==="story" || route==="quiz");
 }
 function forward(){
  if(!canNavigateSlides()||atEnding()||choicePending())return;
@@ -1082,7 +1290,7 @@ document.addEventListener("keydown",ev=>{
  if(!canNavigateSlides()||ev.repeat||ev.key!==" "||ev.target.closest(interactiveTarget))return;
  ev.preventDefault();if(cinema)pauseShow();else forward();
 });
-view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-cinema")){activate();return setCinema(true)}if(b.hasAttribute("data-song")){openAudio("Anyway I Want","Xz9SsGCdJMY",musicPosition,"lilia 首支原创曲");return}if(b.dataset.go){activate();return go(b.dataset.go)}if(b.dataset.clip!==undefined)return openClip(+b.dataset.clip);if(b.dataset.answer!==undefined&&answers[page]===null)chooseAnswer(b)};
+view.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-cinema")){return setCinema(true)}if(b.hasAttribute("data-song")){openAudio("Anyway I Want","Xz9SsGCdJMY",musicPosition,"lilia 首支原创曲");return}if(b.dataset.go){return go(b.dataset.go)}if(b.dataset.clip!==undefined)return openClip(+b.dataset.clip);if(b.dataset.answer!==undefined&&answers[page]===null)chooseAnswer(b)};
 $("#home").onclick=()=>go("home");
 $("#prev").onclick=backward;
 $("#next").onclick=forward;
