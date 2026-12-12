@@ -1452,6 +1452,11 @@ button.screening:is(:hover,:focus-visible){border-color:var(--peach);box-shadow:
     "ja": "",
     "en": ""
   },
+  "score.tier4": {
+    "zh": "满分 LILIANS",
+    "ja": "",
+    "en": ""
+  },
   "score.tier3": {
     "zh": "lilia 2026 歌单活字典",
     "ja": "",
@@ -2556,7 +2561,7 @@ function pourCoffee(){
    ],{duration:900,delay:j*140,fill:"backwards"})
  })
 }
-function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">'+ht('score.label')+'</div><article class="ticket"><small>'+ht('score.title')+'</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?ht("score.tier1"):n<6?ht("score.tier2"):ht("score.tier3"))+'</h2>'+(n>=6?'<small>'+ht('score.bonus')+'</small>':'')+'<div class="stats">'+[["629",ht("score.plays")],["388",ht("score.songs")],["2475",ht("score.time")],["58",ht("score.streams")],[ht("song.name1"),ht("score.bestSong")],[ht("artist.name1"),ht("score.bestArtist")]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'}
+function score(){const n=answers.filter((a,j)=>a===quiz[j][3]).length;return '<div class="eyebrow">'+ht('score.label')+'</div><article class="ticket"><small>'+ht('score.title')+'</small><div class="count">'+n+' / 8</div><h2>'+ (n<3?ht("score.tier1"):n<6?ht("score.tier2"):n<8?ht("score.tier3"):ht("score.tier4"))+'</h2>'+(n>=6?'<small>'+ht('score.bonus')+'</small>':'')+'<div class="stats">'+[["629",ht("score.plays")],["388",ht("score.songs")],["2475",ht("score.time")],["58",ht("score.streams")],[ht("song.name1"),ht("score.bestSong")],[ht("artist.name1"),ht("score.bestArtist")]].map(([v,l])=>'<div><b '+(+v?'data-num="'+v+'"':'')+'>'+v+'</b><small>'+l+'</small></div>').join("")+'</div><small>@lilia_oxo　·　2026.01 — 11</small></article>'}
   const card=view, spark='✦', d=window.RECAP, max=Math.max(...monthly);
 const q=id=>document.getElementById(id);
   const e=(tag,cl,txt)=>{ const v=document.createElement(tag); if(cl)v.className=cl; if(txt!=null)v.textContent=txt; return v; };
