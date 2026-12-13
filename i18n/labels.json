@@ -22,7 +22,7 @@
   "home.scope": {
     "zh": "2026.01.01 — 11.30",
     "ja": "2026.01.01 — 11.30",
-    "en": "2026.01.01 — 11.30"
+    "en": "2026.01.01 - 11.30"
   },
   "home.numbers": {
     "zh": "58 场直播、629 曲次和388 首歌曲",
@@ -90,68 +90,68 @@
     "en": "Slide {number}"
   },
   "p1.date": {
-    "zh": "2026.01.02　/　新年歌回",
+    "zh": "2026.01.02 / ✥新年歌回✥",
     "ja": "2026.01.02　/　✥正月歌枠✥",
-    "en": "2026.01.02　/　New Year’s karaoke"
+    "en": "2026.01.02 / ✥New Year's karaoke✥"
   },
   "p1.title": {
     "zh": "新年的第一首歌",
-    "ja": "あけおめ～！",
+    "ja": "新年の一曲目",
     "en": "The first song of the year"
   },
   "p1.body": {
     "zh": "从 Vaundy 的《Tokimeki》开始",
-    "ja": "今年の一曲目は、Vaundyの「Tokimeki」",
-    "en": "Starting with “Tokimeki” by Vaundy"
+    "ja": "Vaundyの「Tokimeki」からスタート",
+    "en": "Starting with \"Tokimeki\" by Vaundy"
   },
   "p1.photo": {
     "zh": "lilia 新年贺图",
     "ja": "liliaの年賀状",
-    "en": "lilia’s New Year’s card"
+    "en": "lilia's New Year's card"
   },
   "p2.game": {
-    "zh": "第一次游戏直播",
+    "zh": "✥首次游戏直播✥",
     "ja": "✥初ゲーム枠✥",
-    "en": "First gaming stream"
+    "en": "✥First gaming stream✥"
   },
   "p2.title": {
     "zh": "两个第一次",
-    "ja": "初ゲーム枠と初コラボ",
+    "ja": "ふたつの初めて",
     "en": "Two firsts"
   },
   "p2.duet": {
-    "zh": "第一次 3D 合作",
+    "zh": "第一次联动，和エルセ一起🦈💙",
     "ja": "初コラボはエルセと🦈💙",
-    "en": "First 3D collab"
+    "en": "First collab with エルセ 🦈💙"
   },
   "p3.date": {
-    "zh": "2026.01.31　/　3D DEBUT LIVE",
-    "ja": "2026.01.31　/　✥3D DEBUT LIVE✥",
-    "en": "2026.01.31　/　3D DEBUT LIVE"
+    "zh": "2026.01.31 / ✥3D DEBUT LIVE✥",
+    "ja": "2026.01.31 / ✥3D DEBUT LIVE✥",
+    "en": "2026.01.31 / ✥3D DEBUT LIVE✥"
   },
   "p3.title": {
     "zh": "动…动起来了！",
-    "ja": "3D初披露宴",
-    "en": "She’s… moving!"
+    "ja": "う、動いてる！",
+    "en": "She's... moving!"
   },
   "p3.body": {
     "zh": "第一次以 3D 登台",
-    "ja": "初の3Dステージは「INSANE」から「One Last Kiss」まで全5曲",
+    "ja": "初めての3Dステージ",
     "en": "Her 3D stage debut"
   },
   "p3.poster": {
     "zh": "3D 初披露海报",
-    "ja": "3D初披露宴のキービジュアル",
+    "ja": "3Dお披露目ポスター",
     "en": "3D debut poster"
   },
   "p3.shot": {
     "zh": "初披露现场特写",
-    "ja": "3D初披露宴のステージ",
+    "ja": "3Dお披露目ライブのアップ",
     "en": "Close-up from the 3D debut"
   },
   "p4.title": {
     "zh": "你的黄金周，可以全是lilia！",
-    "ja": "ゴールデンウィークも歌枠三昧！",
+    "ja": "ゴールデンウィークはlilia三昧！",
     "en": "A whole Golden Week of lilia!"
   },
   "p4.duration": {
@@ -166,7 +166,7 @@
   },
   "p4.caption": {
     "zh": "成就达成：别人放假你加班",
-    "ja": "実績解除！みんなが連休の間も3日連続配信",
+    "ja": "実績解除：みんなが休む間に残業",
     "en": "Achievement unlocked: overtime on vacation"
   },
   "p4.summary": {
@@ -191,42 +191,42 @@
   },
   "p4.result": {
     "zh": "8 天开播 5 场，唱了 {count} 曲次。这假放得比上班还忙。",
-    "ja": "8日間で5枠、延べ{count}曲。休み明けにもう一回、連休が要りそう。",
+    "ja": "8日間で5枠、延べ{count}曲。休みのほうが忙しいってどういうこと？",
     "en": "5 streams and {count} songs in 8 days. Who knew a holiday could be busier than work?"
   },
   "p4.stream1": {
-    "zh": "お話タイム",
+    "zh": "✥杂谈回✥ 聊天时间",
     "ja": "✥雑談枠✥ お話タイム",
-    "en": "Chat time"
+    "en": "✥Chat stream✥ Let's talk!"
   },
   "p4.stream2": {
-    "zh": "平成アニソン歌枠",
+    "zh": "✥平成动画歌回✥",
     "ja": "✥平成アニソン歌枠✥",
-    "en": "Heisei anime songs"
+    "en": "✥Heisei anime karaoke✥"
   },
   "p4.stream3": {
-    "zh": "令和アニソン歌枠",
+    "zh": "✥令和动画歌回✥",
     "ja": "✥令和アニソン歌枠✥",
-    "en": "Reiwa anime songs"
+    "en": "✥Reiwa anime karaoke✥"
   },
   "p4.stream4": {
-    "zh": "League of Legends",
+    "zh": "✥游戏回✥ 来打几局《英雄联盟》",
     "ja": "✥ゲーム枠✥ Let's play some League of Legends",
-    "en": "League of Legends"
+    "en": "✥Gaming✥ Let's play some League of Legends"
   },
   "p4.stream5": {
-    "zh": "洋楽歌枠",
+    "zh": "✥欧美歌回✥",
     "ja": "✥洋楽歌枠✥",
-    "en": "Western pop karaoke"
+    "en": "✥Western music karaoke✥"
   },
   "p5.title": {
     "zh": "勤劳的五月",
-    "ja": "5月は歌枠が6回！",
+    "ja": "大忙しの5月",
     "en": "A busy May"
   },
   "p5.body": {
     "zh": "六场歌回唱了 91 曲次，与九月并列全年最高。其中 51 首是这一年首次唱到的歌。",
-    "ja": "5月は「ミレニアム歌枠」までの6枠で延べ91曲。9月と並んで今年最多！うち51曲は今年初めて歌った曲。",
+    "ja": "歌枠6回で延べ91曲。9月と並んで今年最多！そのうち51曲は今年初めて歌った曲。",
     "en": "Six karaoke streams, 91 performances. May tied September for the most this year, and 51 songs made their first appearance of 2026."
   },
   "p5.plays": {
@@ -251,27 +251,27 @@
   },
   "p6.body": {
     "zh": "lilia 发布了自己的原创曲《Anyway I Want》\n*同一天的一周年直播里果然唱了《怪獣の花唄》",
-    "ja": "デビュー1周年に初のオリジナル曲を公開！\n記念配信ではやっぱり「怪獣の花唄」",
-    "en": "lilia released “Anyway I Want”\n*And yes, she sang “怪獣の花唄” on that day’s anniversary stream"
+    "ja": "オリジナル曲「Anyway I Want」をリリース\n※同日の1周年記念配信では、やっぱり「怪獣の花唄」も披露",
+    "en": "lilia released her original song \"Anyway I Want\"\n*And yes, she sang \"怪獣の花唄\" on that day's anniversary stream"
   },
   "p6.live": {
-    "zh": "一周年纪念直播",
+    "zh": "✥出道一周年纪念直播✥",
     "ja": "✥DEBUT一周年記念配信✥",
-    "en": "First anniversary stream"
+    "en": "✥1st debut anniversary stream✥"
   },
   "p6.mv": {
-    "zh": "首支原创曲 · Anyway I Want",
+    "zh": "Anyway I Want / lilia (Original Song)",
     "ja": "Anyway I Want / lilia (Original Song)",
-    "en": "First original song · Anyway I Want"
+    "en": "Anyway I Want / lilia (Original Song)"
   },
   "p6.mvLabel": {
     "zh": "首支原创曲 · Anyway I Want · MV",
-    "ja": "Anyway I Want / lilia (Original Song)",
-    "en": "First original MV · Anyway I Want"
+    "ja": "初オリジナル曲 · Anyway I Want · MV",
+    "en": "First original song · Anyway I Want · MV"
   },
   "p6.title": {
     "zh": "原创歌曲！",
-    "ja": "Anyway I Want",
+    "ja": "オリジナル曲！",
     "en": "An original song!"
   },
   "p7.covers": {
@@ -281,13 +281,13 @@
   },
   "p7.summary": {
     "zh": "年度翻唱 · 八首",
-    "ja": "歌ってみた　全8曲",
+    "ja": "今年の歌ってみた · 全8曲",
     "en": "All eight covers"
   },
   "p7.title": {
     "zh": "发了这些翻唱",
-    "ja": "今年の歌ってみた",
-    "en": "This year’s covers"
+    "ja": "今年投稿した歌ってみた",
+    "en": "This year's covers"
   },
   "p7.listen": {
     "zh": "▶ 试听这首",
@@ -301,8 +301,8 @@
   },
   "p7.all": {
     "zh": "《春を告げる》第一其他随便！*个人的观点",
-    "ja": "個人的には「春を告げる」が断トツ！あとはもうどれでも！",
-    "en": "“春を告げる” is my #1! You can rank the rest."
+    "ja": "「春を告げる」が一番！あとは何でもいい！※個人の感想です",
+    "en": "\"春を告げる\" is #1. Rank the rest however you like! *Just my opinion"
   },
   "p7.order": {
     "zh": "{number} of 8",
@@ -351,7 +351,7 @@
   },
   "p8.title": {
     "zh": "和朋友们的3D联动回",
-    "ja": "3D歌コラボLIVE",
+    "ja": "友達と3Dコラボ",
     "en": "3D collabs with friends"
   },
   "p8.step": {
@@ -362,7 +362,7 @@
   "p8.done": {
     "zh": "多多益善多多益善！　5 / 5",
     "ja": "もっともっと見たい！　5 / 5",
-    "en": "More, please!　5 / 5"
+    "en": "More, please! 5 / 5"
   },
   "p8.photo": {
     "zh": "lilia × {guest} 舞台截图",
@@ -385,9 +385,9 @@
     "en": "皇 美緒奈"
   },
   "p8.guest4": {
-    "zh": "浠 Mizuki",
+    "zh": "浠Mizuki",
     "ja": "浠Mizuki",
-    "en": "浠 Mizuki"
+    "en": "浠Mizuki"
   },
   "p8.guest5": {
     "zh": "Figaro",
@@ -396,13 +396,13 @@
   },
   "p9.from": {
     "zh": "从 第一首Tokimeki",
-    "ja": "年明けは「Tokimeki」",
-    "en": "From Tokimeki"
+    "ja": "最初の「Tokimeki」から",
+    "en": "From the first song, Tokimeki"
   },
   "p9.to": {
     "zh": "到 最后一首Espresso",
-    "ja": "締めは「Espresso」",
-    "en": "To Espresso"
+    "ja": "最後の「Espresso」まで",
+    "en": "To the last, Espresso"
   },
   "p9.numbers": {
     "zh": "629 次演唱，388 首不同的歌",
@@ -411,7 +411,7 @@
   },
   "p9.thanks": {
     "zh": "今年这一年辛苦啦，谢谢你带来的歌声！",
-    "ja": "一年間お疲れさま！今年もたくさん歌ってくれてありがとう！",
+    "ja": "今年も一年お疲れさま！たくさんの歌をありがとう！",
     "en": "What a year! Thank you for every song!"
   },
   "quiz.correct": {
@@ -432,7 +432,7 @@
   "quiz.yes": {
     "zh": "○ 答对了！",
     "ja": "○ 正解！",
-    "en": "○ That’s right!"
+    "en": "○ That's right!"
   },
   "quiz.no": {
     "zh": "✕ 答错了",
@@ -502,7 +502,7 @@
   "q1.fact": {
     "zh": "《Espresso》今年唱了 7 次。七杯下肚，咖啡因超标。别人听完歌回就睡了，我把天听亮了。",
     "ja": "「Espresso」は今年だけで7回。さすがに7杯はカフェインの摂りすぎ！歌枠が終わってみんなはおやすみ、こっちは気づけば朝でした。",
-    "en": "Seven rounds of “Espresso” this year. That’s a lot of caffeine. Everyone else went to bed after the stream. I stayed up for sunrise."
+    "en": "Seven rounds of \"Espresso\" this year. That's a lot of caffeine. Everyone else went to bed after the stream. I stayed up for sunrise."
   },
   "q2.question": {
     "zh": "哪位原唱被 lilia 唱了整整 40 次？",
@@ -577,7 +577,7 @@
   "q3.fact": {
     "zh": "英语 243 次，占 38.6%。日语和英语的曲次约为 6∶4。",
     "ja": "英語は243回で38.6%。日本語と英語の比率はおよそ6対4。",
-    "en": "243 performances were in English (38.6%). That’s roughly six songs in Japanese for every four in English."
+    "en": "243 performances were in English (38.6%). That's roughly six songs in Japanese for every four in English."
   },
   "q3.ja": {
     "zh": "日语",
@@ -652,7 +652,7 @@
   "q4.fact": {
     "zh": "251 首只唱过一次，占 64.7%。年度曲库横跨 254 位原唱。",
     "ja": "1回だけ歌った曲は251曲で、全体の64.7%。本家のアーティストは全388曲で254組！",
-    "en": "251 songs were sung just once (64.7%). This year’s setlists spanned 254 original artists!"
+    "en": "251 songs were sung just once (64.7%). This year's setlists spanned 254 original artists!"
   },
   "q4.frequency": {
     "zh": "{count}次",
@@ -695,9 +695,9 @@
     "en": "26 songs"
   },
   "q5.fact": {
-    "zh": "5/1《平成アニソン歌枠》一口气唱了 22 首，纯唱 97 分钟。5 月和 9 月均达到 91 曲次。",
+    "zh": "5/1《平成动画歌回》一口气唱了 22 首，纯唱 97 分钟。5 月和 9 月均达到 91 曲次。",
     "ja": "5月1日の「平成アニソン歌枠」で22曲！歌だけで97分。月別でも5月と9月が延べ91曲で同率1位。",
-    "en": "On May 1, lilia sang 22 songs on her Heisei anime stream. That’s 97 minutes of pure singing! May and September tied at 91 performances each."
+    "en": "On May 1, lilia sang 22 songs in her Heisei anime karaoke stream. That's 97 minutes of pure singing! May and September tied at 91 performances each."
   },
   "q5.month": {
     "zh": "{month}月",
@@ -717,12 +717,12 @@
   "q6.question": {
     "zh": "在58 场直播中唱了歌，周一到周日最常在哪一天开播？",
     "ja": "歌った配信は全部で58枠。いちばん多かったのは何曜日？",
-    "en": "Which day of the week saw the most of lilia’s 58 streams with singing?"
+    "en": "Which day of the week saw the most of lilia's 58 streams with singing?"
   },
   "q6.fact": {
     "zh": "周六 13 场，周日 21 场。58 场里有 34 场在周末（58.6%）。周一到周五去公司打卡，周末去 lilia 直播间打卡。全勤奖能多发两天的吗？",
-    "ja": "土曜13枠、日曜21枠。週末だけで34枠、全体の58.6%！平日は会社に、土日はliliaの歌枠に皆勤。これ、休日手当って出ます？",
-    "en": "13 Saturday streams and 21 Sunday streams. That’s 34 out of 58 on weekends (58.6%). I clock in at work all week and at lilia’s streams on weekends. Do I get overtime for those two days?"
+    "ja": "土曜13回、日曜21回。週末だけで58回中34回（58.6%）！平日は会社に、週末はliliaの配信に出勤。皆勤手当、あと2日分もらえませんか？",
+    "en": "13 Saturday streams and 21 Sunday streams. That's 34 out of 58 on weekends (58.6%). I clock in at work on weekdays and at lilia's streams on weekends. Can I get two extra days' worth of that perfect attendance bonus?"
   },
   "q6.shows": {
     "zh": "歌回场次",
@@ -775,39 +775,39 @@
     "en": "Nine streams featured three or more languages. Which had Japanese, English, Chinese and Korean?"
   },
   "q7.option1": {
-    "zh": "冬歌回",
+    "zh": "来唱冬天的歌啦～",
     "ja": "冬ソングを歌います～",
-    "en": "Winter karaoke"
+    "en": "Singing winter songs!"
   },
   "q7.option2": {
-    "zh": "白色情人节歌回",
+    "zh": "今天是白色情人节啊！！♪",
     "ja": "今日ホワイトデーじゃ！！♪",
-    "en": "White Day karaoke"
+    "en": "It's White Day!! ♪"
   },
   "q7.option3": {
-    "zh": "浠Mizuki 3D 联动",
-    "ja": "🦊浠Mizuki＆lilia💠👾",
-    "en": "3D collab with 浠 Mizuki"
+    "zh": "🦊浠Mizuki & lilia💠👾",
+    "ja": "🦊浠Mizuki&lilia💠👾",
+    "en": "🦊浠Mizuki & lilia💠👾"
   },
   "q7.option4": {
-    "zh": "lilia 咖啡店歌回",
+    "zh": "唱点咖啡店里会放的歌♪",
     "ja": "カフェで流れそうな曲を歌う♪",
-    "en": "lilia café karaoke"
+    "en": "Songs you'd hear in a café ♪"
   },
   "q7.fact": {
     "zh": "3 月 14 日，14 首歌集齐四语。第 8 首是中文《爱爱爱》，紧接着第 9 首就换成了韩语《Love wins all》。",
-    "ja": "3月14日の「今日ホワイトデーじゃ！！♪」は全14曲で4言語。8曲目の「爱爱爱」は中国語、続く9曲目の「Love wins all」は韓国語！",
-    "en": "March 14 covered four languages in 14 songs. Song eight was “爱爱爱” in Chinese, followed immediately by “Love wins all” in Korean!"
+    "ja": "3月14日は14曲で4言語を制覇。8曲目は中国語の「爱爱爱」、続く9曲目は韓国語の「Love wins all」！",
+    "en": "March 14 covered four languages in 14 songs. Song eight was \"爱爱爱\" in Chinese, followed immediately by \"Love wins all\" in Korean!"
   },
   "q7.korean": {
     "zh": "5 次韩语演唱，3 次是《Ditto》",
     "ja": "韓国語で歌った5回のうち3回が「Ditto」",
-    "en": "3 of 5 Korean performances were “Ditto”"
+    "en": "3 of 5 Korean performances were \"Ditto\""
   },
   "q7.period": {
     "zh": "2026 年 1–11 月 · 3 首歌，5 场直播",
     "ja": "2026年1〜11月 · 3曲、5枠",
-    "en": "Jan–Nov 2026 · 3 songs, 5 streams"
+    "en": "Jan-Nov 2026 · 3 songs, 5 streams"
   },
   "q8.question": {
     "zh": "唱满 5 首的场次里，哪两首最常开场？",
@@ -856,8 +856,8 @@
   },
   "q8.fact": {
     "zh": "两首并列第一开场 3 次\n顺便《Espresso》开场和大轴各 2 次，咖啡还是爱喝多喝！",
-    "ja": "どちらも3回ずつトップバッターを務めて同率1位！\n「Espresso」はトップもトリも2回ずつ。コーヒーは別腹だよね！",
-    "en": "Both songs opened three streams each!\n“Espresso” opened twice and closed twice. There’s always room for more coffee!"
+    "ja": "どちらも3回ずつ一曲目を飾って同率1位！\nちなみに「Espresso」は一曲目もトリも2回ずつ。コーヒーは何杯でもいけるね！",
+    "en": "Both songs opened three streams each!\n\"Espresso\" opened twice and closed twice. There's always room for more coffee!"
   },
   "q8.open": {
     "zh": "开场 · 代表曲",
@@ -881,7 +881,7 @@
   },
   "score.tier2": {
     "zh": "直播间常驻 LILIANS",
-    "ja": "いつものメンバー！常連LILIANS",
+    "ja": "配信の常連LILIANS",
     "en": "A LILIANS regular"
   },
   "score.tier4": {
@@ -891,8 +891,8 @@
   },
   "score.tier3": {
     "zh": "lilia 2026 歌单活字典",
-    "ja": "liliaのセトリ博士・2026年版",
-    "en": "lilia’s 2026 setlist encyclopedia"
+    "ja": "liliaの2026年セトリ生き字引",
+    "en": "A walking encyclopedia of lilia's 2026 setlists"
   },
   "score.plays": {
     "zh": "曲次",
@@ -941,13 +941,13 @@
   },
   "stats.yearTitle": {
     "zh": "这一年……",
-    "ja": "今年、配信で歌った曲は…",
-    "en": "This year…"
+    "ja": "この一年で……",
+    "en": "This year..."
   },
   "stats.scope": {
     "zh": "2026.01.01 — 11.30 · 歌回直播以及含有演唱的其它直播",
     "ja": "2026.01.01 — 11.30 · 歌枠のほか、歌唱のあった配信も含む",
-    "en": "Jan 1 – Nov 30, 2026 · Karaoke and other streams with singing"
+    "en": "Jan 1 - Nov 30, 2026 · Karaoke and other streams with singing"
   },
   "stats.shows": {
     "zh": "场有演唱记录的直播",
@@ -971,12 +971,12 @@
   },
   "stats.notesTitle": {
     "zh": "换个角度听这一年",
-    "ja": "セトリをのぞいてみよう",
+    "ja": "ちょっと違う角度から聴く一年",
     "en": "Another way to hear the year"
   },
   "stats.intro": {
     "zh": "看看相同的记录能统计出什么",
-    "ja": "気になる項目を選んでね",
+    "ja": "同じ歌の記録から、ほかに何が見えるかな？",
     "en": "What else can we learn from the setlists?"
   },
   "stats.lengthTab": {
@@ -987,7 +987,7 @@
   "stats.lengthTitle": {
     "zh": "假设…周六早上八点按下播放",
     "ja": "もし土曜の朝8時に再生したら…",
-    "en": "Press play at 8 a.m. on Saturday…"
+    "en": "Press play at 8 a.m. on Saturday..."
   },
   "stats.duration": {
     "zh": "41h 15m",
@@ -1002,12 +1002,12 @@
   "stats.body": {
     "zh": "按歌单起止时间相加，略去中间的空档",
     "ja": "曲間を除き、セトリの開始・終了時刻から集計",
-    "en": "From each song’s start to finish, with the gaps cut out"
+    "en": "From each song's start to finish, with the gaps cut out"
   },
   "stats.monday": {
     "zh": "已经是下周一 01:15了！",
     "ja": "もう月曜の午前1時15分！",
-    "en": "It’s 1:15 a.m. on Monday!"
+    "en": "It's 1:15 a.m. on Monday!"
   },
   "stats.end": {
     "zh": "听到最后一首的话",
@@ -1017,7 +1017,7 @@
   "stats.endNote": {
     "zh": "从周六早上八点开始，连续听完要跨过两个午夜",
     "ja": "土曜の朝8時から続けて聴くと、日付が2回変わるよ",
-    "en": "Start at 8 a.m. on Saturday and you’ll cross midnight twice"
+    "en": "Start at 8 a.m. on Saturday and you'll cross midnight twice"
   },
   "stats.average": {
     "zh": "平均每曲",
@@ -1067,7 +1067,7 @@
   "stats.repeatNote": {
     "zh": "今年第一次唱过后，又唱过的歌",
     "ja": "今年の初回を除いた、同じ曲の歌唱回数",
-    "en": "Every performance after a song’s first one this year"
+    "en": "Every performance after a song's first one this year"
   },
   "stats.singleTab": {
     "zh": "只唱一次的歌",
@@ -1095,9 +1095,9 @@
     "en": "Each bar counts performances. Tap a month to see how many streams there were."
   },
   "stats.source": {
-    "zh": "来源 · lilia_oxo_歌った曲（公開バージョン）　按歌名和原唱合并曲目，统计至 2026.11.30",
-    "ja": "出典：lilia_oxo_歌った曲(公開バージョン)「配信」シート　曲名と本家で集計（2026年11月30日まで）",
-    "en": "Source · lilia_oxo_歌った曲（公開バージョン） · Grouped by song title and original artist through Nov 30, 2026"
+    "zh": "来源 · lilia_oxo_歌った曲(公開バージョン) 按歌名和原唱合并曲目，统计至 2026.11.30",
+    "ja": "出典：lilia_oxo_歌った曲(公開バージョン)「配信」シート 曲名と本家で集計（2026年11月30日まで）",
+    "en": "Source · lilia_oxo_歌った曲(公開バージョン) · Grouped by song title and original artist through Nov 30, 2026"
   },
   "stats.peaksTab": {
     "zh": "五月 vs 九月",
@@ -1106,7 +1106,7 @@
   },
   "stats.peaksTitle": {
     "zh": "同样的曲次，不同的节奏",
-    "ja": "同じ91曲でも、歌い方はいろいろ",
+    "ja": "同じ曲数、違うペース",
     "en": "Same total, different pace"
   },
   "stats.bySongs": {
@@ -1230,9 +1230,9 @@
     "en": "Mute all"
   },
   "sound.keys": {
-    "zh": "S 切换音效　·　M 全部静音（含播放器）",
-    "ja": "S 効果音切替　·　M 動画も含めてミュート",
-    "en": "S · Toggle effects　 M · Mute all, including video"
+    "zh": "S 切换音效 · M 全部静音（含播放器）",
+    "ja": "S 効果音切替 · M 動画も含めてミュート",
+    "en": "S · Toggle effects / M · Mute all, including video"
   },
   "sound.effects": {
     "zh": "交互音效",
@@ -1295,9 +1295,9 @@
     "en": "Cover video"
   },
   "media.newYear": {
-    "zh": "正月歌枠",
+    "zh": "✥新年歌回✥",
     "ja": "✥正月歌枠✥",
-    "en": "New Year’s karaoke"
+    "en": "✥New Year's karaoke✥"
   },
   "media.playTitle": {
     "zh": "播放 {title}",
@@ -1307,12 +1307,12 @@
   "media.referrerError": {
     "zh": "播放器未收到页面来源。请通过本站 HTTPS 地址或本地预览服务重试。",
     "ja": "ページの参照元を確認できません。HTTPS版のサイトかローカルプレビューからお試しください。",
-    "en": "The player couldn’t verify the page referrer. Try the HTTPS site or the local preview server."
+    "en": "The player couldn't verify the page referrer. Try the HTTPS site or the local preview server."
   },
   "media.error": {
     "zh": "这段视频当前无法在站内播放。可以收起面板继续浏览。",
     "ja": "この動画はここでは再生できません。プレーヤーを閉じて続きをお楽しみください。",
-    "en": "This video can’t play here. Close the player to continue."
+    "en": "This video can't play here. Close the player to continue."
   },
   "media.clip": {
     "zh": "歌回原声",
@@ -1327,7 +1327,7 @@
   "media.original": {
     "zh": "lilia 首支原创曲",
     "ja": "lilia初のオリジナル曲",
-    "en": "lilia’s first original song"
+    "en": "lilia's first original song"
   },
   "song.name1": {
     "zh": "Espresso",
@@ -1525,9 +1525,9 @@
     "en": "Akihabara ENTAS"
   },
   "events.0731.name": {
-    "zh": "lilia’s Birthday Concert 2026",
-    "ja": "lilia’s Birthday Concert 2026",
-    "en": "lilia’s Birthday Concert 2026"
+    "zh": "lilia's Birthday Concert 2026",
+    "ja": "lilia's Birthday Concert 2026",
+    "en": "lilia's Birthday Concert 2026"
   },
   "events.0731.venue": {
     "zh": "线上演唱会",
@@ -1535,9 +1535,9 @@
     "en": "Online concert"
   },
   "events.1107.name": {
-    "zh": "CONNECT V Fes 2026 秋",
+    "zh": "CONNECT V Fes 2026秋",
     "ja": "CONNECT V Fes 2026秋",
-    "en": "CONNECT V Fes 2026 秋"
+    "en": "CONNECT V Fes 2026秋"
   },
   "events.1107.venue": {
     "zh": "秋叶原エンタス（第1部）",
@@ -1565,8 +1565,8 @@
     "en": "Language"
   },
   "p2.gameTitle": {
-    "zh": "League of Legends",
+    "zh": "来试试《英雄联盟》",
     "ja": "Let's try playing League of Legends",
-    "en": "League of Legends"
+    "en": "Let's try playing League of Legends"
   }
 }
