@@ -10,13 +10,13 @@
 
 Be sure to follow lilia — she's a singing-focused VTuber!
 
-- **YouTube**　[待补充：YouTube 频道链接]
+- **YouTube**　[@lilia_oxo](https://www.youtube.com/@lilia_oxo)
 - **X / Twitter**　[@lilia\_oxo](https://x.com/lilia_oxo)
 - **First Original Song MV**　[Anyway I Want / lilia](https://www.youtube.com/watch?v=Xz9SsGCdJMY)
 
 ## Public Setlist & Data Scope
 
-**lilia_oxo_歌った曲(公開バージョン)**　[待补充：公开歌单链接]
+**lilia_oxo_歌った曲(公開バージョン)**　[Google Sheets](https://docs.google.com/spreadsheets/d/1DkQNtQLk5vko9EHRcebpNWIExX7xZQ-QAaBsxq3eU1U/edit?usp=sharing)
 
 This continuously updated public spreadsheet logs the songs lilia has sung on stream. Bookmark it anytime you want to look up a specific performance or jump straight to a timestamp.
 
@@ -32,7 +32,7 @@ Neither the Japanese nor the English text has been proofread by a native speaker
 
 Copyright in all screenshots, embedded videos, event artwork, and songs belongs to their respective rights holders. If lilia, her representatives, or any rights holder reaches out, I will promptly modify or remove the material in question.
 
-**Contact**　[GitHub Issues](https://github.com/MoggieN/lilia-2026-recap/issues) · [待补充：作者 X 账号]
+**Contact**　[GitHub Issues](https://github.com/MoggieN/lilia-2026-recap/issues) · [@Nicholas_Moggie](https://x.com/Nicholas_Moggie)
 
 ## Features & URL Shortcuts
 
