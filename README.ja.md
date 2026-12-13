@@ -10,13 +10,13 @@
 
 ぜひ lilia さんをフォローしてみてください！lilia さんは歌系 VTuber です。
 
-- **YouTube チャンネル**　[待补充：YouTube 频道链接]
+- **YouTube チャンネル**　[@lilia_oxo](https://www.youtube.com/@lilia_oxo)
 - **X / Twitter**　[@lilia\_oxo](https://x.com/lilia_oxo)
 - **初オリジナル曲 MV**　[Anyway I Want / lilia](https://www.youtube.com/watch?v=Xz9SsGCdJMY)
 
 ## 公開セットリストと集計範囲
 
-**lilia_oxo_歌った曲(公開バージョン)**　[待补充：公开歌单链接]
+**lilia_oxo_歌った曲(公開バージョン)**　[Google Sheets](https://docs.google.com/spreadsheets/d/1DkQNtQLk5vko9EHRcebpNWIExX7xZQ-QAaBsxq3eU1U/edit?usp=sharing)
 
 lilia さんが配信で歌った楽曲を継続的に記録している公開シートです。気になる曲の歌唱回やアーカイブのタイムスタンプを探したいときは、ぜひブックマークしてご活用ください。
 
@@ -32,7 +32,7 @@ lilia さんが配信で歌った楽曲を継続的に記録している公開�
 
 スクリーンショット、埋め込み動画、イベントのビジュアル、掲載楽曲の著作権は、それぞれの権利者に帰属します。ご本人様・関係者様よりご連絡があった場合は、速やかに修正・削除いたします。
 
-**お問い合わせ**　[GitHub Issues](https://github.com/MoggieN/lilia-2026-recap/issues) · [待补充：作者 X 账号]
+**お問い合わせ**　[GitHub Issues](https://github.com/MoggieN/lilia-2026-recap/issues) · [@Nicholas_Moggie](https://x.com/Nicholas_Moggie)
 
 ## 機能とショートカットURL
 
