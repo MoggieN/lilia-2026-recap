@@ -1,15 +1,17 @@
 # lilia · 2026 Recap
 
+[日本語](./README.ja.md) · [English](./README.en.md) · [中文](./README.md)
+
 **[オンラインで見る / View online / 在线访问](https://moggien.github.io/lilia-2026-recap/)**
 
 [日本語で見る](https://moggien.github.io/lilia-2026-recap/?lang=ja) · [View in English](https://moggien.github.io/lilia-2026-recap/?lang=en) · [中文版](https://moggien.github.io/lilia-2026-recap/?lang=zh)
 
 ## 关于 lilia
 
-lilia 是一位 VTuber，也是一名歌手。第一次听她唱歌，可以从她的首支原创曲《Anyway I Want》开始。
+欢迎关注 lilia，lilia 是一位歌势 VTuber。
 
 - **YouTube 频道**　[待补充：YouTube 频道链接]
-- **X / Twitter**　[@lilia_oxo](https://x.com/lilia_oxo)
+- **X / Twitter**　[@lilia\_oxo](https://x.com/lilia_oxo)
 - **首支原创曲 MV**　[Anyway I Want / lilia](https://www.youtube.com/watch?v=Xz9SsGCdJMY)
 
 ## 公开歌单与统计范围
@@ -28,7 +30,7 @@ lilia 是一位 VTuber，也是一名歌手。第一次听她唱歌，可以从�
 
 当サイトは、一ファンが個人で制作した非公式・非営利の記念サイトです。liliaさんご本人や所属先・関係団体との公式な関係はありません。広告の掲載や投げ銭の受け付けは行っておらず、営利目的では運営していません。
 
-日本語・英語版のテキストはネイティブによる校正を経ていないため、不自然な表現や誤訳が含まれる場合があります。お気づきの点があればぜひお知らせください。
+日本語・英語版のテキストはネイティブによる校正を経ていないため、不自然な表現や誤訳が含まれる場合があります。お気づきの点があればぜひお知らせください。AIはコード作成と翻訳補助のみに使用しており、画像・音声・楽曲の生成には一切使用していません。
 
 スクリーンショット、埋め込み動画、イベントのビジュアル、掲載楽曲の著作権は、それぞれの権利者に帰属します。ご本人様・関係者様よりご連絡があった場合は、速やかに修正・削除いたします。
 
@@ -36,7 +38,7 @@ lilia 是一位 VTuber，也是一名歌手。第一次听她唱歌，可以从�
 
 This is an unofficial, non-profit tribute made by a fan. It has no official affiliation with lilia or her representatives. The site carries no ads, accepts no tips and serves no commercial purpose.
 
-Neither the Japanese nor the English version has been proofread by a native speaker. Some wording may sound unnatural or be mistranslated. Corrections are welcome.
+Neither the Japanese nor the English version has been proofread by a native speaker. Some wording may sound unnatural or be mistranslated. Corrections are welcome. AI was used only for coding and translation assistance; no generative AI was used for any artwork, voice, or music.
 
 Copyright in all screenshots, embedded videos, event artwork and songs belongs to the respective rights holders. If lilia, her representatives or a rights holder contacts me, I will promptly correct or remove the material in question.
 
@@ -53,7 +55,7 @@ Copyright in all screenshots, embedded videos, event artwork and songs belongs t
 ## 功能与快捷参数
 
 - **首页**　默认日语，可在首页或右上角切换日语、英语和中文。
-- **年度时间线**　10 页回顾，支持手动翻页和 16:9 自动放映。
+- **年度时间线**　10 页回顾，支持手动翻页和自动放映。
 - **歌回 Quiz**　8 道题，作答后用图表揭晓答案，最后按得分授予称号。
 - **歌回数据全览**　查看演唱时长、新曲与复唱分布，点选月份查看当月数据。
 
@@ -61,14 +63,14 @@ Copyright in all screenshots, embedded videos, event artwork and songs belongs t
 
 | 入口 | URL 参数 |
 | --- | --- |
-| 日本語 / English / 中文 | [`?lang=ja`](https://moggien.github.io/lilia-2026-recap/?lang=ja) · [`?lang=en`](https://moggien.github.io/lilia-2026-recap/?lang=en) · [`?lang=zh`](https://moggien.github.io/lilia-2026-recap/?lang=zh) |
-| 歌回 Quiz | [`?chapter=quiz`](https://moggien.github.io/lilia-2026-recap/?chapter=quiz) |
-| 歌回数据全览 | [`?chapter=stats`](https://moggien.github.io/lilia-2026-recap/?chapter=stats) |
-| 线上线下活动 | [`?chapter=events`](https://moggien.github.io/lilia-2026-recap/?chapter=events) |
-| 翻唱回顾 | [`?chapter=covers`](https://moggien.github.io/lilia-2026-recap/?chapter=covers) |
-| 3D 合作舞台 | [`?chapter=collabs`](https://moggien.github.io/lilia-2026-recap/?chapter=collabs) |
-| 时间线尾页 | [`?chapter=ending`](https://moggien.github.io/lilia-2026-recap/?chapter=ending) |
-| 从头自动放映时间线 | [`?mode=cinema`](https://moggien.github.io/lilia-2026-recap/?mode=cinema) |
+| 日本語 / English / 中文 | [?lang=ja](https://moggien.github.io/lilia-2026-recap/?lang=ja) · [?lang=en](https://moggien.github.io/lilia-2026-recap/?lang=en) · [?lang=zh](https://moggien.github.io/lilia-2026-recap/?lang=zh) |
+| 歌回 Quiz | [?chapter=quiz](https://moggien.github.io/lilia-2026-recap/?chapter=quiz) |
+| 歌回数据全览 | [?chapter=stats](https://moggien.github.io/lilia-2026-recap/?chapter=stats) |
+| 线上线下活动 | [?chapter=events](https://moggien.github.io/lilia-2026-recap/?chapter=events) |
+| 翻唱回顾 | [?chapter=covers](https://moggien.github.io/lilia-2026-recap/?chapter=covers) |
+| 3D 合作舞台 | [?chapter=collabs](https://moggien.github.io/lilia-2026-recap/?chapter=collabs) |
+| 时间线尾页 | [?chapter=ending](https://moggien.github.io/lilia-2026-recap/?chapter=ending) |
+| 从头自动放映时间线 | [?mode=cinema](https://moggien.github.io/lilia-2026-recap/?mode=cinema) |
 
 语言参数可以和章节或放映参数组合，例如 [英文版 Quiz](https://moggien.github.io/lilia-2026-recap/?lang=en&chapter=quiz)。
 
@@ -95,7 +97,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 直接双击 `index.html` 可浏览页面，但 `file://` 缺少 YouTube 所需的页面来源（Referrer），无法播放嵌入视频。
 
-**多语言维护**　编辑 [`i18n/labels.json`](./i18n/labels.json) 中的 `ja`、`en`、`zh` 文案，保留词条 ID 和 `{count}` 等占位符，再运行以下命令校验并同步到 `index.html`。
+**多语言维护**　编辑 [i18n/labels.json](./i18n/labels.json) 中的 `ja`、`en`、`zh` 文案，保留词条 ID 和 `{count}` 等占位符，再运行以下命令校验并同步到 `index.html`。
 
 ```sh
 python3 i18n/sync.py --write
