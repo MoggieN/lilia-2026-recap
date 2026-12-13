@@ -361,14 +361,14 @@ body:has(.cinema){display:grid;place-items:center;min-height:100dvh;margin:0;ove
 @keyframes equalize{to{transform:scaleY(.35)}}
 #sound-panel{width:min(350px,92vw);padding:0;border-radius:22px;background:linear-gradient(145deg,#392558,#211739);border:1px solid #c49af766;box-shadow:0 18px 65px #13052680}
 #sound-panel section{padding:20px}
-#sound-panel header,#sound-panel label,.sound-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sound-panel header,#sound-panel label{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #sound-panel label{margin:20px 0 8px;color:#e7dbff;font-weight:650}
 #sound-panel button{cursor:pointer;border:1px solid #eddfff55;border-radius:18px;color:inherit;background:#ffffff0b;font-size:14px;padding:7px 12px}
 #sound-panel button:is(:hover,[aria-pressed=true]){color:#261339;background:#e5ccff}
-#sound-panel button:disabled{opacity:.45;cursor:default}
+#sound-panel #fx-toggle{width:100%;min-height:42px;font-size:14px;font-weight:700;white-space:nowrap}
 #sound-panel output{color:#a1ede2;font-variant-numeric:tabular-nums}
 #fx-level{width:100%;accent-color:#ba9bff;height:26px;margin:0 0 14px}
-#sound-panel small{display:block;font-size:12px;color:#c4b6dc;margin-top:16px}
+#sound-panel header button{white-space:nowrap}
 @media(max-width:360px){#sound-panel button{font-size:13px;padding:7px 9px}}
 /* Anniversary screening: keep both 16:9 images unobstructed. */
 .premiere{
@@ -624,6 +624,9 @@ html:lang(ja) .gw-status{overflow-wrap:normal;text-wrap:balance}
  .story-card .premiere h2{margin-block:4px}
  .story-card .premiere header p{line-height:1.35;font-size:13px}
 }
+html:lang(ja) .home-title .story-action-row{grid-template-columns:1.36fr 1fr 1fr}
+html:lang(ja) .story-card .home-title .story-action-row button{font-size:clamp(12px,3.85cqw,16px);white-space:nowrap;padding-inline:2px}
+@media(min-width:701px) and (max-width:865px){html:lang(ja) .story-card .home-title .story-action-row button{font-size:13px}}
 .home-languages{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,19rem);padding:3px;margin:0 0 16px;border-radius:99px;background:#1b113a70;border:1px solid #dfc4ff80}
 .home-languages button{border:0;background:transparent;color:#f7edff;line-height:1.2;font-size:14px;font-weight:700;cursor:pointer;min-height:38px;border-radius:99px;padding:4px}
 .home-languages button:hover{background:#ffffff1a}
@@ -643,8 +646,7 @@ html:lang(ja) .gw-status{overflow-wrap:normal;text-wrap:balance}
   <header><h2 id="fx-heading" data-t="sound.title"></h2><button id="fx-close" autofocus data-t="sound.done"></button></header>
   <label for="fx-level"><span data-t="sound.effects"></span> <output id="fx-value" for="fx-level"></output></label>
   <input type="range" id="fx-level" min="0" max="100" step="1">
-  <div class="sound-row"><button id="fx-toggle" data-t="sound.on"></button><button id="fx-demo" data-t="sound.demo"></button><button id="all-toggle" data-t="sound.all"></button></div>
-  <small data-t="sound.keys"></small>
+  <button id="fx-toggle" data-t="sound.on"></button>
  </section>
 </dialog>
 <script type="application/json" id="recap-labels">
@@ -3071,7 +3073,7 @@ function saveFx(){
  }catch{}
 }
 function activate(){
- if(document.hidden||muted||!fxOn||!volume)return;
+ if(document.hidden||!fxOn||!volume)return;
  try{
   if(!ctx){
    const AC=window.AudioContext||window.webkitAudioContext;
@@ -3102,20 +3104,17 @@ function quiet(){
 }
 function audioLabels(){
  $("#mute").textContent=muted?tr("sound.restore"):tr("sound.mute");$("#mute").setAttribute("aria-pressed",String(muted));
- const off=muted||!fxOn||!volume;
- $("#fx-demo").disabled=off;
+ const off=!fxOn||!volume;
  eq.classList.toggle("silent",off);
  eq.setAttribute("aria-label",off?tr("sound.disabled"):tr("sound.enabled",{volume}));
  $("#fx-toggle").textContent=fxOn?tr("sound.on"):tr("sound.off");
  $("#fx-toggle").setAttribute("aria-pressed",String(fxOn));
- $("#all-toggle").textContent=muted?tr("sound.restore"):tr("sound.all");
- $("#all-toggle").setAttribute("aria-pressed",String(muted));
  level.value=volume;$("#fx-value").textContent=volume+"%";
  if(off)quiet();
  if(master)master.gain.setTargetAtTime(off?0:volume/100,ctx.currentTime,.012);
 }
 function effect(kind,index=0){
- if(!master||muted||!fxOn||!volume||sheet.open||document.hidden)return;
+ if(!master||!fxOn||!volume||sheet.open||document.hidden)return;
  const now=ctx.currentTime+.008;
  function sound(type,hz,delay,duration,amp,end=hz,pan=0,attack=.006){
   const start=now+delay,stop=start+duration,env=ctx.createGain();
@@ -3153,7 +3152,6 @@ function effect(kind,index=0){
  const logo=(d=0)=>{bell(880,d,.16,.95);pixel(659.25,d+.19);pixel(987.77,d+.29);bell(1318.51,d+.36,.08,.62)};
  const tune=(notes,d=0,step=.1)=>notes.forEach((f,j)=>bell(f,d+j*step,.13,.65));
  switch(kind){
-  case "logo":logo();break;
   case "turn":air();break;
   case "tap":sound("triangle",740,0,.105,.13,490);break;
   case "hover":if(now-lastHover>.085){lastHover=now;sound("sine",980,0,.055,.045,1120)}break;
@@ -3228,15 +3226,13 @@ $("#fx-close").onclick=()=>soundPanel.close();
 soundPanel.addEventListener("click",ev=>{if(ev.target===soundPanel)soundPanel.close()});
 level.oninput=()=>{volume=+level.value;if(volume)fxOn=true;saveFx();audioLabels();activate()};
 level.onchange=()=>{quiet();effect("tap")};
-$("#fx-demo").onclick=()=>{quiet();effect("logo")};
 $("#fx-toggle").onclick=toggleFx;
-$("#all-toggle").onclick=()=>$("#mute").click();
 document.addEventListener("click",activate,true);
 document.addEventListener("touchend",activate,{capture:true,passive:true});
 document.addEventListener("keydown",ev=>{
  if(ev.target===languagePicker||ev.altKey||ev.metaKey||ev.ctrlKey||ev.repeat||ev.isComposing)return;
  activate();
- if(ev.key.toLowerCase()==="m")$("#mute").click();
+ if(sheet.open&&ev.key.toLowerCase()==="m")$("#mute").click();
  if(ev.key.toLowerCase()==="s")toggleFx();
 },true);
 view.addEventListener("pointerover",ev=>{
